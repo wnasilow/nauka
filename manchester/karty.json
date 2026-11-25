@@ -484,23 +484,59 @@
 "f": "szambo, kloaka; siedlisko zła, zepsucia",
 "lf": "PL",
 "b": "cesspool",
-"bs": "a pit for sewage; figuratively, a place full of evil or corruption: \"a cesspool of corruption\"",
+"bs": "a covered hole or pit for receiving drainage or sewage, as from a house",
 "lb": "EN",
 "d": "2026-11-18",
 "t": "2026-47",
 "af": "a/pl_218b271182f9.mp3",
-"ab": "a/en_436761fc963b.mp3"
+"ab": "a/en_3121cc37481c.mp3"
 },
 {
 "id": "53a30232627c",
 "f": "naiwny dobroczyńca, natrętny uszczęśliwiacz",
 "lf": "PL",
 "b": "do-gooder",
-"bs": "(slightly disapproving) sb who tries too eagerly to help others, often naively or in an unwanted way",
+"bs": "a person who does bad things thinking they are doing good",
 "lb": "EN",
 "d": "2026-11-18",
 "t": "2026-47",
 "af": "a/pl_e4333686676a.mp3",
-"ab": "a/en_ea2e44ac4044.mp3"
+"ab": "a/en_bf9d3ed8f06f.mp3"
+},
+{
+"id": "407a75e4bb5c",
+"f": "wybadać grunt",
+"lf": "PL",
+"b": "sound out",
+"bs": "to try to find out someone's opinions, ideas, feelings etc by talking to them",
+"lb": "EN",
+"d": "2026-11-25",
+"t": "2026-48",
+"af": "a/pl_6e567dc1bd12.mp3",
+"ab": "a/en_6754e88e997b.mp3"
+},
+{
+"id": "a75cec348410",
+"f": "sprzeczka, awantura",
+"lf": "PL",
+"b": "an altercation",
+"bs": "a short noisy argument",
+"lb": "EN",
+"d": "2026-11-25",
+"t": "2026-48",
+"af": "a/pl_2da421a96dd9.mp3",
+"ab": "a/en_46b30e728cdf.mp3"
+},
+{
+"id": "e95023f6e097",
+"f": "strzelać z armaty do wróbla",
+"lf": "PL",
+"b": "Take a shotgun to a fly",
+"bs": "overkill",
+"lb": "EN",
+"d": "2026-11-25",
+"t": "2026-48",
+"af": "a/pl_8a8b75ef8465.mp3",
+"ab": "a/en_b633e8ed4bf4.mp3"
 }
 ]
