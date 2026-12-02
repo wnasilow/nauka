@@ -44,7 +44,8 @@ const ZAD=[
  {j:'Kursy',id:'h264',n:'Kurs H.264 i streaming',o:'Jeden film albo artykuł',href:'../wideo/'},
  {j:'Algorytmy',id:'neetcode',n:'NeetCode 150',o:'Jedno zadanie',href:'https://neetcode.io/practice/practice/neetcode150'},
  {j:'Algorytmy',id:'exercism_cpp',n:'Exercism C++',o:'Jedno ćwiczenie',href:'https://exercism.org/tracks/cpp'},
- {j:'Boks',id:'boks',n:'Trening boksu',o:'Kolejny film',href:'../boks/'},
+ {j:'Boks',id:'boks',n:'Kurs boksu',o:'Kolejny film kursu',href:'../boks/'},
+ {j:'Boks',id:'worek',n:'Trening na worku',o:'Film follow-along z YouTube',href:'../worek/'},
  {j:'Audiobooki',id:'audiobooki',n:'Finansowa Forteca',o:'Kolejny rozdział',href:'../audiobooki/'},
  {j:'Ćwiczenia',id:'cwiczenia',n:'Trening',o:'Wybierz z listy, najdawniej robione na górze',href:'../cwiczenia/'}
 ];
@@ -78,5 +79,12 @@ async function pobierz(){const r=await fetch(SYNC_URL,{cache:'no-store'});if(!r.
 async function wyslij(){if(!SYNC_URL)return;try{S=scal(S,await pobierz());zapiszLok();rysuj();const r=await fetch(SYNC_URL,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:S})});if(!r.ok)throw 0;info('Zsynchronizowano '+new Date().toLocaleTimeString('pl-PL'))}catch(e){info('Brak połączenia z serwerem, zapis w tej przeglądarce.')}}
 async function synchro(){if(!SYNC_URL)return;try{const zdal=await pobierz();S=scal(S,zdal);zapiszLok();rysuj();if(JSON.stringify(scal(zdal,S))!==JSON.stringify(zdal))await wyslij();else info('Zsynchronizowano '+new Date().toLocaleTimeString('pl-PL'))}catch(e){info('Brak połączenia z serwerem, zapis w tej przeglądarce.')}}
 rysuj();synchro();
+// Propozycja treningu na worku: najdawniej robiony z rotacji (ta sama zasada co na /nauka/worek/)
+(async()=>{try{const tr=(await (await fetch('../worek/treningi.json',{cache:'no-cache'})).json()).treningi;
+ let st={};try{st=JSON.parse(localStorage.getItem('nauka_worek_stan')||'{}')||{}}catch(e){}
+ if(KLUCZ){try{const r=await fetch('https://nieciecz.taile0bd49.ts.net:8443/sync/'+KLUCZ+'/worek',{cache:'no-store'});if(r.ok){const v=(await r.json()).v||{};for(const k in v)if(!st[k]||(v[k].t||0)>(st[k].t||0))st[k]=v[k]}}catch(e){}}
+ const o=id=>(st[id]&&st[id].d)||0,dd=t=>dz(t)===DZIS;
+ const f=tr.find(x=>o(x.id)&&dd(o(x.id)))||tr.filter(x=>x.rotacja).map((x,i)=>[x,i]).sort((a,b)=>o(a[0].id)-o(b[0].id)||a[1]-b[1])[0][0];
+ const z=ZAD.find(x=>x.id==='worek');z.o=(dd(o(f.id))?'Zrobione: ':'Dziś: ')+f.tytul+(f.min?' · '+f.min+' min':'');rysuj()}catch(e){}})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(dz(new Date())!==DZIS)location.reload();else synchro()}});
 </script></body></html>
