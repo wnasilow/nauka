@@ -17,6 +17,7 @@ h1{margin:0;font-size:1.35rem}.top a{color:var(--muted);font-size:.9rem}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
 .src{color:var(--muted);font-size:.8rem;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .pl{font-size:1.2rem;font-weight:600;margin:0 0 14px}
+.fisz{font-size:1.35rem;line-height:1.4}
 textarea{width:100%;min-height:80px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer}
@@ -61,7 +62,7 @@ table{width:100%;border-collapse:collapse;font-size:.85rem}td{padding:3px 4px;bo
 <label class="f">Minut dziennie <input type="number" id="u_min" min="5" max="90" step="5"></label>
 <div class="f" style="display:block">Źródła nowych zadań (na zmianę):<div id="u_zrl" class="zrl"></div></div>
 <label class="f">Phrasal verbs od rozdziału <select id="u_od"></select></label>
-<label class="f">Tryb odpowiedzi <select id="u_tryb"><option value="luki">uzupełniam idiom w zdaniu</option><option value="mow">tłumaczę na głos, potem odsłaniam</option><option value="pisz">piszę całe zdanie</option><option value="sluch">słucham i zapisuję (dyktando)</option></select></label>
+<label class="f">Tryb odpowiedzi <select id="u_tryb"><option value="mix">luki i fiszki na zmianę</option><option value="luki">uzupełniam idiom w zdaniu</option><option value="fiszka">fiszki z wyrażeniami</option><option value="mow">tłumaczę na głos, potem odsłaniam</option><option value="pisz">piszę całe zdanie</option><option value="sluch">słucham i zapisuję (dyktando)</option></select></label>
 <label class="f">Czytaj odpowiedź na głos po odsłonięciu <input type="checkbox" id="u_tts"></label>
 <p class="small">Skróty: Enter sprawdza, 1–4 oceniają, spacja odtwarza wymowę (gdy pole tekstu nie jest aktywne).</p>
 </details>
@@ -88,8 +89,10 @@ const INT=[0,1,3,7,14,30,60,120,240,365];
 // {c:{id:{b,d,t,n}}, dni:{data:{ms,ile,t}}, u:{...,t}}
 let S={c:{},dni:{},u:{}};
 try{S=Object.assign(S,JSON.parse(ls.get(LS)||'{}'))}catch(e){}
+// v2 (XII 2026): krótsze sesje i luki na zmianę z fiszkami
+if(S.u&&S.u.t&&!(S.u.v>=2)){S.u=Object.assign({},S.u,{v:2,min:Math.min(S.u.min||5,5),nowe:Math.min(S.u.nowe||10,10),tryb:S.u.tryb==='luki'||!S.u.tryb?'mix':S.u.tryb,t:Date.now()})}
 const ZRODLA=[{z:'id',n:'Idiomy B1–C2 (w tłumaczeniach)'},{z:'pv',n:'Phrasal verbs (w tłumaczeniach)'},{z:'mo',n:'Moje słówka C1 i test'},{z:'de',n:'Destination C1 & C2',cz:2},{z:'ed',n:'Idiomy Edgard'}];
-const UST0={nowe:20,min:10,zl:null,od:1,tryb:'luki',tts:true};
+const UST0={nowe:10,min:5,zl:null,od:1,tryb:'mix',tts:true};
 const U=()=>Object.assign({},UST0,S.u);
 function scal(a,b){
  const r=JSON.parse(JSON.stringify(a||{}));r.c=r.c||{};r.dni=r.dni||{};r.u=r.u||{};
@@ -120,7 +123,7 @@ async function wczytaj(){
 }
 
 // ---------- kolejka dnia ----------
-let Q=[],biez=null,ileNowych=0,ileZrob=0,poprawek={};
+let Q=[],biez=null,ileNowych=0,ileZrob=0,nrKarty=0,poprawek={};
 function wlaczone(){const u=U();const dost=ZRODLA.map(x=>x.z).filter(z=>ZD.some(s=>s.z===z));
  let l=u.zl;if(!l){l=u.zr==='id'?['id']:u.zr==='pv'?['pv']:dost}else{const zn=u.zn||['id','pv','mo'];l=l.concat(dost.filter(z=>!zn.includes(z)))}return dost.filter(z=>l.includes(z))}
 function nowePula(z){
@@ -183,12 +186,15 @@ function zrodlo(s){const n={id:'Idiomy',pv:'Phrasal verbs',mo:'Moje C1',de:'Dest
 function biegi(s){const g=s.g||[];const r=[];for(const i of g){if(r.length&&r[r.length-1][1]===i-1)r[r.length-1][1]=i;else r.push([i,i])}return r}
 const rdz=w=>w.replace(/^([^A-Za-z0-9’']*)(.*?)([^A-Za-z0-9’']*)$/,(m,a,b,c)=>a+'\u0000'+b+'\u0000'+c).split('\u0000');
 const rowne=(a,b)=>norm(a).replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()===norm(b).replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
-function trybKarty(){if(biez.typ)return biez.typ;const t=U().tryb;return t==='luki'&&!(biez.g&&biez.g.length)?'mow':t}
+function trybKarty(){if(biez.typ)return biez.typ;const t=U().tryb,g=biez.g&&biez.g.length,k=biez.k&&biez.k.length&&biez.k[0][1];
+ if(t==='mix'){const st=S.c[biez.id],n=(st?st.n||0:0)+nrKarty;return g&&k?(n%2?'fiszka':'luki'):g?'luki':k?'fiszka':'mow'}
+ if(t==='fiszka')return k?'fiszka':'mow';
+ return t==='luki'&&!g?'mow':t}
 function nastepne(){
- biez=Q.shift()||null;licznik();
+ biez=Q.shift()||null;nrKarty++;licznik();
  if(!biez){koniec();return}
  const st=S.c[biez.id],tr=trybKarty();
- let h='<div class="src"><span>'+esc(zrodlo(biez))+'</span><span>'+(st?'powtórka':'nowe')+'</span></div>'+(tr==='mc'||tr==='tw'||tr==='sluch'?'':'<p class="pl">'+esc(biez.pl||'')+'</p>');
+ let h='<div class="src"><span>'+esc(zrodlo(biez))+'</span><span>'+(st?'powtórka':'nowe')+'</span></div>'+(tr==='mc'||tr==='tw'||tr==='sluch'||tr==='fiszka'?'':'<p class="pl">'+esc(biez.pl||'')+'</p>');
  if(tr==='mc'){
   h+='<p class="pl">'+esc(biez.q)+(biez.au?' <button id="aud" title="Wymowa">🔊</button>':'')+'</p><div class="opcje">'+biez.o.map((o,j)=>'<button data-o="'+j+'">'+(j+1)+'. '+esc(o)+'</button>').join('')+'</div><div class="row" style="display:none"><button id="spr"></button></div>';
  }else if(tr==='tw'){
@@ -205,6 +211,8 @@ function nastepne(){
   h+='<p class="enl">'+out.join(' ')+'</p><div class="row"><button class="pri" id="spr">Sprawdź</button><button id="podp">Podpowiedź</button></div>';
  }else if(tr==='sluch'){
   h+='<p class="small">Posłuchaj zdania po angielsku i zapisz je. Polskie tłumaczenie zobaczysz po sprawdzeniu.</p><div class="row"><button id="aud2">🔊 Odtwórz jeszcze raz</button><button id="wolno">🐢 Wolniej</button></div><textarea id="odp" placeholder="Co słyszysz" autocapitalize="sentences" spellcheck="false"></textarea><div class="row"><button class="pri" id="spr">Sprawdź</button></div>';
+ }else if(tr==='fiszka'){
+  h+='<p class="small">Fiszka: jak to powiesz po angielsku?</p><p class="pl fisz">'+biez.k.map(k=>esc(k[1]||'')).join('<br>')+'</p><div class="row"><button class="pri" id="spr">Odwróć</button></div>';
  }else if(tr==='pisz'){
   h+='<textarea id="odp" placeholder="Twoje tłumaczenie po angielsku" autocapitalize="sentences" spellcheck="false"></textarea><div class="row"><button class="pri" id="spr">Sprawdź</button>'+(SR?'<button id="mik">🎤 Powiedz</button>':'')+'</div>';
  }else{
@@ -243,6 +251,7 @@ function sprawdz(){
   if(biez.wyj)h+=kom(biez.wyj);
  }else if(t&&odp){const r=porownaj(biez.en,odp);h+='<div class="en">'+r.html+'</div><div class="you">'+r.yh+'</div>';
   const p=Math.round(r.p*100);sugestia=p>=95?3:p>=75?2:1;h+='<div class="score" style="color:var(--'+(p>=95?'ok':p>=75?'warn':'bad')+')">Zgodność z wersją z książki: '+p+'%</div>';if(trybKarty()==='sluch')h+='<div class="you">'+esc(biez.pl||'')+'</div>'}
+ else if(trybKarty()==='fiszka'){sugestia=3;h+='<div class="haslo fisz">'+biez.k.map(k=>'<b>'+esc(k[0])+'</b>').join('<br>')+'</div><div class="en">'+esc(biez.en)+'</div><div class="you">'+esc(biez.pl||'')+'</div>'}
  else{h+='<div class="en">'+esc(biez.en)+'</div>';sugestia=3;if(biez.k)h+='<div class="haslo">'+biez.k.map(k=>'<b>'+esc(k[0])+'</b>'+(k[1]?' · '+esc(k[1]):'')).join('<br>')+'</div>'}
  const st=S.c[biez.id],b=st?st.b:0;
  const nz=g=>{const nb=nowyStan(b,g,!st).b;return g===1?'dziś':INT[nb]===1?'jutro':INT[nb]+' dni'};
@@ -322,7 +331,7 @@ function rysujPostep(){
 function ustawienia(){
  const u=U();$('#u_nowe').value=u.nowe;$('#u_min').value=u.min;const wl=wlaczone();$('#u_zrl').innerHTML=ZRODLA.filter(x=>ZD.some(s=>s.z===x.z)).map(x=>'<label><input type="checkbox" value="'+x.z+'"'+(wl.includes(x.z)?' checked':'')+'> '+esc(x.n)+'</label>').join('');$('#u_tryb').value=u.tryb;$('#u_tts').checked=!!u.tts;
  const tp=TYT.pv||{};$('#u_od').innerHTML=Object.keys(tp).map(k=>'<option value="'+k+'">'+k+'. '+esc(tp[k])+'</option>').join('');$('#u_od').value=u.od;
- const zm=()=>{S.u={nowe:+$('#u_nowe').value||0,min:+$('#u_min').value||20,zl:[...document.querySelectorAll('#u_zrl input:checked')].map(x=>x.value),zn:[...document.querySelectorAll('#u_zrl input')].map(x=>x.value),od:+$('#u_od').value||1,tryb:$('#u_tryb').value,tts:$('#u_tts').checked,t:Date.now()};zapiszLok();wyslij();pokazCzas()};
+ const zm=()=>{S.u={nowe:+$('#u_nowe').value||0,v:2,min:+$('#u_min').value||5,zl:[...document.querySelectorAll('#u_zrl input:checked')].map(x=>x.value),zn:[...document.querySelectorAll('#u_zrl input')].map(x=>x.value),od:+$('#u_od').value||1,tryb:$('#u_tryb').value,tts:$('#u_tts').checked,t:Date.now()};zapiszLok();wyslij();pokazCzas()};
  ['#u_nowe','#u_min','#u_zrl','#u_od','#u_tryb','#u_tts'].forEach(s=>$(s).onchange=()=>{zm();if(!$('#wyn')||!$('#wyn').dataset.ok){if(biez)Q.unshift(biez);zbudujKolejke();nastepne()}});
 }
 
