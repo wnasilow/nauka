@@ -19,6 +19,7 @@
     {"name": "Angielski", "url": "angielski/"},
     {"name": "Kurs KPP", "url": "kpp/"},
     {"name": "Boks", "url": "boks/"},
+    {"name": "Worek", "url": "worek/"},
     {"name": "Ćwiczenia", "url": "cwiczenia/"}
   ]
 }
