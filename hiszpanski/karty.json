@@ -1,0 +1,3332 @@
+[
+{
+"id": "5e06bd15f983",
+"f": "tak",
+"lf": "PL",
+"b": "sí",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "fd1286353570",
+"f": "nie",
+"lf": "PL",
+"b": "no",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "95cb0bfd2977",
+"f": "i",
+"lf": "PL",
+"b": "y",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "e392209eb260",
+"f": "(bardzo) proszę",
+"lf": "PL",
+"b": "por favor",
+"bs": "Un café, por favor.",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "a30b3970f3a5",
+"f": "dziękuję",
+"lf": "PL",
+"b": "gracias",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "f965d0ccc699",
+"f": "dziękuję bardzo",
+"lf": "PL",
+"b": "muchas gracias",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "671cfd4fde3f",
+"f": "nie ma za co",
+"lf": "PL",
+"b": "de nada",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "e2b4cc30bbd6",
+"f": "przepraszam",
+"lf": "PL",
+"b": "perdón",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "8ed6c5b12fe8",
+"f": "oczywiście",
+"lf": "PL",
+"b": "por supuesto",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "6610e63595bc",
+"f": "Cześć! (na powitanie)",
+"lf": "PL",
+"b": "¡Hola!",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "b086f35d76a9",
+"f": "Dzień dobry! (przed południem)",
+"lf": "PL",
+"b": "¡Buenos días!",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "4297ea94d46c",
+"f": "Dzień dobry! (po południu)",
+"lf": "PL",
+"b": "¡Buenas tardes!",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "65e4fcab57e8",
+"f": "Dobry wieczór! / Dobranoc!",
+"lf": "PL",
+"b": "¡Buenas noches!",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "6353e0a42a41",
+"f": "Do widzenia!",
+"lf": "PL",
+"b": "¡Adiós!",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "ff66272847fe",
+"f": "Cześć! (na pożegnanie)",
+"lf": "PL",
+"b": "¡Chao!",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "3e20d21ba626",
+"f": "Do później!",
+"lf": "PL",
+"b": "¡Hasta luego!",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "a888b754fa78",
+"f": "Do jutra!",
+"lf": "PL",
+"b": "¡Hasta mañana!",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "8ac82e13243b",
+"f": "Jak się masz?",
+"lf": "PL",
+"b": "¿Cómo estás?",
+"bs": "Estoy bien, gracias.",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "d4e2f6084164",
+"f": "dobrze",
+"lf": "PL",
+"b": "bien",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "1185b728e990",
+"f": "źle",
+"lf": "PL",
+"b": "mal",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "060e5a621450",
+"f": "świetnie",
+"lf": "PL",
+"b": "genial",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "f9d4d5f29080",
+"f": "Jak się nazywasz?",
+"lf": "PL",
+"b": "¿Cómo te llamas?",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "07a5cd354ab1",
+"f": "Nazywam się…",
+"lf": "PL",
+"b": "Me llamo…",
+"bs": "Me llamo Ana.",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "d9eeb1b6d07f",
+"f": "Jestem z Polski",
+"lf": "PL",
+"b": "Soy de Polonia",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "449b0a0e511f",
+"f": "Skąd jesteś?",
+"lf": "PL",
+"b": "¿De dónde eres?",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "6c3a47647674",
+"f": "A ty?",
+"lf": "PL",
+"b": "¿Y tú?",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "57683e9d1a1f",
+"f": "Jasne, że tak",
+"lf": "PL",
+"b": "Claro que sí",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "90aae5f52f5f",
+"f": "Nie rozumiem",
+"lf": "PL",
+"b": "No entiendo",
+"bs": "",
+"lb": "ES",
+"t": "Powitania i zwroty",
+"p": "A1"
+},
+{
+"id": "588912331ded",
+"f": "Mam trzydzieści lat",
+"lf": "PL",
+"b": "Tengo treinta años",
+"bs": "",
+"lb": "ES",
+"t": "O sobie",
+"p": "A1"
+},
+{
+"id": "d0bd2ca8de9c",
+"f": "Mieszkam w mieście",
+"lf": "PL",
+"b": "Vivo en la ciudad",
+"bs": "",
+"lb": "ES",
+"t": "O sobie",
+"p": "A1"
+},
+{
+"id": "7c33bd166811",
+"f": "Pracuję jako…",
+"lf": "PL",
+"b": "Trabajo como…",
+"bs": "Trabajo como profesor.",
+"lb": "ES",
+"t": "O sobie",
+"p": "A1"
+},
+{
+"id": "361d72281ef5",
+"f": "Mam dwoje dzieci",
+"lf": "PL",
+"b": "Tengo dos hijos",
+"bs": "",
+"lb": "ES",
+"t": "O sobie",
+"p": "A1"
+},
+{
+"id": "2bc56e94a8ac",
+"f": "Mam córkę",
+"lf": "PL",
+"b": "Tengo una hija",
+"bs": "",
+"lb": "ES",
+"t": "O sobie",
+"p": "A1"
+},
+{
+"id": "e4d9fc8ee998",
+"f": "Jestem żonaty / zamężna",
+"lf": "PL",
+"b": "Estoy casado / casada",
+"bs": "",
+"lb": "ES",
+"t": "O sobie",
+"p": "A1"
+},
+{
+"id": "ee54964fcc00",
+"f": "Jestem głodny",
+"lf": "PL",
+"b": "Tengo hambre",
+"bs": "",
+"lb": "ES",
+"t": "O sobie",
+"p": "A1"
+},
+{
+"id": "07a6584a5ff3",
+"f": "Mam pragnienie",
+"lf": "PL",
+"b": "Tengo sed",
+"bs": "",
+"lb": "ES",
+"t": "O sobie",
+"p": "A1"
+},
+{
+"id": "62c0b616a7b6",
+"f": "Jest mi zimno",
+"lf": "PL",
+"b": "Tengo frío",
+"bs": "",
+"lb": "ES",
+"t": "O sobie",
+"p": "A1"
+},
+{
+"id": "bd8ddbe92f91",
+"f": "Jestem zmęczony",
+"lf": "PL",
+"b": "Estoy cansado",
+"bs": "",
+"lb": "ES",
+"t": "O sobie",
+"p": "A1"
+},
+{
+"id": "81f0c1ac62c1",
+"f": "Mój ojciec nazywa się…",
+"lf": "PL",
+"b": "Mi padre se llama…",
+"bs": "",
+"lb": "ES",
+"t": "O sobie",
+"p": "A1"
+},
+{
+"id": "d1aedbf28aed",
+"f": "Moi rodzice nazywają się…",
+"lf": "PL",
+"b": "Mis padres se llaman…",
+"bs": "",
+"lb": "ES",
+"t": "O sobie",
+"p": "A1"
+},
+{
+"id": "74cbf12e072b",
+"f": "zero",
+"lf": "PL",
+"b": "cero",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "873f45da3e67",
+"f": "jeden",
+"lf": "PL",
+"b": "uno / un / una",
+"bs": "un libro, una casa",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "e67f16d28ac3",
+"f": "dwa",
+"lf": "PL",
+"b": "dos",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "0c9598733896",
+"f": "trzy",
+"lf": "PL",
+"b": "tres",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "a37e3bea6f0b",
+"f": "cztery",
+"lf": "PL",
+"b": "cuatro",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "a097b33b7758",
+"f": "pięć",
+"lf": "PL",
+"b": "cinco",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "ba1579348513",
+"f": "sześć",
+"lf": "PL",
+"b": "seis",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "c0bdfc8b5282",
+"f": "siedem",
+"lf": "PL",
+"b": "siete",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "311047fbb074",
+"f": "osiem",
+"lf": "PL",
+"b": "ocho",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "0a1307a02953",
+"f": "dziewięć",
+"lf": "PL",
+"b": "nueve",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "8c95def646b6",
+"f": "dziesięć",
+"lf": "PL",
+"b": "diez",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "3841f10e3a41",
+"f": "piętnaście",
+"lf": "PL",
+"b": "quince",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "3b1b17811d3b",
+"f": "dwadzieścia",
+"lf": "PL",
+"b": "veinte",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "0f02d36805a0",
+"f": "trzydzieści",
+"lf": "PL",
+"b": "treinta",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "00ae8491bb11",
+"f": "trzydzieści pięć",
+"lf": "PL",
+"b": "treinta y cinco",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "746d329adb52",
+"f": "czterdzieści pięć",
+"lf": "PL",
+"b": "cuarenta y cinco",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "2786f4877b90",
+"f": "sto",
+"lf": "PL",
+"b": "cien",
+"bs": "cien personas (sto osób)",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "6e465835de4b",
+"f": "sto jeden",
+"lf": "PL",
+"b": "ciento uno",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "d34e45415413",
+"f": "tysiąc",
+"lf": "PL",
+"b": "mil",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A1"
+},
+{
+"id": "ae7d9bc3628e",
+"f": "milion",
+"lf": "PL",
+"b": "un millón de",
+"bs": "un millón de personas",
+"lb": "ES",
+"t": "Liczby",
+"p": "A2"
+},
+{
+"id": "e09be262db73",
+"f": "pierwszy",
+"lf": "PL",
+"b": "primero / primer",
+"bs": "el primer día",
+"lb": "ES",
+"t": "Liczby",
+"p": "A2"
+},
+{
+"id": "d899f3b9c4f0",
+"f": "drugi",
+"lf": "PL",
+"b": "segundo",
+"bs": "el segundo piso",
+"lb": "ES",
+"t": "Liczby",
+"p": "A2"
+},
+{
+"id": "859823b0347e",
+"f": "trzeci",
+"lf": "PL",
+"b": "tercero / tercer",
+"bs": "el tercer piso",
+"lb": "ES",
+"t": "Liczby",
+"p": "A2"
+},
+{
+"id": "e8c9c84d863d",
+"f": "czwarty",
+"lf": "PL",
+"b": "cuarto",
+"bs": "",
+"lb": "ES",
+"t": "Liczby",
+"p": "A2"
+},
+{
+"id": "adf00188e3b8",
+"f": "pierwsza (rodzaj żeński)",
+"lf": "PL",
+"b": "primera",
+"bs": "la primera vez",
+"lb": "ES",
+"t": "Liczby",
+"p": "A2"
+},
+{
+"id": "8ed809e45e8c",
+"f": "poniedziałek",
+"lf": "PL",
+"b": "lunes",
+"bs": "los días de la semana se escriben en minúscula",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "fd13879eb1d3",
+"f": "wtorek",
+"lf": "PL",
+"b": "martes",
+"bs": "los días de la semana se escriben en minúscula",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "b12d50c10d30",
+"f": "środa",
+"lf": "PL",
+"b": "miércoles",
+"bs": "los días de la semana se escriben en minúscula",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "5abc9649038e",
+"f": "czwartek",
+"lf": "PL",
+"b": "jueves",
+"bs": "los días de la semana se escriben en minúscula",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "fe728cf4e64a",
+"f": "piątek",
+"lf": "PL",
+"b": "viernes",
+"bs": "los días de la semana se escriben en minúscula",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "1e73aa8ef0e1",
+"f": "sobota",
+"lf": "PL",
+"b": "sábado",
+"bs": "los días de la semana se escriben en minúscula",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "da41631035e4",
+"f": "niedziela",
+"lf": "PL",
+"b": "domingo",
+"bs": "los días de la semana se escriben en minúscula",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "6d5e647d87a5",
+"f": "styczeń",
+"lf": "PL",
+"b": "enero",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "1bbd84f9f9b2",
+"f": "luty",
+"lf": "PL",
+"b": "febrero",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "4e9772fbe795",
+"f": "marzec",
+"lf": "PL",
+"b": "marzo",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "2fae671016c4",
+"f": "kwiecień",
+"lf": "PL",
+"b": "abril",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "b2479b710dc6",
+"f": "maj",
+"lf": "PL",
+"b": "mayo",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "d55b5e88459a",
+"f": "czerwiec",
+"lf": "PL",
+"b": "junio",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "52336104be24",
+"f": "lipiec",
+"lf": "PL",
+"b": "julio",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "5a3c84cbf010",
+"f": "sierpień",
+"lf": "PL",
+"b": "agosto",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "ba8e2b5f5fa8",
+"f": "wrzesień",
+"lf": "PL",
+"b": "septiembre",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "ed4c92843547",
+"f": "październik",
+"lf": "PL",
+"b": "octubre",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "69fab63d9a94",
+"f": "listopad",
+"lf": "PL",
+"b": "noviembre",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "953567227110",
+"f": "grudzień",
+"lf": "PL",
+"b": "diciembre",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "ec80f5690620",
+"f": "dzisiaj",
+"lf": "PL",
+"b": "hoy",
+"bs": "Hoy es lunes.",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "d2617dbaadf4",
+"f": "wczoraj",
+"lf": "PL",
+"b": "ayer",
+"bs": "Ayer fue domingo.",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "8727ae650349",
+"f": "jutro",
+"lf": "PL",
+"b": "mañana",
+"bs": "Mañana es martes.",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "d45883f7421c",
+"f": "w zeszłym tygodniu",
+"lf": "PL",
+"b": "la semana pasada",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A2"
+},
+{
+"id": "eeb9e7583538",
+"f": "trzy dni temu",
+"lf": "PL",
+"b": "hace tres días",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A2"
+},
+{
+"id": "f090afb8cb65",
+"f": "rano",
+"lf": "PL",
+"b": "por la mañana",
+"bs": "Estudio por la mañana.",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "57a50b9925c9",
+"f": "po południu",
+"lf": "PL",
+"b": "por la tarde",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "152b55e11c37",
+"f": "wieczorem / w nocy",
+"lf": "PL",
+"b": "por la noche",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "f9555b50b884",
+"f": "Która jest godzina?",
+"lf": "PL",
+"b": "¿Qué hora es?",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "ac713a746930",
+"f": "Jest pierwsza",
+"lf": "PL",
+"b": "Es la una",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "7a4e13c80e45",
+"f": "Jest druga",
+"lf": "PL",
+"b": "Son las dos",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "9b16682d31e7",
+"f": "równo (o pełnej godzinie)",
+"lf": "PL",
+"b": "en punto",
+"bs": "Son las nueve en punto.",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "4f77d0289a2a",
+"f": "kwadrans po",
+"lf": "PL",
+"b": "y cuarto",
+"bs": "Son las tres y cuarto.",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "5c1c80096ee6",
+"f": "wpół (pół po pełnej)",
+"lf": "PL",
+"b": "y media",
+"bs": "Son las nueve y media.",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "c75a5379256e",
+"f": "za kwadrans",
+"lf": "PL",
+"b": "menos cuarto",
+"bs": "Son las cuatro menos cuarto.",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "ee81e2090993",
+"f": "wiosna",
+"lf": "PL",
+"b": "la primavera",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "0c5aef1466e3",
+"f": "lato",
+"lf": "PL",
+"b": "el verano",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "3655a2c7e123",
+"f": "jesień",
+"lf": "PL",
+"b": "el otoño",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "0917f817b969",
+"f": "zima",
+"lf": "PL",
+"b": "el invierno",
+"bs": "",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "e14a551d897f",
+"f": "od… do…",
+"lf": "PL",
+"b": "de… a…",
+"bs": "de 8 a 5",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "50f42e29d65b",
+"f": "przed (czymś)",
+"lf": "PL",
+"b": "antes de",
+"bs": "antes de trabajar",
+"lb": "ES",
+"t": "Czas i kalendarz",
+"p": "A1"
+},
+{
+"id": "bb67030c2fcb",
+"f": "rodzina",
+"lf": "PL",
+"b": "la familia",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "718435f1c47f",
+"f": "ojciec",
+"lf": "PL",
+"b": "el padre",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "a0db3082a78c",
+"f": "matka",
+"lf": "PL",
+"b": "la madre",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "6540f2953b1b",
+"f": "syn",
+"lf": "PL",
+"b": "el hijo",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "27351904c1ef",
+"f": "córka",
+"lf": "PL",
+"b": "la hija",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "8cef02070427",
+"f": "mąż",
+"lf": "PL",
+"b": "el marido",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "1f435b9aca67",
+"f": "żona",
+"lf": "PL",
+"b": "la mujer / la esposa",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "3fd29a6daf72",
+"f": "brat",
+"lf": "PL",
+"b": "el hermano",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "7f92ddf46c4c",
+"f": "siostra",
+"lf": "PL",
+"b": "la hermana",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "733a89c3e732",
+"f": "dziadek",
+"lf": "PL",
+"b": "el abuelo",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "8c4715c9a1bc",
+"f": "babcia",
+"lf": "PL",
+"b": "la abuela",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "f6f6d334e364",
+"f": "wnuk",
+"lf": "PL",
+"b": "el nieto",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "a72e4253824e",
+"f": "wujek",
+"lf": "PL",
+"b": "el tío",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "5bec46cf19a3",
+"f": "przyjaciel / przyjaciółka",
+"lf": "PL",
+"b": "el amigo / la amiga",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "5176121c7013",
+"f": "dzieci",
+"lf": "PL",
+"b": "los niños",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "58a64be2dcc1",
+"f": "chłopak / dziewczyna",
+"lf": "PL",
+"b": "el chico / la chica",
+"bs": "",
+"lb": "ES",
+"t": "Rodzina i ludzie",
+"p": "A1"
+},
+{
+"id": "fece107f15ac",
+"f": "chleb",
+"lf": "PL",
+"b": "el pan",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "6cf99f049123",
+"f": "ryż",
+"lf": "PL",
+"b": "el arroz",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "edfeafb0568d",
+"f": "makaron",
+"lf": "PL",
+"b": "la pasta",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "542047ddb5b7",
+"f": "kurczak",
+"lf": "PL",
+"b": "el pollo",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "8b0db73c625f",
+"f": "mięso",
+"lf": "PL",
+"b": "la carne",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "d41c76cec80e",
+"f": "ryba",
+"lf": "PL",
+"b": "el pescado",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "3d42edf7933d",
+"f": "jajko",
+"lf": "PL",
+"b": "el huevo",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "0af6e3fde0a5",
+"f": "mleko",
+"lf": "PL",
+"b": "la leche",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "76277cc030a3",
+"f": "woda",
+"lf": "PL",
+"b": "el agua",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "b309e34c0e94",
+"f": "kawa",
+"lf": "PL",
+"b": "el café",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "a892e1c21431",
+"f": "herbata",
+"lf": "PL",
+"b": "el té",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "d05c4b93e33e",
+"f": "sól",
+"lf": "PL",
+"b": "la sal",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "422210b0f8d7",
+"f": "jabłko",
+"lf": "PL",
+"b": "la manzana",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "3f0f0080979c",
+"f": "gruszka",
+"lf": "PL",
+"b": "la pera",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "02234fd91e32",
+"f": "truskawki",
+"lf": "PL",
+"b": "las fresas",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "f5ec2885d44b",
+"f": "winogrona",
+"lf": "PL",
+"b": "las uvas",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "4d747cda062d",
+"f": "cebula",
+"lf": "PL",
+"b": "la cebolla",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "fca6d4d92aa1",
+"f": "deser",
+"lf": "PL",
+"b": "el postre",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "309e9e34e9d6",
+"f": "śniadanie",
+"lf": "PL",
+"b": "el desayuno",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "d39e7cb428ba",
+"f": "obiad (główny posiłek)",
+"lf": "PL",
+"b": "la comida",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "68d14837bffc",
+"f": "kolacja",
+"lf": "PL",
+"b": "la cena",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "ae81c1640165",
+"f": "sklep",
+"lf": "PL",
+"b": "la tienda",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "882e7f82f8dd",
+"f": "Ile to kosztuje?",
+"lf": "PL",
+"b": "¿Cuánto cuesta?",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "945f33136b38",
+"f": "Jest drogi / droga",
+"lf": "PL",
+"b": "Es caro / cara",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "112329c5874b",
+"f": "Jest tani / tania",
+"lf": "PL",
+"b": "Es barato / barata",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "3005ac24996c",
+"f": "Chcę to kupić",
+"lf": "PL",
+"b": "Quiero comprar…",
+"bs": "",
+"lb": "ES",
+"t": "Jedzenie i zakupy",
+"p": "A1"
+},
+{
+"id": "81b25948739c",
+"f": "dzielnica",
+"lf": "PL",
+"b": "el barrio",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "cc77ae538332",
+"f": "ratusz",
+"lf": "PL",
+"b": "el ayuntamiento",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "d1308e7d2e9d",
+"f": "piekarnia",
+"lf": "PL",
+"b": "la panadería",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "c4ee15c82065",
+"f": "apteka",
+"lf": "PL",
+"b": "la farmacia",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "7272a3fcb2c8",
+"f": "park",
+"lf": "PL",
+"b": "el parque",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "8fd632b27c6d",
+"f": "supermarket",
+"lf": "PL",
+"b": "el supermercado",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "4c32962c54ce",
+"f": "uniwersytet",
+"lf": "PL",
+"b": "la universidad",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "5a8912001736",
+"f": "restauracja",
+"lf": "PL",
+"b": "el restaurante",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "5361528a03bb",
+"f": "lodziarnia",
+"lf": "PL",
+"b": "la heladería",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "7a0a8927d566",
+"f": "ulica",
+"lf": "PL",
+"b": "la calle",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "146b1a216024",
+"f": "metro",
+"lf": "PL",
+"b": "el metro",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "1c8c182a8cb3",
+"f": "autobus",
+"lf": "PL",
+"b": "el autobús",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "e0375771a2af",
+"f": "na prawo od…",
+"lf": "PL",
+"b": "a la derecha de…",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "d931f28b5d55",
+"f": "na lewo od…",
+"lf": "PL",
+"b": "a la izquierda de…",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "a6c7c88033be",
+"f": "skręć w prawo",
+"lf": "PL",
+"b": "gira a la derecha",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "8155aad7311d",
+"f": "idź prosto",
+"lf": "PL",
+"b": "sigue recto",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "58b2fedc77cd",
+"f": "obok",
+"lf": "PL",
+"b": "al lado de",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "50f3748db276",
+"f": "blisko",
+"lf": "PL",
+"b": "cerca de",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "184717e89fcf",
+"f": "daleko od",
+"lf": "PL",
+"b": "lejos de",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "81ef9fa74138",
+"f": "przed (miejscem)",
+"lf": "PL",
+"b": "delante de",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "084a64df0a24",
+"f": "w centrum",
+"lf": "PL",
+"b": "en el centro",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "a3bfcb1e882c",
+"f": "iść pieszo",
+"lf": "PL",
+"b": "ir a pie",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "c36f4fc5c70e",
+"f": "na wakacjach",
+"lf": "PL",
+"b": "de vacaciones",
+"bs": "",
+"lb": "ES",
+"t": "Miasto i podróże",
+"p": "A1"
+},
+{
+"id": "d70b579be499",
+"f": "dom",
+"lf": "PL",
+"b": "la casa",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "da84060c344d",
+"f": "mieszkanie",
+"lf": "PL",
+"b": "el piso",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "21c245af2df4",
+"f": "salon",
+"lf": "PL",
+"b": "el salón",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "33ee6c90480d",
+"f": "kuchnia",
+"lf": "PL",
+"b": "la cocina",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "f0ea43dddddd",
+"f": "sypialnia",
+"lf": "PL",
+"b": "el dormitorio",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "dc60fe93729f",
+"f": "łazienka",
+"lf": "PL",
+"b": "el cuarto de baño",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "544a83383cca",
+"f": "łóżko",
+"lf": "PL",
+"b": "la cama",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "b9478b94000f",
+"f": "sofa",
+"lf": "PL",
+"b": "el sofá",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "704611752a46",
+"f": "krzesło",
+"lf": "PL",
+"b": "la silla",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "2693bfb600fe",
+"f": "stół",
+"lf": "PL",
+"b": "la mesa",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "32dc8caea3b7",
+"f": "szafa",
+"lf": "PL",
+"b": "el armario",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "0e03ac075546",
+"f": "lampa",
+"lf": "PL",
+"b": "la lámpara",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "a05ff86fbd0f",
+"f": "lodówka",
+"lf": "PL",
+"b": "la nevera",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "4cb283590346",
+"f": "piekarnik",
+"lf": "PL",
+"b": "el horno",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "846b161379e5",
+"f": "okno",
+"lf": "PL",
+"b": "la ventana",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "1777bda345d7",
+"f": "drzwi",
+"lf": "PL",
+"b": "la puerta",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "e01e56786a4b",
+"f": "ściana",
+"lf": "PL",
+"b": "la pared",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "82cac2e4f232",
+"f": "podłoga",
+"lf": "PL",
+"b": "el suelo",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "f63797cf2381",
+"f": "myć się",
+"lf": "PL",
+"b": "lavarse",
+"bs": "Me lavo las manos.",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "c6061a7a8b8f",
+"f": "budzić się",
+"lf": "PL",
+"b": "despertarse",
+"bs": "Me despierto a las seis.",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "2e1b710d6908",
+"f": "wstawać",
+"lf": "PL",
+"b": "levantarse",
+"bs": "Me levanto a las siete.",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "dd15b455ffb0",
+"f": "brać prysznic",
+"lf": "PL",
+"b": "ducharse",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "6326f0aa1d87",
+"f": "ubierać się",
+"lf": "PL",
+"b": "vestirse",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "60e11db3edd6",
+"f": "kłaść się spać",
+"lf": "PL",
+"b": "acostarse",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "9072721b2b1e",
+"f": "odpoczywać",
+"lf": "PL",
+"b": "relajarse",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "94113f9f173e",
+"f": "ćwiczyć",
+"lf": "PL",
+"b": "hacer ejercicio",
+"bs": "",
+"lb": "ES",
+"t": "Dom i codzienność",
+"p": "A1"
+},
+{
+"id": "7c355082b0e0",
+"f": "prawnik / prawniczka",
+"lf": "PL",
+"b": "el abogado / la abogada",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "df746bcc2537",
+"f": "lekarz / lekarka",
+"lf": "PL",
+"b": "el médico / la médica",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "64f62092af34",
+"f": "nauczyciel / nauczycielka",
+"lf": "PL",
+"b": "el profesor / la profesora",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "261a8c33548a",
+"f": "inżynier / inżynierka",
+"lf": "PL",
+"b": "el ingeniero / la ingeniera",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "c86c3ca44d6a",
+"f": "dziennikarz / dziennikarka",
+"lf": "PL",
+"b": "el periodista / la periodista",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "ef36a647130a",
+"f": "pielęgniarz / pielęgniarka",
+"lf": "PL",
+"b": "el enfermero / la enfermera",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "74ec54d65bdf",
+"f": "stolarz / stolarka",
+"lf": "PL",
+"b": "el carpintero / la carpintera",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "c3d5e5396d08",
+"f": "szef kuchni",
+"lf": "PL",
+"b": "el chef / la chef",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "a9a54bda2842",
+"f": "architekt / architektka",
+"lf": "PL",
+"b": "el arquitecto / la arquitecta",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "feaeae5ae443",
+"f": "elektryk",
+"lf": "PL",
+"b": "el electricista",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "b4f6027c3227",
+"f": "piekarz / piekarka",
+"lf": "PL",
+"b": "el panadero / la panadera",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "b414a36843a1",
+"f": "sprzedawca / sprzedawczyni",
+"lf": "PL",
+"b": "el vendedor / la vendedora",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "87e5df0ac5c0",
+"f": "praca",
+"lf": "PL",
+"b": "el trabajo",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "a4adaa626dee",
+"f": "pracować",
+"lf": "PL",
+"b": "trabajar",
+"bs": "Trabajo en una oficina.",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "ab906f52fdd1",
+"f": "firma",
+"lf": "PL",
+"b": "la empresa",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "4492bb7df6fa",
+"f": "szkoła podstawowa",
+"lf": "PL",
+"b": "el colegio",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A1"
+},
+{
+"id": "010d55027b7a",
+"f": "kierunek studiów",
+"lf": "PL",
+"b": "la carrera",
+"bs": "Mi carrera es Derecho.",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A2"
+},
+{
+"id": "84cc2d9096be",
+"f": "rozmowa kwalifikacyjna",
+"lf": "PL",
+"b": "una entrevista de trabajo",
+"bs": "",
+"lb": "ES",
+"t": "Praca i nauka",
+"p": "A2"
+},
+{
+"id": "918bc01fedd8",
+"f": "wysoki",
+"lf": "PL",
+"b": "alto / alta",
+"bs": "Es muy alto.",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "1672e7198d2f",
+"f": "niski",
+"lf": "PL",
+"b": "bajo / baja",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "0208599be47b",
+"f": "szczupły",
+"lf": "PL",
+"b": "delgado / delgada",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "a29c37c0f889",
+"f": "gruby",
+"lf": "PL",
+"b": "gordo / gorda",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "f29e22fbc391",
+"f": "ciemnowłosy / brunet",
+"lf": "PL",
+"b": "moreno / morena",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "93eeec1046bf",
+"f": "blondyn",
+"lf": "PL",
+"b": "rubio / rubia",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "18ad35502472",
+"f": "młody",
+"lf": "PL",
+"b": "joven",
+"bs": "Es joven.",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "07f8d6fdbc7b",
+"f": "stary",
+"lf": "PL",
+"b": "viejo / vieja",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "1b59dfddc62d",
+"f": "ładny",
+"lf": "PL",
+"b": "guapo / guapa",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "88e8bb8c7065",
+"f": "brzydki",
+"lf": "PL",
+"b": "feo / fea",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "bbd40011f419",
+"f": "sympatyczny",
+"lf": "PL",
+"b": "simpático / simpática",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "e033aff4209e",
+"f": "miły",
+"lf": "PL",
+"b": "amable",
+"bs": "Es muy amable.",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "f47590ee586a",
+"f": "smutny",
+"lf": "PL",
+"b": "triste",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "1768d39c5bb4",
+"f": "niebieski",
+"lf": "PL",
+"b": "azul",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "389bd6de96f4",
+"f": "czerwony",
+"lf": "PL",
+"b": "rojo / roja",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "2030abee0fb9",
+"f": "zielony",
+"lf": "PL",
+"b": "verde",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "c8d4eed396be",
+"f": "biały",
+"lf": "PL",
+"b": "blanco / blanca",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "607df00bfcbd",
+"f": "czarny",
+"lf": "PL",
+"b": "negro / negra",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "b79b164393a1",
+"f": "żółty",
+"lf": "PL",
+"b": "amarillo / amarilla",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "9dfcbe85951c",
+"f": "w paski",
+"lf": "PL",
+"b": "a rayas",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "cb26c620987d",
+"f": "koszula / koszulka",
+"lf": "PL",
+"b": "la camisa / la camiseta",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "9b069f0abf7c",
+"f": "spodnie",
+"lf": "PL",
+"b": "los pantalones",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "7122f340896f",
+"f": "buty",
+"lf": "PL",
+"b": "los zapatos",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "0e640324bffd",
+"f": "sukienka",
+"lf": "PL",
+"b": "el vestido",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "1547c61d3da7",
+"f": "torebka",
+"lf": "PL",
+"b": "el bolso",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "b1f19b3379a2",
+"f": "kapelusz",
+"lf": "PL",
+"b": "el sombrero",
+"bs": "",
+"lb": "ES",
+"t": "Opisywanie (przymiotniki, kolory)",
+"p": "A1"
+},
+{
+"id": "d4a1fe527854",
+"f": "ja jestem (stałe cechy, pochodzenie)",
+"lf": "PL",
+"b": "yo soy",
+"bs": "Yo soy de Polonia.",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "cd5d5964ccf0",
+"f": "ty jesteś",
+"lf": "PL",
+"b": "tú eres",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "91a7d265c7d6",
+"f": "on / ona jest",
+"lf": "PL",
+"b": "él / ella es",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "f5c8246ca196",
+"f": "my jesteśmy",
+"lf": "PL",
+"b": "nosotros somos",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "b4af601343f6",
+"f": "wy jesteście",
+"lf": "PL",
+"b": "vosotros sois",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "06a263fd05be",
+"f": "oni są",
+"lf": "PL",
+"b": "ellos son",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "a99974a1e2d9",
+"f": "ja jestem / jestem gdzieś (położenie, stan)",
+"lf": "PL",
+"b": "yo estoy",
+"bs": "Estoy en casa.",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "3a21d3e60b2f",
+"f": "ty jesteś gdzieś",
+"lf": "PL",
+"b": "tú estás",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "45e215e06d1a",
+"f": "on / ona jest gdzieś",
+"lf": "PL",
+"b": "él / ella está",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "97ca0ae9b6d9",
+"f": "my jesteśmy gdzieś",
+"lf": "PL",
+"b": "nosotros estamos",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "710c1fb87ad5",
+"f": "ja mam",
+"lf": "PL",
+"b": "yo tengo",
+"bs": "Tengo un coche.",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "49d1b8416a23",
+"f": "ty masz",
+"lf": "PL",
+"b": "tú tienes",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "aa0a00cc0881",
+"f": "on / ona ma",
+"lf": "PL",
+"b": "él / ella tiene",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "3d1ef1589c05",
+"f": "my mamy",
+"lf": "PL",
+"b": "nosotros tenemos",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "dfb07c2a0eb4",
+"f": "ja idę / jadę",
+"lf": "PL",
+"b": "yo voy",
+"bs": "Voy al trabajo en metro.",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "bb16d191f241",
+"f": "ty idziesz / jedziesz",
+"lf": "PL",
+"b": "tú vas",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "cfe5c26be460",
+"f": "on / ona idzie",
+"lf": "PL",
+"b": "él / ella va",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "25b2bd5f7021",
+"f": "my idziemy",
+"lf": "PL",
+"b": "nosotros vamos",
+"bs": "",
+"lb": "ES",
+"t": "Ser, estar, tener, ir",
+"p": "A1"
+},
+{
+"id": "23fa3bc3c1f6",
+"f": "mówić (ja mówię)",
+"lf": "PL",
+"b": "yo hablo",
+"bs": "Hablo español.",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "e6b78d189d23",
+"f": "pracować (ja pracuję)",
+"lf": "PL",
+"b": "yo trabajo",
+"bs": "",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "698b1ea88dcf",
+"f": "uczyć się (ja się uczę)",
+"lf": "PL",
+"b": "yo estudio",
+"bs": "",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "21ddc2f12e50",
+"f": "słuchać (ja słucham)",
+"lf": "PL",
+"b": "yo escucho",
+"bs": "",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "36294bb6de36",
+"f": "mieszkać (ja mieszkam)",
+"lf": "PL",
+"b": "yo vivo",
+"bs": "",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "573adfe8b39a",
+"f": "jeść (ja jem)",
+"lf": "PL",
+"b": "yo como",
+"bs": "",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "f76c117f3988",
+"f": "pić (ja piję)",
+"lf": "PL",
+"b": "yo bebo",
+"bs": "",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "5f8c90b5d592",
+"f": "czytać (ja czytam)",
+"lf": "PL",
+"b": "yo leo",
+"bs": "",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "e0c96734fbcb",
+"f": "pisać (ja piszę)",
+"lf": "PL",
+"b": "yo escribo",
+"bs": "",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "deee3f124824",
+"f": "-ar: końcówki (tú, él, nosotros…)",
+"lf": "PL",
+"b": "-as, -a, -amos, -áis, -an",
+"bs": "hablas, habla, hablamos…",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "a514bcc6d72d",
+"f": "-er / -ir: końcówki (tú, él…)",
+"lf": "PL",
+"b": "-es, -e, -emos, -éis, -en",
+"bs": "comes, come, comemos…",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "8a312b209e88",
+"f": "my mówimy / pracujemy",
+"lf": "PL",
+"b": "nosotros hablamos / trabajamos",
+"bs": "",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "ad07b6ead5c5",
+"f": "oni mówią",
+"lf": "PL",
+"b": "ellos hablan",
+"bs": "",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "97827002d69f",
+"f": "wy mówicie",
+"lf": "PL",
+"b": "vosotros habláis",
+"bs": "",
+"lb": "ES",
+"t": "Czasowniki regularne",
+"p": "A1"
+},
+{
+"id": "450993718c3b",
+"f": "chcieć (ja chcę)",
+"lf": "PL",
+"b": "yo quiero",
+"bs": "Quiero un café.",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "a09da62019f3",
+"f": "móc (ja mogę)",
+"lf": "PL",
+"b": "yo puedo",
+"bs": "",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "9c25821b2183",
+"f": "wiedzieć, umieć (ja wiem)",
+"lf": "PL",
+"b": "yo sé",
+"bs": "",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "6d1fddbab4fe",
+"f": "widzieć (ja widzę)",
+"lf": "PL",
+"b": "yo veo",
+"bs": "",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "20c8144187d3",
+"f": "zaczynać (ja zaczynam)",
+"lf": "PL",
+"b": "yo empiezo",
+"bs": "Empiezo a trabajar a las nueve.",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "b006155ab956",
+"f": "grać, bawić się (ja gram)",
+"lf": "PL",
+"b": "yo juego",
+"bs": "Juego con mi hija.",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "843432a17616",
+"f": "wracać (ja wracam)",
+"lf": "PL",
+"b": "yo vuelvo",
+"bs": "",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "51819ef73915",
+"f": "wychodzić (ja wychodzę)",
+"lf": "PL",
+"b": "yo salgo",
+"bs": "",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "96535fc30a9f",
+"f": "musieć (obowiązek)",
+"lf": "PL",
+"b": "tener que + bezokolicznik",
+"bs": "Tengo que estudiar.",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "09d5e59b1572",
+"f": "chcieć coś zrobić",
+"lf": "PL",
+"b": "querer + bezokolicznik",
+"bs": "Quiero dormir.",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "f3cde221c241",
+"f": "zamierzać, mieć zamiar",
+"lf": "PL",
+"b": "ir a + bezokolicznik",
+"bs": "Voy a comer.",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "7ec87155e537",
+"f": "zwykle coś robić",
+"lf": "PL",
+"b": "soler + bezokolicznik",
+"bs": "Suelo ir a pie.",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A2"
+},
+{
+"id": "ebddd6b268d9",
+"f": "jest / są (istnienie)",
+"lf": "PL",
+"b": "hay",
+"bs": "Hay una cama. (bez rodzajnika)",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "4ea1b88a7e07",
+"f": "lubię / podoba mi się",
+"lf": "PL",
+"b": "me gusta / me gustan",
+"bs": "Me gustan los perros.",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "4c80b0c1534b",
+"f": "nie lubię",
+"lf": "PL",
+"b": "no me gusta / no me gustan",
+"bs": "No me gusta el café.",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "18ccfd8e5cef",
+"f": "padać (deszcz)",
+"lf": "PL",
+"b": "llover",
+"bs": "Llueve mucho.",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A1"
+},
+{
+"id": "e0941a8ba504",
+"f": "wydawać pieniądze",
+"lf": "PL",
+"b": "gastar dinero",
+"bs": "",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A2"
+},
+{
+"id": "8aacc99daf33",
+"f": "pożyczać",
+"lf": "PL",
+"b": "prestar",
+"bs": "¿Puedes prestarme tu móvil?",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A2"
+},
+{
+"id": "52491e991ad1",
+"f": "kłamać",
+"lf": "PL",
+"b": "mentir",
+"bs": "",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A2"
+},
+{
+"id": "43e97870fe6f",
+"f": "biegać",
+"lf": "PL",
+"b": "correr",
+"bs": "",
+"lb": "ES",
+"t": "Inne czasowniki",
+"p": "A2"
+},
+{
+"id": "051c7ddce8b7",
+"f": "co?",
+"lf": "PL",
+"b": "¿Qué?",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "8b662bfb5e48",
+"f": "kiedy?",
+"lf": "PL",
+"b": "¿Cuándo?",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "c267a85592a0",
+"f": "gdzie?",
+"lf": "PL",
+"b": "¿Dónde?",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "38140043a2c5",
+"f": "kto?",
+"lf": "PL",
+"b": "¿Quién?",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "477ed134d2c2",
+"f": "dlaczego?",
+"lf": "PL",
+"b": "¿Por qué?",
+"bs": "Porque me gusta.",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "847331a4b945",
+"f": "jak?",
+"lf": "PL",
+"b": "¿Cómo?",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "c3fdd7931dce",
+"f": "ile?",
+"lf": "PL",
+"b": "¿Cuánto?",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "a6d1c03761a9",
+"f": "ponieważ",
+"lf": "PL",
+"b": "porque",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "98fc7b34760f",
+"f": "ale",
+"lf": "PL",
+"b": "pero",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "060ab0c0903d",
+"f": "bardzo",
+"lf": "PL",
+"b": "muy",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "5629cc17d58f",
+"f": "dużo",
+"lf": "PL",
+"b": "mucho",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "05f20a71783d",
+"f": "wszystko",
+"lf": "PL",
+"b": "todo",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "a3fcfe3a3beb",
+"f": "nic",
+"lf": "PL",
+"b": "nada",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "21174b125e34",
+"f": "nigdy",
+"lf": "PL",
+"b": "nunca",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "c29b88730534",
+"f": "zawsze",
+"lf": "PL",
+"b": "siempre",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "ec28be4b33be",
+"f": "czasami",
+"lf": "PL",
+"b": "a veces",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "15e2971b550f",
+"f": "na szczęście",
+"lf": "PL",
+"b": "por suerte",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "b1f6e510eb0f",
+"f": "z",
+"lf": "PL",
+"b": "con",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "7d14c04a713a",
+"f": "bez",
+"lf": "PL",
+"b": "sin",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "fe01be3cb3e2",
+"f": "tutaj",
+"lf": "PL",
+"b": "aquí",
+"bs": "",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "a53228c6c56d",
+"f": "ten / ta (blisko)",
+"lf": "PL",
+"b": "este / esta",
+"bs": "esta casa",
+"lb": "ES",
+"t": "Pytania i słówka funkcyjne",
+"p": "A1"
+},
+{
+"id": "dcc518720f46",
+"f": "pływać (ja pływałem)",
+"lf": "PL",
+"b": "yo nadé",
+"bs": "Ayer nadé en la piscina.",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "1dcebbd2d185",
+"f": "pływałeś (wczoraj)",
+"lf": "PL",
+"b": "tú nadaste",
+"bs": "",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "2d02487c531a",
+"f": "pływał",
+"lf": "PL",
+"b": "él nadó",
+"bs": "",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "b42c84081b82",
+"f": "pływaliśmy (wczoraj)",
+"lf": "PL",
+"b": "nosotros nadamos",
+"bs": "",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "33b540ce1da2",
+"f": "robić (ja zrobiłem)",
+"lf": "PL",
+"b": "yo hice",
+"bs": "Ayer hice una tortilla.",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "6f750bfe2df8",
+"f": "zrobiłeś",
+"lf": "PL",
+"b": "tú hiciste",
+"bs": "",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "688ebcf1955f",
+"f": "zrobiliśmy",
+"lf": "PL",
+"b": "nosotros hicimos",
+"bs": "",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "300d2a5ed12c",
+"f": "byłem / poszedłem",
+"lf": "PL",
+"b": "yo fui",
+"bs": "Ayer fui al cine.",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "6b96557856e3",
+"f": "był / poszedł",
+"lf": "PL",
+"b": "él fue",
+"bs": "",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "f52b7e0de917",
+"f": "miałem",
+"lf": "PL",
+"b": "yo tuve",
+"bs": "Yo tuve mucho frío.",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "ea058cae5159",
+"f": "miał",
+"lf": "PL",
+"b": "él tuvo",
+"bs": "",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "c17f8511416e",
+"f": "wiedziałem",
+"lf": "PL",
+"b": "yo supe",
+"bs": "Yo no supe la respuesta.",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "c7082fc25f14",
+"f": "dałem",
+"lf": "PL",
+"b": "yo di",
+"bs": "Yo le di un regalo.",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "1236d0e16f05",
+"f": "poprosiłem",
+"lf": "PL",
+"b": "yo pedí",
+"bs": "Yo pedí un café.",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "71eb155c5db2",
+"f": "zobaczyłem",
+"lf": "PL",
+"b": "yo vi",
+"bs": "Yo vi una tormenta.",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "eb513bce5652",
+"f": "było (hay → hubo)",
+"lf": "PL",
+"b": "hubo",
+"bs": "Ayer hubo una tormenta.",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "03382ea157a6",
+"f": "zjadłem",
+"lf": "PL",
+"b": "yo comí",
+"bs": "",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "f159d3741624",
+"f": "zjedliśmy",
+"lf": "PL",
+"b": "comimos",
+"bs": "",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "76ee59d57319",
+"f": "bawił się / grał",
+"lf": "PL",
+"b": "jugó",
+"bs": "jugar (on / ona)",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+},
+{
+"id": "a3c943580b6e",
+"f": "w zeszłym roku",
+"lf": "PL",
+"b": "el año pasado",
+"bs": "el año pasado viajamos",
+"lb": "ES",
+"t": "Przeszłość (indefinido)",
+"p": "A2"
+}
+]
