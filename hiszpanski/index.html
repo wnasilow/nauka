@@ -70,6 +70,7 @@ ul.list button{background:none;border:0;font-size:1.2rem;cursor:pointer;color:va
 .feed input{flex:1;min-width:0;font:400 .9rem ui-monospace,Menlo,monospace;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 audio{width:100%;margin-top:6px}
 a{color:var(--accent)}
+.ocena{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.ocena .big{min-height:60px;font-size:1.15rem;border-radius:14px}#pokazOdp{grid-column:1/-1}.ocena .nie{border-color:var(--accent);color:var(--accent)}.ocena .tak{background:#1f7a3f;border-color:#1f7a3f;color:#fff}
 [hidden]{display:none!important}
 .empty{padding:40px 0;text-align:center;color:var(--muted)}
 </style>
@@ -90,7 +91,6 @@ a{color:var(--accent)}
   <div class="row">
     <select id="zakres" aria-label="Zakres"></select>
     <button class="btn" id="kier" title="Kierunek">PL → ES</button>
-    <button class="btn" id="umiem" aria-pressed="false" title="Umiem, nie pokazuj w nauce">○ Umiem</button>
     <button class="btn" id="trudna" aria-pressed="false" title="Dodaj do trudnych">☆ Trudna</button>
     <button class="btn" id="mieszaj" aria-pressed="false">Wymieszaj</button>
     <button class="btn" id="wycisz" aria-pressed="false">🔊 Dźwięk</button>
@@ -98,7 +98,12 @@ a{color:var(--accent)}
   <div class="card" id="karta" tabindex="0" aria-live="polite">
     <div class="meta"><span class="side" id="strona">PL</span><span id="pozycja"></span></div>
     <div class="txt"><div><div id="tekst"></div><div class="maly" id="maly"></div></div></div>
-    <div class="hint">Dotknij, aby odwrócić</div>
+    <div class="hint">Dotknij, aby odwrócić · strzałki ← → przewijają</div>
+  </div>
+  <div class="ocena">
+    <button class="btn big" id="pokazOdp">Pokaż odpowiedź</button>
+    <button class="btn big nie" id="nieUmiem" hidden>✗ Jeszcze nie</button>
+    <button class="btn big tak" id="tak" hidden>✓ Umiem</button>
   </div>
   <div class="bar"><i id="pasek"></i></div>
   <p class="small muted" id="dzisInfo"></p>
@@ -167,14 +172,14 @@ function zbudujTalie(){
 }
 function pokaz(){
   const k=biezaca(),karta=$('#karta');
-  if(!k){$('#tekst').textContent='Brak fiszek';$('#pozycja').textContent='';return}
+  if(!k){$('#pokazOdp').hidden=true;$('#nieUmiem').hidden=$('#tak').hidden=true;$('#tekst').textContent=KARTY.length?'Wszystkie karty z tego zakresu umiesz':'Brak fiszek';$('#maly').textContent='';$('#pozycja').textContent='';return}
   const j=stronaJez();
   karta.classList.toggle('es',j==='b');
   $('#strona').textContent=j==='f'?k.lf:k.lb;
   $('#tekst').textContent=k[j];
   $('#maly').textContent=j==='b'?(k.bs||''):'';
   $('#trudna').textContent=jest('tr',k.id)?'★ Trudna':'☆ Trudna';$('#trudna').setAttribute('aria-pressed',jest('tr',k.id));
-  $('#umiem').textContent=jest('u',k.id)?'✓ Umiem':'○ Umiem';$('#umiem').setAttribute('aria-pressed',jest('u',k.id));
+  $('#pokazOdp').hidden=odwr;$('#nieUmiem').hidden=$('#tak').hidden=!odwr;
   if(odwr)zaliczKarte(k.id);
   $('#pozycja').textContent=(i+1)+' / '+talia.length;
   $('#pasek').style.width=((i+1)/talia.length*100)+'%';
@@ -211,7 +216,7 @@ $('#odwroc').onclick=$('#karta').onclick=()=>{if(gra)ustawGre(false);odwr=!odwr;
 $('#powtorz').onclick=()=>{if(S.wycisz){S.wycisz=false;store.set('wycisz',false);pokazWycisz()}odtworz(stronaJez())};
 $('#wycisz').onclick=()=>{S.wycisz=!S.wycisz;store.set('wycisz',S.wycisz);if(S.wycisz)au.pause();pokazWycisz()};
 $('#karta').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('#odwroc').onclick()}};
-document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')ruch(1);if(e.key==='ArrowLeft')ruch(-1)});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(odwr&&e.key==='1')ocen(false);if(odwr&&e.key==='2')ocen(true);if(e.key==='ArrowRight')ruch(1);if(e.key==='ArrowLeft')ruch(-1)});
 $('#kier').onclick=()=>{S.kier=S.kier==='plen'?'enpl':'plen';store.set('kier',S.kier);$('#kier').textContent=S.kier==='plen'?'PL → ES':'ES → PL';odwr=false;pokaz()};
 $('#mieszaj').onclick=()=>{S.mieszaj=!S.mieszaj;store.set('mieszaj',S.mieszaj);$('#mieszaj').setAttribute('aria-pressed',S.mieszaj);zbudujTalie()};
 $('#zakres').onchange=e=>{S.zakres=e.target.value;store.set('zakres',S.zakres);if(gra)ustawGre(false);zbudujTalie()};
@@ -253,9 +258,13 @@ function wyslijOzn(){if(!SYNC_OZN)return;clearTimeout(tWysl);tWysl=setTimeout(as
 async function pobierzOzn(){if(!SYNC_OZN)return;try{const r=await fetch(SYNC_OZN,{cache:'no-store'});if(!r.ok)throw 0;const zd=(await r.json()).v||{};const nowe=scalOzn(M,zd);
   const zm=JSON.stringify(nowe)!==JSON.stringify(M);M=nowe;store.set('oznaczenia',M);if(JSON.stringify(scalOzn(zd,M))!==JSON.stringify(zd))wyslijOzn();if(zm){odswiezZakres();zbudujTalie();rysujListe()}$('#syncInfo').textContent='Zsynchronizowano'}catch(e){}}
 $('#trudna').onclick=()=>{const k=biezaca();if(!k)return;ustaw('tr',k.id,!jest('tr',k.id));pokaz();odswiezZakres();rysujListe()};
-$('#umiem').onclick=()=>{const k=biezaca();if(!k)return;const v=!jest('u',k.id);ustaw('u',k.id,v);odswiezZakres();rysujListe();
-  if(v&&S.zakres!=='umiem'&&S.pomijaj==='1'){if(gra)ustawGre(false);talia.splice(i,1);if(i>=talia.length)i=0;odwr=false;pokaz()}
-  else if(!v&&S.zakres==='umiem'){if(gra)ustawGre(false);talia.splice(i,1);if(i>=talia.length)i=0;odwr=false;pokaz()}else pokaz()};
+function ocen(umiem){const k=biezaca();if(!k)return;if(gra)ustawGre(false);token++;au.pause();cisza&&cisza();
+  if(jest('u',k.id)!==umiem){ustaw('u',k.id,umiem);odswiezZakres();rysujListe()}
+  const wypada=(umiem&&S.zakres!=='umiem'&&S.pomijaj==='1')||(!umiem&&S.zakres==='umiem');
+  if(wypada){talia.splice(i,1);if(i>=talia.length)i=0}else if(talia.length)i=(i+1)%talia.length;
+  odwr=false;pokaz()}
+$('#tak').onclick=()=>ocen(true);$('#nieUmiem').onclick=()=>ocen(false);
+$('#pokazOdp').onclick=()=>$('#odwroc').onclick();
 let resetKlik=0,tylkoU=false;
 $('#tylkoU').onclick=()=>{tylkoU=!tylkoU;rysujListe()};
 $('#reset').onclick=()=>{const n=KARTY.filter(k=>jest('u',k.id)).length;if(!n){$('#reset').textContent='Nie ma kart „Umiem”';return}

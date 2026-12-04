@@ -69,6 +69,7 @@ ul.list button{background:none;border:0;font-size:1.2rem;cursor:pointer;color:va
 .feed input{flex:1;min-width:0;font:400 .9rem ui-monospace,Menlo,monospace;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 audio{width:100%;margin-top:6px}
 a{color:var(--accent)}
+.ocena{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.ocena .big{min-height:60px;font-size:1.15rem;border-radius:14px}#pokazOdp{grid-column:1/-1}.ocena .nie{border-color:var(--accent);color:var(--accent)}.ocena .tak{background:#1f7a3f;border-color:#1f7a3f;color:#fff}
 [hidden]{display:none!important}
 .empty{padding:40px 0;text-align:center;color:var(--muted)}
 </style>
@@ -89,14 +90,18 @@ a{color:var(--accent)}
   <div class="row">
     <select id="zakres" aria-label="Zakres"></select>
     <button class="btn" id="kier" title="Kierunek">PL → EN</button>
-    <button class="btn" id="umiem" aria-pressed="false" title="Umiem, nie pokazuj w fiszkach">○ Umiem</button>
     <button class="btn" id="mieszaj" aria-pressed="false">Wymieszaj</button>
     <button class="btn" id="wycisz" aria-pressed="false">🔊 Dźwięk</button>
   </div>
   <div class="card" id="karta" tabindex="0" aria-live="polite">
     <div class="meta"><span class="side" id="strona">PL</span><span id="pozycja"></span></div>
     <div class="txt"><div><div id="tekst"></div><div class="maly" id="maly"></div></div></div>
-    <div class="hint">Dotknij, aby odwrócić</div>
+    <div class="hint">Dotknij, aby odwrócić · strzałki ← → przewijają</div>
+  </div>
+  <div class="ocena">
+    <button class="btn big" id="pokazOdp">Pokaż odpowiedź</button>
+    <button class="btn big nie" id="nieUmiem" hidden>✗ Jeszcze nie</button>
+    <button class="btn big tak" id="tak" hidden>✓ Umiem</button>
   </div>
   <div class="bar"><i id="pasek"></i></div>
   <div class="controls" style="margin-top:12px">
@@ -163,8 +168,8 @@ function zbudujTalie(){
 }
 function pokaz(){
   const k=biezaca(),karta=$('#karta');
-  if(!k){$('#tekst').textContent=KARTY.length?'Wszystkie karty z tego zakresu umiesz':'Brak fiszek';$('#maly').textContent='';$('#pozycja').textContent='';return}
-  $('#umiem').textContent=jest(k.id)?'✓ Umiem':'○ Umiem';$('#umiem').setAttribute('aria-pressed',jest(k.id));
+  if(!k){$('#pokazOdp').hidden=true;$('#nieUmiem').hidden=$('#tak').hidden=true;$('#tekst').textContent=KARTY.length?'Wszystkie karty z tego zakresu umiesz':'Brak fiszek';$('#maly').textContent='';$('#pozycja').textContent='';return}
+  $('#pokazOdp').hidden=odwr;$('#nieUmiem').hidden=$('#tak').hidden=!odwr;
   const j=stronaJez();
   karta.classList.toggle('en',j==='b');
   $('#strona').textContent=j==='f'?k.lf:k.lb;
@@ -204,7 +209,7 @@ $('#odwroc').onclick=$('#karta').onclick=()=>{if(gra)ustawGre(false);odwr=!odwr;
 $('#powtorz').onclick=()=>{if(S.wycisz){S.wycisz=false;store.set('wycisz',false);pokazWycisz()}odtworz(stronaJez())};
 $('#wycisz').onclick=()=>{S.wycisz=!S.wycisz;store.set('wycisz',S.wycisz);if(S.wycisz)au.pause();pokazWycisz()};
 $('#karta').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('#odwroc').onclick()}};
-document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')ruch(1);if(e.key==='ArrowLeft')ruch(-1)});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(odwr&&e.key==='1')ocen(false);if(odwr&&e.key==='2')ocen(true);if(e.key==='ArrowRight')ruch(1);if(e.key==='ArrowLeft')ruch(-1)});
 $('#kier').onclick=()=>{S.kier=S.kier==='plen'?'enpl':'plen';store.set('kier',S.kier);$('#kier').textContent=S.kier==='plen'?'PL → EN':'EN → PL';odwr=false;pokaz()};
 $('#mieszaj').onclick=()=>{S.mieszaj=!S.mieszaj;store.set('mieszaj',S.mieszaj);$('#mieszaj').setAttribute('aria-pressed',S.mieszaj);zbudujTalie()};
 $('#zakres').onchange=e=>{S.zakres=e.target.value;store.set('zakres',S.zakres);if(gra)ustawGre(false);zbudujTalie()};
@@ -250,8 +255,13 @@ function rysujListe(){
     b0.onclick=()=>{ustaw(k.id,!jest(k.id));odswiezZakres();zbudujTalie();rysujListe()};
     b1.onclick=()=>grajJedno(k.af);b2.onclick=()=>grajJedno(k.ab);ul.appendChild(li)});
 }
-$('#umiem').onclick=()=>{const k=biezaca();if(!k)return;const v=!jest(k.id);ustaw(k.id,v);odswiezZakres();rysujListe();
-  if((v&&S.zakres!=='umiem'&&S.pomijaj==='1')||(!v&&S.zakres==='umiem')){if(gra)ustawGre(false);talia.splice(i,1);if(i>=talia.length)i=0;odwr=false}pokaz()};
+function ocen(umiem){const k=biezaca();if(!k)return;if(gra)ustawGre(false);token++;au.pause();
+  if(jest(k.id)!==umiem){ustaw(k.id,umiem);odswiezZakres();rysujListe()}
+  const wypada=(umiem&&S.zakres!=='umiem'&&S.pomijaj==='1')||(!umiem&&S.zakres==='umiem');
+  if(wypada){talia.splice(i,1);if(i>=talia.length)i=0}else if(talia.length)i=(i+1)%talia.length;
+  odwr=false;pokaz()}
+$('#tak').onclick=()=>ocen(true);$('#nieUmiem').onclick=()=>ocen(false);
+$('#pokazOdp').onclick=()=>$('#odwroc').onclick();
 $('#tylkoU').onclick=()=>{tylkoU=!tylkoU;rysujListe()};
 $('#reset').onclick=()=>{const n=KARTY.filter(k=>jest(k.id)).length;if(!n){$('#reset').textContent='Nie ma kart „Umiem”';return}
   if(Date.now()-resetKlik>4000){resetKlik=Date.now();$('#reset').textContent='Na pewno? Kliknij jeszcze raz ('+n+')';return}
