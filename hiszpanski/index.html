@@ -90,6 +90,7 @@ a{color:var(--accent)}
   <div class="row">
     <select id="zakres" aria-label="Zakres"></select>
     <button class="btn" id="kier" title="Kierunek">PL → ES</button>
+    <button class="btn" id="umiem" aria-pressed="false" title="Umiem, nie pokazuj w nauce">○ Umiem</button>
     <button class="btn" id="trudna" aria-pressed="false" title="Dodaj do trudnych">☆ Trudna</button>
     <button class="btn" id="mieszaj" aria-pressed="false">Wymieszaj</button>
     <button class="btn" id="wycisz" aria-pressed="false">🔊 Dźwięk</button>
@@ -113,10 +114,13 @@ a{color:var(--accent)}
     <label>Prędkość<select id="tempo"><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select></label>
     <label>Na końcu<select id="petla"><option value="1">zapętl</option><option value="0">zatrzymaj</option></select></label>
     <label>Druga strona<select id="powtorzEn"><option value="1">raz</option><option value="2">dwa razy</option></select></label>
+    <label>Umiane karty<select id="pomijaj"><option value="1">pomijaj</option><option value="0">pokazuj</option></select></label>
   </div>
 </section>
 
 <section id="lista" hidden>
+  <div class="row" style="margin-bottom:8px"><span class="small" id="lUm"></span><button class="btn" id="tylkoU" aria-pressed="false">Tylko umiane</button><button class="btn" id="reset">Cofnij wszystkie „Umiem”</button></div>
+  <p class="small muted">○/✓ przy karcie oznacza albo cofa „Umiem”. Umiane karty znikają tylko z fiszek, lista dnia liczy dalej. <span id="syncInfo"></span></p>
   <ul class="list" id="listaUl"></ul>
 </section>
 
@@ -146,7 +150,8 @@ const store={get(k,d){try{const v=localStorage.getItem('hsz_'+k);return v===null
 let KARTY=[],talia=[],i=0,odwr=false,gra=false,token=0;
 const au=$('#au');
 const S={zakres:store.get('zakres','all'),kier:store.get('kier','plen'),mieszaj:store.get('mieszaj',false),pauza:store.get('pauza','3'),tempo:store.get('tempo','1'),petla:store.get('petla','1'),powtorzEn:store.get('powtorzEn','1'),wycisz:store.get('wycisz',false)};
-for(const k of ['pauza','tempo','petla','powtorzEn']){const el=$('#'+k);el.value=S[k];el.onchange=()=>{S[k]=el.value;store.set(k,el.value)}}
+S.pomijaj=store.get('pomijaj','1');
+for(const k of ['pauza','tempo','petla','powtorzEn','pomijaj']){const el=$('#'+k);el.value=S[k];el.onchange=()=>{S[k]=el.value;store.set(k,el.value)}}
 
 function pierwsza(){return S.kier==='plen'?'f':'b'}
 function druga(){return S.kier==='plen'?'b':'f'}
@@ -155,7 +160,8 @@ function stronaJez(){return odwr?druga():pierwsza()}
 
 function zbudujTalie(){
   const z=S.zakres;
-  let t=z==='all'?KARTY.slice():z==='trudne'?KARTY.filter(k=>TRUDNE[k.id]):/^A[12]$/.test(z)?KARTY.filter(k=>k.p===z):KARTY.filter(k=>'t:'+k.t===z);
+  let t=z==='all'?KARTY.slice():z==='umiem'?KARTY.filter(k=>jest('u',k.id)):z==='trudne'?KARTY.filter(k=>jest('tr',k.id)):/^A[12]$/.test(z)?KARTY.filter(k=>k.p===z):KARTY.filter(k=>'t:'+k.t===z);
+  if(z!=='umiem'&&S.pomijaj==='1')t=t.filter(k=>!jest('u',k.id));
   if(S.mieszaj){for(let a=t.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[t[a],t[b]]=[t[b],t[a]]}}
   talia=t;i=Math.min(store.get('poz_'+S.zakres,0),Math.max(0,t.length-1));odwr=false;pokaz();
 }
@@ -167,7 +173,8 @@ function pokaz(){
   $('#strona').textContent=j==='f'?k.lf:k.lb;
   $('#tekst').textContent=k[j];
   $('#maly').textContent=j==='b'?(k.bs||''):'';
-  $('#trudna').textContent=TRUDNE[k.id]?'★ Trudna':'☆ Trudna';$('#trudna').setAttribute('aria-pressed',!!TRUDNE[k.id]);
+  $('#trudna').textContent=jest('tr',k.id)?'★ Trudna':'☆ Trudna';$('#trudna').setAttribute('aria-pressed',jest('tr',k.id));
+  $('#umiem').textContent=jest('u',k.id)?'✓ Umiem':'○ Umiem';$('#umiem').setAttribute('aria-pressed',jest('u',k.id));
   if(odwr)zaliczKarte(k.id);
   $('#pozycja').textContent=(i+1)+' / '+talia.length;
   $('#pasek').style.width=((i+1)/talia.length*100)+'%';
@@ -233,8 +240,29 @@ function mow(t,jez){return new Promise(res=>{try{cisza();const u=new SpeechSynth
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
 // ---------- trudne karty i cel dnia (20 odwróconych kart odhacza „Hiszpański” na liście dnia) ----------
-let TRUDNE=store.get('trudne',{});
-$('#trudna').onclick=()=>{const k=biezaca();if(!k)return;if(TRUDNE[k.id])delete TRUDNE[k.id];else TRUDNE[k.id]=1;store.set('trudne',TRUDNE);pokaz()};
+// Oznaczenia: M={u:{id:{v,t}}, tr:{id:{v,t}}}; u = umiem, tr = trudna. Synchronizacja przez serwis "hiszpanski" (nowszy znacznik wygrywa).
+let M=store.get('oznaczenia',null);
+if(!M){M={u:{},tr:{}};const st=store.get('trudne',{});for(const id in st)M.tr[id]={v:true,t:1}}
+const jest=(r,id)=>!!(M[r][id]&&M[r][id].v);
+function ustaw(r,id,v){M[r][id]={v,t:Date.now()};store.set('oznaczenia',M);wyslijOzn()}
+function scalOzn(a,b){const r={u:{},tr:{}};for(const x of [a,b])for(const g of ['u','tr'])for(const id in (x&&x[g])||{}){const e=x[g][id];if(!r[g][id]||e.t>r[g][id].t)r[g][id]=e}return r}
+const SYNC_OZN=(()=>{try{const k=localStorage.getItem('nauka_sync_klucz');return k?'https://nieciecz.taile0bd49.ts.net:8443/sync/'+k+'/hiszpanski':''}catch(e){return ''}})();
+let tWysl=null;
+function wyslijOzn(){if(!SYNC_OZN)return;clearTimeout(tWysl);tWysl=setTimeout(async()=>{try{const r=await fetch(SYNC_OZN,{cache:'no-store'});const j=r.ok?await r.json():{};M=scalOzn(M,(j&&j.v)||{});store.set('oznaczenia',M);
+  const w=await fetch(SYNC_OZN,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:M})});$('#syncInfo').textContent=w.ok?'Zsynchronizowano':'Brak połączenia z serwerem'}catch(e){$('#syncInfo').textContent='Brak połączenia z serwerem'}},800)}
+async function pobierzOzn(){if(!SYNC_OZN)return;try{const r=await fetch(SYNC_OZN,{cache:'no-store'});if(!r.ok)throw 0;const zd=(await r.json()).v||{};const nowe=scalOzn(M,zd);
+  const zm=JSON.stringify(nowe)!==JSON.stringify(M);M=nowe;store.set('oznaczenia',M);if(JSON.stringify(scalOzn(zd,M))!==JSON.stringify(zd))wyslijOzn();if(zm){odswiezZakres();zbudujTalie();rysujListe()}$('#syncInfo').textContent='Zsynchronizowano'}catch(e){}}
+$('#trudna').onclick=()=>{const k=biezaca();if(!k)return;ustaw('tr',k.id,!jest('tr',k.id));pokaz();odswiezZakres();rysujListe()};
+$('#umiem').onclick=()=>{const k=biezaca();if(!k)return;const v=!jest('u',k.id);ustaw('u',k.id,v);odswiezZakres();rysujListe();
+  if(v&&S.zakres!=='umiem'&&S.pomijaj==='1'){if(gra)ustawGre(false);talia.splice(i,1);if(i>=talia.length)i=0;odwr=false;pokaz()}
+  else if(!v&&S.zakres==='umiem'){if(gra)ustawGre(false);talia.splice(i,1);if(i>=talia.length)i=0;odwr=false;pokaz()}else pokaz()};
+let resetKlik=0,tylkoU=false;
+$('#tylkoU').onclick=()=>{tylkoU=!tylkoU;rysujListe()};
+$('#reset').onclick=()=>{const n=KARTY.filter(k=>jest('u',k.id)).length;if(!n){$('#reset').textContent='Nie ma kart „Umiem”';return}
+  if(Date.now()-resetKlik>4000){resetKlik=Date.now();$('#reset').textContent='Na pewno? Kliknij jeszcze raz ('+n+')';return}
+  const t=Date.now();for(const id in M.u)if(M.u[id].v)M.u[id]={v:false,t};store.set('oznaczenia',M);wyslijOzn();
+  $('#reset').textContent='Wyczyszczono '+n+' kart';odswiezZakres();zbudujTalie();rysujListe()};
+$('#pomijaj').addEventListener('change',()=>{store.set('pomijaj',S.pomijaj);zbudujTalie()});
 const CEL=20,dz=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
 function DZIS(){return dz(new Date())}
 function pokazDzis(){const d=store.get('dzien',{});const n=d.d===DZIS()?Object.keys(d.k||{}).length:0;
@@ -250,23 +278,33 @@ async function zaliczDzis(){
     await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({v})})}catch(e){}
 }
 
+function odswiezZakres(){
+  const tem=[...new Set(KARTY.map(k=>k.t))],ile=f=>KARTY.filter(f).length,esc=x=>x.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  const nu=ile(k=>jest('u',k.id));
+  const opcje=[['all','Wszystkie ('+KARTY.length+(nu?', umiem '+nu:'')+')'],['A1','Poziom A1 ('+ile(k=>k.p==='A1')+')'],['A2','Poziom A2 ('+ile(k=>k.p==='A2')+')'],['trudne','★ Trudne ('+ile(k=>jest('tr',k.id))+')'],['umiem','✓ Umiem ('+nu+')']].concat(tem.map(t=>['t:'+t,t+' ('+ile(k=>k.t===t)+')']));
+  $('#zakres').innerHTML=opcje.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>').join('');
+  if(!opcje.some(o=>o[0]===S.zakres))S.zakres='all';
+  $('#zakres').value=S.zakres;
+}
+function rysujListe(){
+  const ul=$('#listaUl');ul.innerHTML='';const nu=KARTY.filter(k=>jest('u',k.id)).length;
+  $('#lUm').textContent='Umiem: '+nu+' z '+KARTY.length;$('#tylkoU').setAttribute('aria-pressed',tylkoU);
+  KARTY.filter(k=>!tylkoU||jest('u',k.id)).forEach(k=>{const li=document.createElement('li');
+    li.innerHTML='<span></span><span class="en"></span><span><button aria-label="Umiem"></button><button aria-label="PL">🔊</button><button aria-label="ES">🔊</button></span>';
+    li.children[0].textContent=k.f;li.children[1].textContent=k.b;
+    if(k.bs){const sm=document.createElement('small');sm.textContent=k.bs;li.children[1].appendChild(sm)}
+    const [b0,b1,b2]=li.querySelectorAll('button');b0.textContent=jest('u',k.id)?'✓':'○';b0.title=jest('u',k.id)?'Umiem (kliknij, aby cofnąć)':'Oznacz jako umiem';
+    b0.onclick=()=>{ustaw('u',k.id,!jest('u',k.id));odswiezZakres();zbudujTalie();rysujListe()};
+    b1.onclick=()=>grajJedno(k.af,k.f,'pl-PL');b2.onclick=()=>grajJedno(k.ab,k.b,'es-ES');ul.appendChild(li)});
+}
+
 (async()=>{
   $('#kier').textContent=S.kier==='plen'?'PL → ES':'ES → PL';$('#mieszaj').setAttribute('aria-pressed',S.mieszaj);pokazWycisz();
   try{KARTY=await (await fetch('karty.json',{cache:'no-cache'})).json()}catch(e){KARTY=[]}
   $('#licznik').textContent=KARTY.length+' fiszek';
-  const tem=[...new Set(KARTY.map(k=>k.t))],ile=f=>KARTY.filter(f).length,esc=x=>x.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-  const opcje=[['all','Wszystkie ('+KARTY.length+')'],['A1','Poziom A1 ('+ile(k=>k.p==='A1')+')'],['A2','Poziom A2 ('+ile(k=>k.p==='A2')+')'],['trudne','★ Trudne ('+ile(k=>TRUDNE[k.id])+')']].concat(tem.map(t=>['t:'+t,t+' ('+ile(k=>k.t===t)+')']));
-  $('#zakres').innerHTML=opcje.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>').join('');
-  if(!opcje.some(o=>o[0]===S.zakres))S.zakres='all';
-  $('#zakres').value=S.zakres;
+  odswiezZakres();
   if(!KARTY.length){$('#fiszki').insertAdjacentHTML('afterbegin','<p class="empty">Nie udało się wczytać fiszek.</p>')}
-  zbudujTalie();pokazDzis();
-  const ul=$('#listaUl');
-  KARTY.slice().reverse().forEach(k=>{const li=document.createElement('li');
-    li.innerHTML='<span></span><span class="en"></span><span><button aria-label="PL">🔊</button><button aria-label="ES">🔊</button></span>';
-    li.children[0].textContent=k.f;li.children[1].textContent=k.b;
-    if(k.bs){const sm=document.createElement('small');sm.textContent=k.bs;li.children[1].appendChild(sm)}
-    const [b1,b2]=li.querySelectorAll('button');b1.onclick=()=>grajJedno(k.af,k.f,'pl-PL');b2.onclick=()=>grajJedno(k.ab,k.b,'es-ES');ul.appendChild(li)});
+  zbudujTalie();pokazDzis();rysujListe();pobierzOzn();
   try{const od=await (await fetch('odcinki.json',{cache:'no-cache'})).json();
     $('#odcinki').innerHTML=od.map(o=>'<div class="box"><b></b><span class="muted small"> · '+Math.round(o.sek/60)+' min</span><audio controls preload="none"></audio></div>').join('');
     [...$('#odcinki').children].forEach((d,n)=>{d.querySelector('b').textContent=od[n].tytul;d.querySelector('audio').src=od[n].url});
