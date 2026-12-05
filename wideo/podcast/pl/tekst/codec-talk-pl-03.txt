@@ -1,0 +1,138 @@
+Codec Talk po polsku – 3: Klatki I, P i B: przewidywanie ruchu
+Do lektury: "Frame types", "Temporal redundancy" and "Spatial redundancy" from Moreira's Hands-On Introduction, plus "H.264 Is Magic" by Sid Bala; chapter 3 (prediction model) and chapter 6 (H.264 prediction) of Richardson
+
+Ryan: Cześć i witajcie w Codec Talk po polsku, podcaście dla każdego, kto kiedyś zastanawiał się, jak dwugodzinny film mieści się w telefonie. Tu Ryan, to jest odcinek trzeci, a ze mną, jak zawsze, Sonia.
+
+Sonia: Cześć, Ryan, i cześć wszystkim. W zeszłym odcinku pytaliśmy, po co w ogóle kompresować, i podzieliliśmy świat na codec i container. codec robi ściskanie, a container to pudełko, w którym siedzi wideo, dźwięk i napisy.
+
+Ryan: Czyli codec to sztuczka z zipem, a container to folder. Dziś jest ta ciekawsza część: przewidywanie ruchu.
+
+Sonia: Jeśli czytacie razem z nami, ten odcinek idzie w parze z książką Hands-On Introduction Moreiry, a konkretnie z rozdziałami o typach klatek, o temporal redundancy i o spatial redundancy. Potem artykuł Sida Bali H two six four Is Magic daje przyjemną wycieczkę po temacie. Do cięższej lektury jest książka Iaina Richardsona o standardzie H two six four: rozdział trzeci o modelu predykcji i rozdział szósty o predykcji w H two six four. Nie będziemy wchodzić głęboko. Damy wam słownictwo, żeby te strony wyglądały mniej jak obcy tekst.
+
+Ryan: Czyli książki to zadanie domowe, a my jesteśmy rozgrzewką. Po co wideo w ogóle potrzebuje predykcji?
+
+Sonia: Wyobraź sobie kogoś, kto mówi przed regałem z książkami. Z klatki na klatkę prawie nic się nie zmienia. Wysyłanie każdej klatki w całości to jak wysyłanie tego samego zdjęcia trzydzieści razy na sekundę. Więc enkoder mówi: ta klatka wygląda jak poprzednia, tylko trochę przesunięta. To powtarzanie się w czasie to temporal redundancy.
+
+Ryan: A spatial redundancy to ten sam trik w obrębie jednego obrazu?
+
+Sonia: Tak. Niebo jest w większości tym samym błękitem obok siebie. To daje dwa rodzaje predykcji. intra prediction, gdzie intra znaczy wewnątrz, przewiduje z sąsiednich pikseli w tym samym obrazie. inter prediction, gdzie inter znaczy między, przewiduje z innych obrazów.
+
+Ryan: Nazwijmy typy klatek, bo to przecież tytuł. Zacznijmy od najprostszego.
+
+Sonia: I frame. I oznacza intra-coded, czyli zakodowana wewnątrz. I frame to samodzielny obraz, skompresowany tylko na podstawie siebie, jak pełne zdjęcie. Dekoder może go pokazać, nie wiedząc nic innego. Pierwsza klatka każdego wideo zawsze jest taka, bo nie ma przed nią niczego, do czego można by ją porównać.
+
+Ryan: Czyli to ta droga.
+
+Sonia: Jest największa, bo niesie cały obraz. Kompresja przypomina format obrazów statycznych, na przykład JPEG, czyli Joint Photographic Experts Group, codzienny format zdjęć.
+
+Ryan: Dalej P frame. Predicted?
+
+Sonia: Przewidziana z przeszłości. P frame patrzy wstecz na wcześniejszą klatkę referencyjną i mówi: większość mnie już tam jest, powiedz mi tylko, co się przesunęło. Przykład: czerwona piłka toczy się od lewej do prawej przez trzy klatki. P frame nie wysyła piłki od nowa. Mówi: weź piłkę z poprzedniej klatki i przesuń ją o dwanaście pikseli w prawo.
+
+Ryan: Czyli wysyła notatkę zamiast zdjęcia.
+
+Sonia: Dobre sformułowanie. Potem B frame. B to bi-directional, więc klatka patrzy w obie strony: na klatkę z przeszłości i na klatkę z przyszłości.
+
+Ryan: Z przyszłości? Brzmi jak paradoks czasowy.
+
+Sonia: Tu wchodzi decode order. Enkoder może wysyłać klatki w innej kolejności niż wyświetlanie. Załóżmy, że chcesz zobaczyć klatki od pierwszej do czwartej. Enkoder może wysłać: pierwszą, potem czwartą, potem drugą, a na końcu trzecią. Klatka czwarta to P frame, która przewiduje z pierwszej. Klatka druga, czyli B frame, może korzystać i z pierwszej, i z czwartej.
+
+Ryan: Czyli kolejność dekodowania nie jest kolejnością wyświetlania.
+
+Sonia: Zgadza się. decode order to kolejność, w jakiej bity przychodzą i są przetwarzane. display order to kolejność, w jakiej oglądasz. Dekoder trzyma przyszłą klatkę w pamięci i pokazuje klatki pośrednie, kiedy przychodzi ich kolej. Przykład: ktoś wychodzi zza drzwi. Przeszła klatka go zasłania, przyszła go pokazuje, więc B frame pożycza tę część z przyszłości.
+
+Ryan: Czyli B frame to te sprytne, małe?
+
+Sonia: Zwykle najmniejsze, tak. Ale dokładają opóźnienie i zużycie pamięci, bo dekoder musi czekać na przyszłość. Dlatego rozmowa wideo na żywo używa mało B frame albo wcale. Rozmowy nie da się zbuforować.
+
+Ryan: Ciągle widzę G O P. To zespół muzyczny?
+
+Sonia: Ha, dobra nazwa dla zespołu. G O P to group of pictures: fragment wideo, który zaczyna się od I frame i trwa do następnej. W środku może być na przykład I, B, B, P, B, B, P. Długość to liczba klatek w tym fragmencie. Przy G O P równym pięćdziesiąt i dwudziestu pięciu klatkach na sekundę wychodzi samodzielny obraz co dwie sekundy.
+
+Ryan: Po co nam w ogóle ta długość?
+
+Sonia: Do przewijania. Przeciągasz suwak do minuty czterdziestej, a dekoder potrzebuje punktu startowego, który da się odkodować bez czegokolwiek wcześniej. To są punkty typu keyframe. Zwykła I frame może nim być. Ścisła wersja to I D R frame, czyli Instantaneous Decoder Refresh. Mówi dekoderowi, żeby zapomniał wszystko, co pamięta, bo nic sprzed tego punktu nie jest potrzebne. Dzięki temu to bezpieczne miejsce na skok.
+
+Ryan: Czyli długi G O P oszczędza miejsce, ale przewijanie jest wolne.
+
+Sonia: Dokładnie. Długie G O P to mniej drogich I frame i mniejsze pliki, ale skok w środek może oznaczać cofanie się do ostatniej. Krótkie G O P przewijają się żwawo, ale kosztują więcej bitów.
+
+Ryan: Ciągle wspominasz o reference frame. Czy każda klatka nią jest?
+
+Sonia: Nie. reference frame to taka, z której inne klatki mogą przewidywać. I frame i P frame często są referencjami. B frame zwykle nie, więc można je wyrzucić po wyświetleniu. Myśl o referencji jak o karcie z przepisem, z której inni kucharze przepisują.
+
+Ryan: Jak enkoder znajduje pasującą część?
+
+Sonia: To jest motion estimation. Enkoder bierze blok, powiedzmy szesnaście na szesnaście pikseli, i szuka w pobliżu w klatce referencyjnej najlepszego dopasowania, czyli najmniejszej różnicy. To jak spot the difference, tylko komputer sprawdza setki miejsc.
+
+Ryan: Dekoder nie musi tego wszystkiego szukać?
+
+Sonia: Nie ma potrzeby. Robi motion compensation: kopiuje dopasowany blok z referencji, przesunięty o odchylenie, które enkoder przysłał. motion estimation to szukanie, robione przez enkoder. motion compensation to kopiowanie, robione przez dekoder.
+
+Ryan: A to odchylenie to motion vector?
+
+Sonia: Tak, mała strzałka. Wektor o cztery piksele w prawo i jeden w górę oznacza, że blok przyszedł stamtąd w referencji. Prawdziwy ruch rzadko trafia w całe piksele, więc H two six four pozwala na quarter-pixel precision. Enkoder szacuje wartości między pikselami, więc blok może przesunąć się o ćwierć piksela. Lepsze dopasowanie, mniejsza reszta.
+
+Ryan: Reszta. Jak ostatni kawałek ciasta, którego nikt nie chce?
+
+Sonia: Ha, prawie. Techniczne słowo to residual. Odejmij predykcję od prawdziwego bloku i to, co zostanie, to residual. Jeśli predykcja była dobra, residual jest prawie zerem, a takie coś zapisuje się tanio.
+
+Ryan: A jeśli nie ma przeszłej klatki, jak blok przewiduje sam siebie?
+
+Sonia: Trybami intra prediction modes. Blok przewiduje z sąsiadów, czyli z pikseli tuż nad nim i po lewej, które dekoder już ma. W H two six four blok cztery na cztery ma dziewięć możliwych trybów. Jeden kopiuje rząd nad blokiem prosto w dół. Przykład: jeśli piksele nad nim to jasne niebo, enkoder wybiera tryb, który kontynuuje niebo, i reszta jest bardzo mała.
+
+Ryan: Czyli intra prediction to kuzyn motion compensation, który nigdy nie wychodzi z domu.
+
+Sonia: Ładnie. Ten sam schemat w obu przypadkach: przewiduj, odejmuj, zapisuj to, co zostało.
+
+Ryan: Skąd pochodzą te pomysły?
+
+Sonia: Głównie z Moving Picture Experts Group, czyli MPEG, której wcześniejsze standardy zbudowały ten przepis. H two six four, znany też jako A V C, czyli Advanced Video Coding, dopracował każdy krok o więcej wyborów. Rozdział szósty Richardsona to więc ulepszenie tych samych pomysłów.
+
+Ryan: Dobra, chyba jestem gotowy. Sonia, czas na powtórkę?
+
+Sonia: Czas na powtórkę skrótów. Zaczynaj.
+
+Ryan: intra prediction. Przewidywanie bloku na podstawie sąsiadów w tym samym obrazie.
+
+Sonia: inter prediction. Przewidywanie na podstawie innych obrazów wideo.
+
+Ryan: I frame, czyli intra-coded frame. Samodzielny obraz, który nie potrzebuje innych klatek.
+
+Sonia: P frame, czyli predicted frame. Zbudowana z przeszłości, wysyłana jako notatka o tym, co się przesunęło.
+
+Ryan: B frame, czyli bi-directional frame. Zbudowana z klatek przeszłych i przyszłych.
+
+Sonia: G O P, czyli group of pictures. Fragment, który zaczyna się od I frame.
+
+Ryan: G O P length. Liczba klatek w jednej grupie.
+
+Sonia: keyframe. Punkt, od którego można zacząć dekodowanie, więc przewijanie działa.
+
+Ryan: I D R, czyli Instantaneous Decoder Refresh. Klatka, która czyści pamięć dekodera.
+
+Sonia: decode order. Kolejność, w jakiej bity przychodzą i są przetwarzane.
+
+Ryan: display order. Kolejność, w jakiej oglądasz klatki na ekranie.
+
+Sonia: reference frame. Klatka, z której inne klatki mogą przewidywać.
+
+Ryan: motion estimation. Enkoder szuka najlepiej pasującego bloku.
+
+Sonia: motion compensation. Dekoder kopiuje ten dopasowany blok.
+
+Ryan: motion vector. Strzałka podająca przesunięcie dopasowania.
+
+Sonia: quarter-pixel precision. Ruch mierzony w krokach po ćwierć piksela.
+
+Ryan: residual. Różnica, która zostaje po predykcji.
+
+Sonia: intra prediction modes. Dziewięć sposobów przewidywania bloku cztery na cztery z jego krawędzi.
+
+Ryan: MPEG, czyli Moving Picture Experts Group. Rodzina wcześniejszych standardów.
+
+Sonia: A V C, czyli Advanced Video Coding. Inna nazwa H two six four.
+
+Ryan: To koniec odcinka trzeciego. Idźcie przeczytać te rozdziały i przynieście pytania.
+
+Sonia: Następnym razem: Blocks, Transforms and Quantization. Przynieście kalkulator.

@@ -1,0 +1,55 @@
+C++ Talk po polsku – 5: Pamięć i smart pointery
+Do lektury: chapter 7 of Professional C++ (Memory Management) and chapter 15 of A Tour of C++ (Pointers and Containers)
+
+Ryan: Cześć wszystkim i witamy was w C plus plus Talk po polsku. Jestem Ryan i to jest piąty odcinek z ośmiu. Ostatnim razem omówiliśmy podstawowe operacje: copy, move i R A I I, czyli Resource Acquisition Is Initialization. Wciąż trochę niejasno to rozumiem, więc dziś mam nadzieję, że uda nam się lepiej zaprzyjaźnić z pamięcią. Jak zawsze gości mnie Sonia.
+Sonia: Dzięki, Ryan, i cześć wszystkim. Dziś tematem są pamięć i smart pointers. Ten odcinek idzie w parze z rozdziałem siódmym książki Professional C plus plus, który opisuje zarządzanie pamięcią, oraz z rozdziałem piętnastym książki A Tour of C plus plus, o wskaźnikach i containers. Nie musicie mieć otwartych książek, żeby nadążyć. Celem jest intuicja i słownictwo, dzięki czemu później rozdziały będą się czytać łatwiej.
+Ryan: Świetnie. Zacznijmy od początku. Kiedy program działa, gdzie właściwie mieszka jego pamięć?
+Sonia: Głównie w dwóch miejscach. Pierwsze to stack. Wyobraź sobie stos talerzy w stołówce. Każde wywołanie funkcji kładzie talerz na wierzchu, a kiedy funkcja zwraca wynik, talerz się zdejmuje. Jest szybki, porządny i sam po sobie sprząta. Zwykłe zmienne lokalne, na przykład prosta liczba całkowita, żyją właśnie tam.
+Ryan: Okej, talerze da się sobie wyobrazić. A jakie jest to drugie miejsce?
+Sonia: Free store, które większość ludzi nazywa heap. Pomyśl o nim jak o dużym magazynie. Możesz poprosić o kawałek miejsca o dowolnym rozmiarze, a on zostaje zarezerwowany, dopóki jawnie go nie oddasz. Haczyk jest taki, że nikt za ciebie nie sprząta w magazynie. Tu zaczynają się kłopoty.
+Ryan: Czyli magazyn jest elastyczny, ale bałaganiarski. Jak go poprosić o miejsce?
+Sonia: Przez new. Powiedzmy, że chcesz, żeby wskaźnik p wskazywał na nową liczbę całkowitą z wartością czterdzieści dwa. Piszesz new int, ustawiasz wartość i dostajesz adres. Ten adres to twój kwit odbioru.
+Ryan: A kiedy skończę?
+Sonia: Wołasz delete, i musisz dopasować każde new dokładnie do jednego delete. Zapomnisz o delete i masz memory leak. Magazyn zapełnia się pudełkami, do których nikt już nie ma dostępu.
+Ryan: No dobra, ale program kiedyś się kończy, więc kogo to obchodzi?
+Sonia: Przy krótkim skrypcie szczerze mówiąc nikogo. Ale przy serwerze, który działa miesiącami, wycieki się kumulują, aż maszyna zaczyna się męczyć. A zwykłe owning pointers mają jeszcze dwie pułapki. Pierwsza to dangling pointer. Powiedzmy, że usuwasz pudełko, ale zachowujesz kwit. Potem idziesz pod ten adres i trafiasz na pustą półkę. To, co tam teraz leży, dostajesz: mogą to być śmieci, a mogą być czyjeś dane.
+Ryan: Ojej. A druga pułapka?
+Sonia: Double delete. Dwie części kodu myślą, że obie są właścicielami tego samego pudełka, i obie wołają na nim delete. Drugie wywołanie to jak dzwonienie do pizzerii, żeby odwołać zamówienie, które już zostało odwołane, tyle że może zepsuć pamięć. Dangling pointer i double delete prowadzą do U B, czyli undefined behavior. Oznacza to, że język nie obiecuje absolutnie nic co do tego, co będzie dalej.
+Ryan: Absolutnie nic? Czyli może się wywalić?
+Sonia: Może się wywalić, dać złe wyniki albo działać idealnie aż do prezentacji, na której najbardziej ci zależy. Undefined behavior to najgorszy rodzaj przyjaciela: wygląda w porządku, dopóki go nie potrzebujesz.
+Ryan: Ha, miałem takich. Jak więc nowocześni programiści unikają tego wszystkiego?
+Sonia: Pozwalają obiektom być właścicielami ich pamięci. To ta sama idea co R A I I. Obiekt przejmuje zasób przy tworzeniu i oddaje go przy niszczeniu, więc nigdy nie musisz sam pamiętać o delete. Smart pointers to wersja tej sztuczki ze standardowej biblioteki i są trzy główne.
+Ryan: Mów dalej, jestem gotowy.
+Sonia: Pierwszy to unique pointer. Pomyśl o nim jak o kluczu do mieszkania, który może trzymać tylko jedna osoba. Dokładnie jeden unique pointer posiada obiekt. Kiedy ten wskaźnik wychodzi poza zakres, obiekt zostaje automatycznie usunięty i w kodzie nigdzie nie ma delete.
+Ryan: Jeden klucz. Jak go zrobić?
+Sonia: Używasz make unique. Na przykład piszesz unique pointer o nazwie name, utworzony przez make unique wokół tekstu hello. I tyle. Jeśli musisz przekazać klucz komuś innemu, używasz standard move. Nie możesz go skopiować, bo dwóch właścicieli biłoby się o ten sam zamek.
+Ryan: Brzmi jak dobra domyślna opcja. A co, jeśli wiele części programu naprawdę potrzebuje tej samej rzeczy?
+Sonia: Wtedy używasz shared pointer. To jak książka z biblioteki, którą pożycza wiele osób. Wewnętrznie trzyma reference count, czyli po prostu licznik tego, ile wskaźników shared pointer wskazuje na obiekt. Każda kopia dodaje jeden, każde zniszczenie odejmuje jeden, a kiedy licznik spadnie do zera, obiekt zostaje usunięty. Do jego tworzenia lepiej użyć make shared, bo przydziela obiekt i jego licznik za jednym razem.
+Ryan: Czyli to licznik na tablicy w biurze. Czy ten licznik może mnie kiedyś oszukać?
+Sonia: Może, przy cyklach. Wyobraź sobie dwa obiekty, z których każdy trzyma shared pointer do drugiego. Ich liczniki nigdy nie spadną do zera, nawet gdy nic innego w programie ich nie używa. Oba utknęły, patrząc na siebie w nieskończoność. To wyciek, który dobrze się chowa.
+Ryan: Auć. Jak przerwać taką pętlę?
+Sonia: Przez weak pointer. Weak pointer to obserwator. Patrzy na obiekt, nie dodając do licznika. Pomyśl o oknie do biblioteki: widzisz książkę, ale nie masz jej egzemplarza. Zanim z niego skorzystasz, pytasz, czy obiekt jeszcze żyje. Jeśli zniknął, dostajesz pusty wynik, a nie dangling reference. W cyklu jedna strona trzyma weak pointer, liczniki mogą wreszcie dojść do zera i wszystko zostaje posprzątane.
+Ryan: Czyli prawdziwa idea to nie składnia. Chodzi o to, kto jest właścicielem czego?
+Sonia: Dokładnie. Ownership to najpierw pomysł projektowy, a dopiero potem cecha języka. Dla każdego zasobu zapytaj siebie, kto odpowiada za jego posprzątanie. Jeśli odpowiedź to jeden wyraźny właściciel, użyj unique pointer. Jeśli wiele części naprawdę go współdzieli, użyj shared pointer. Jeśli coś tylko musi popatrzeć, przekaż zwykłą referencję albo weak pointer. Gdy odpowiesz sobie tak na pytanie dla każdego kawałka danych, kod zaczyna czytać się sam.
+Ryan: Podoba mi się. Książki ciągle wspominają o widokach, które niczego nie posiadają. Span i string view, prawda?
+Sonia: Tak. Oba to non-owning view. String view to okno na znaki, które istnieją już gdzie indziej, na przykład w buforze tekstu. Przechowuje tylko punkt startowy i długość. Jeśli masz długie zdanie i chcesz przekazać słowo podcast do funkcji, string view pozwoli to zrobić bez kopiowania ani jednej litery. Span robi to samo dla sekwencji elementów, na przykład liczb w tablicy, i pojawił się w standardzie C plus plus twenty.
+Ryan: Czyli widok to w gruncie rzeczy wskaźnik z doczepioną długością?
+Sonia: Dobry sposób myślenia. Jedna zasada: widok nie może przeżyć tego, na co patrzy. Jeśli właściciel zniknie, a widok dalej się kręci, wracasz do problemu wiszących wskaźników.
+Ryan: Okej, ale dlaczego nie używać po prostu surowych tablic wszędzie? Działają od zawsze.
+Sonia: Działają, ale surowe tablice nie znają własnego rozmiaru. Kiedy przekazujesz jedną do funkcji, po cichu zamienia się w zwykły wskaźnik i funkcja nie ma pojęcia, jak jest długa. To klasyczne źródło błędów. Containers takie jak vector i array oraz inne typy z S T L, czyli standard template library, znają swój rozmiar, same zarządzają pamięcią i po sobie sprzątają. Rozdział piętnasty A Tour of C plus plus dobrze to pokazuje. Moja rada jest prosta: zanim sięgniesz po surową tablicę utworzoną przez new, sięgnij po vector.
+Ryan: Czyli magazyn w końcu dostaje kierownika. Chyba zaczynam łapać ogólny obraz. Może szybka powtórka?
+Sonia: Czas na powtórkę skrótów.
+Ryan: R A I I, czyli Resource Acquisition Is Initialization. Powiąż czas życia zasobu z czasem życia obiektu.
+Sonia: Stack, automatyczna pamięć dla zmiennych lokalnych, sprzątana, gdy funkcja zwraca wynik.
+Ryan: Free store, znany też jako heap. Elastyczna pamięć, o którą prosisz przez new i oddajesz przez delete.
+Sonia: U B, czyli undefined behavior. Może wydarzyć się wszystko, więc nigdy na tym nie polegaj.
+Ryan: Unique pointer, jedyny właściciel, który sam sprząta, gdy wyjdzie poza zakres.
+Sonia: Shared pointer, współdzielona własność, utrzymywana przy życiu przez licznik referencji.
+Ryan: Weak pointer, nieposiadający obserwator, który przerywa cykle referencji.
+Sonia: Span, nieposiadający widok na ciąg elementów, od standardu C plus plus twenty.
+Ryan: String view, nieposiadający widok na znaki, tani do przekazywania.
+Sonia: S T L, czyli standard template library, kontenery, które same zarządzają pamięcią.
+Ryan: Ownership, pytanie projektowe o to, kto odpowiada za posprzątanie.
+Sonia: To cały odcinek w skrócie. Dzięki, Ryan.
+Ryan: Dzięki, Sonia. Następnym razem zajmiemy się tematem templates, concepts i lambdas.
+Sonia: Do zobaczenia, i miłego kodowania, wszyscy!

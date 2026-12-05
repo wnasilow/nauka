@@ -1,0 +1,72 @@
+Codec Talk po polsku – 6: Wnętrze H.264: NAL, slice'y i profile
+Do lektury: "6th step, bitstream format" from Moreira's Hands-On Introduction; chapters 4 and 5 (What is H.264, H.264 syntax) and chapter 8 (transport) of Richardson
+
+Ryan: Cześć i witajcie w Codec Talk po polsku, programie, w którym rozbieramy wideo na części, żebyście wy nie musieli. Jestem Ryan, to szósty odcinek z ośmiu, a Sonia znowu siedzi ze mną przy mikrofonie i bardzo się z tego cieszę.
+Sonia: Dzięki, Ryan, i cześć wszystkim, którzy słuchają. Ostatnio mówiliśmy o entropy coding, czyli ściskaniu bitów. Widzieliśmy, że częste wzorce dostają krótkie kody, a rzadkie długie, trochę jak skróty, których używasz do słów wpisywanych codziennie.
+Ryan: Tak, i wciąż jestem dumny z mojego skrótu na "w drodze". Dziś otwieramy pudełko, do którego trafiają te spakowane bity. Naszym głównym tematem jest H two six four.
+Sonia: Który nazywa się też A V C, czyli Advanced Video Coding, albo MPEG cztery, część dziesiąta. Zatwierdziła go Międzynarodowa Unia Telekomunikacyjna, I T U T, a opublikowały Międzynarodowa Organizacja Normalizacyjna, ISO, oraz Międzynarodowa Komisja Elektrotechniczna, I E C, w dwa tysiące trzecim roku. Napisał go wspólny zespół wideo obu tych grup.
+Ryan: Czyli rodzinne spotkanie organizacji normalizacyjnych, a dokument ma w efekcie cztery nazwiska.
+Sonia: Ha, dokładnie. Jeśli czytasz razem z nami, ten odcinek idzie w parze z szóstym krokiem z książki Moreiry Hands-On Introduction, tym o formacie strumienia bitów. Pasuje też do rozdziałów czwartego i piątego z Richardsona, które opisują, czym jest H two six four i jaka jest jego składnia, oraz do rozdziału ósmego, o transporcie.
+Ryan: Dobrze. Ja postaram się trzymać dużego obrazu, a szczegóły na poziomie bitów zostawię książkom. Od czego zaczynamy?
+Sonia: Od podziału. Standard ma dwie połowy. V C L, czyli video coding layer, to miejsce, gdzie dzieje się robota z obrazem: predykcje, transformaty, wszystko, co omawialiśmy w poprzednich odcinkach. N A L, czyli network abstraction layer, to opakowanie.
+Ryan: Czyli V C L to list, a N A L to koperta?
+Sonia: Bardzo dobrze. Koperta z naklejoną etykietą. Dzięki temu to samo wideo może trafić do pliku na laptopie, do sieci komórkowej albo kablem do telewizji, a część z obrazem nie musi wiedzieć, jak jest dostarczana.
+Ryan: Jak wygląda jedna taka koperta?
+Sonia: Jednostka N A L zaczyna się od jednobajtowego header. Ten bajt mówi, jaki rodzaj treści niesie i jak jest ważna. Zgubienie obrazu referencyjnego boli bardzo, zgubienie informacji o proporcjach obrazu prawie nic nie znaczy.
+Ryan: Czyli to naklejka: kruche albo nie kruche.
+Sonia: Ładnie ujęte. A teraz problem. Jeśli zapiszesz wideo jako zwykły strumień bajtów, dekoder musi wiedzieć, gdzie kończy się jedna koperta i zaczyna następna. Tu wchodzą start code. W formacie strumienia bajtów, opisanym w Annex B standardu, każdą jednostkę N A L poprzedza trzybajtowy start code: zero, zero, jeden. To jak cisza między piosenkami na kasecie.
+Ryan: Ale co, jeśli sama muzyka zawiera coś, co brzmi jak przerwa?
+Sonia: Sprytne pytanie. encoder wstawia dodatkowy bajt zawsze, gdy payload zawiera ten wzorzec zero, zero, więc start code nigdy nie pojawi się przypadkiem. Nazywa się to emulation prevention i to fajny kawałek hydrauliki.
+Ryan: Hydraulika to moje ulubione słowo na tym show.
+Sonia: To masz drugą opcję. W plikach M P four jednostki N A L nie są oddzielone start code. Przed każdą stoi liczba z długością, w formacie A V C C. Dekoder po prostu czyta, ile bajtów jest dalej. Ta sama treść, inne etykiety. Annex B dla strumieni, A V C C dla plików.
+Ryan: Czyli jeśli otworzę plik M P four w edytorze heksadecymalnym, nie zobaczę zera, zera, jedynki.
+Sonia: Zobaczysz długości. Teraz zestawy parametrów. Są dwa rodzaje: S P S, czyli sequence parameter set, i P P S, czyli picture parameter set.
+Ryan: Brzmią jak strona tytułowa książki kucharskiej i karteczka z każdym przepisem.
+Sonia: Podoba mi się. S P S trzyma ustawienia dla całego wideo: profile, level, rozmiar klatki i to, ile obrazów referencyjnych jest dozwolonych. P P S trzyma ustawienia, które mogą się zmieniać, na przykład który koder entropii jest używany: CABAC, czyli context adaptive binary arithmetic coding, albo CAVLC, czyli context adaptive variable length coding. Każdy slice wskazuje na P P S, a ten na S P S. Wspólne rzeczy wysyłasz raz, a nie przy każdej klatce.
+Ryan: Jak niepisanie pełnego adresu na każdej pocztówce do tej samej osoby.
+Sonia: Dokładnie. A zestaw parametrów leży nieużywany, dopóki coś go nie aktywuje. Możesz wysłać kilka P P S i przełączać się między nimi.
+Ryan: Teraz slice. Słyszałem to słowo mnóstwo razy, ale nigdy nie wiedziałem, po co są.
+Sonia: Obraz jest pocięty na slice, a każdy slice to ciąg makrobloków. Makroblok to blok szesnaście na szesnaście pikseli jasności. Czyli slice to poziomy pasek albo kawałek takiego paska.
+Ryan: Jak długa kromka chleba pocięta na kawałki.
+Sonia: Przyjmę to. Każdy slice ma własny header i można go zdekodować prawie niezależnie od innych. To główny powód, dla którego podział na paski pomaga przy błędach. Jeśli pakiet z jednym paskiem zginie w internecie, uszkodzony jest tylko ten fragment obrazu. Reszta się wyświetli, a następny I picture wszystko wyprostuje.
+Ryan: Czyli upuszczony pasek to jak oderwany kawałek taśmy na ścianie, a nie zawalenie się całej ściany.
+Sonia: Pięknie. Są też typy slice: I slice używa tylko predykcji wewnątrz, czyli patrzy na sąsiednie piksele w tym samym obrazie. P slice może dodatkowo skorzystać z jednego wcześniejszego obrazu referencyjnego. B slice może użyć dwóch referencji naraz, z przeszłości, z przyszłości albo z obu.
+Ryan: Czyli I to samotnik, P pamięta wczoraj, a B sprawdza wczoraj i jutro?
+Sonia: Bardzo dobre podsumowanie. I B slice nie są dozwolone w każdym profilu, co prowadzi nas do profili.
+Ryan: Profile to jak abonamenty telefoniczne, prawda?
+Sonia: Albo wersje wyposażenia samochodu. profile to zestaw narzędzi, które dekoder musi obsługiwać. Baseline jest do rozmów wideo i małych urządzeń: I slice i P slice, CAVLC i żadnych B slice. Main dodaje B slice i CABAC, i na nim zbudowano telewizory i odtwarzacze płyt. High dodaje większe transformaty, osiem na osiem, i custom quantization, do wideo wysokiej rozdzielczości.
+Ryan: Czyli jeśli mój telefon obsługuje tylko Baseline, nie odtworzy filmu w profilu High?
+Sonia: Nie odtworzy go porządnie, zgadza się. profile to kwestia tego, jakich narzędzi używasz. level to kwestia tego, jak duże i jak szybkie.
+Ryan: Czyli level to znaki drogowe. Ograniczenie prędkości i szerokość pasa.
+Sonia: Dobre porównanie. level ogranicza rozmiar obrazu, liczbę makrobloków na sekundę, rozmiar bufora i maksymalny bitrate. Poziom cztery przecinek jeden to częsty wybór dla ten eighty p. Zarówno profile, jak i level siedzą w S P S, więc dekoder szybko sprawdza, czy da radę odtworzyć plik.
+Ryan: Czyli mój laptop czyta S P S i mówi: sorry, to dla mnie za duże.
+Sonia: Albo mówi "tak" i gra płynnie. Teraz access unit. access unit to wszystkie jednostki N A L, które razem dają jeden zdekodowany obraz: zestawy parametrów, jeśli są wysłane, paski obrazu i dodatkowe uwagi. Pomyśl o tym jak o paczce poczty na jedną klatkę, spiętej razem.
+Ryan: Zgaduję, że dodatkowe uwagi to wiadomości S E I.
+Sonia: Uczysz się. S E I, czyli supplemental enhancement information, to dodatkowe dane, które są pomocne, ale nie są potrzebne do zdekodowania obrazu. Na przykład podpowiedzi czasowe dla transmisji albo napisy. Dekoder może je zignorować i nadal pokazać obraz.
+Ryan: A I D R? Widziałem to gdzieś.
+Sonia: I D R, czyli instantaneous decoder refresh. To I picture, który mówi dekoderowi, żeby zapomniał wszystko, co było przed nim. To bezpieczny punkt startu, więc każdy strumień zaczyna się od niego i tam można skoczyć, przewijając.
+Ryan: A jak te jednostki N A L faktycznie podróżują?
+Sonia: Na kilka sposobów. Przez R T P, czyli real-time transport protocol, który jedzie na U D P, czyli user datagram protocol, każda jednostka N A L zwykle trafia do własnego pakietu. Do nadawania możesz użyć strumienia transportowego MPEG dwa, a do plików jest kontener M P four. Ta sama treść, inne opakowanie. Rozdział ósmy to opisuje i to bardzo ważne przy rozmowach wideo, bo B slice dokładają trochę opóźnienia.
+Ryan: Dobra, chyba mam już obraz. Coś, na co mam uważać w książkach?
+Sonia: Uważaj na różnicę między H two six four jako nazwą a H two six four jako numerem standardu, i między profile a level. Tym wszyscy się potykają.
+Ryan: Zapamiętane. Sonia, czas na powtórkę skrótów?
+Sonia: Czas na powtórkę skrótów. Ryan, zaczynaj.
+Ryan: H two six four. Advanced Video Coding, czyli A V C i MPEG cztery, część dziesiąta. Standard z dwa tysiące trzeciego roku.
+Sonia: V C L. video coding layer. Sama robota z obrazem.
+Ryan: N A L. network abstraction layer. Opakowanie wokół każdego kawałka.
+Sonia: Jednostka N A L. Jedna koperta z jednobajtowym header.
+Ryan: start code. Zero, zero, jeden. Separator w strumieniach Annex B.
+Sonia: A V C C. Pakowanie z długością przed jednostką, używane w plikach M P four.
+Ryan: S P S. sequence parameter set. Ustawienia dla całego wideo.
+Sonia: P P S. picture parameter set. Ustawienia, które mogą się zmieniać z obrazu na obraz.
+Ryan: slice. Pasek makrobloków, więc jeden zgubiony pakiet psuje tylko jeden pasek.
+Sonia: I slice, P slice, B slice. Tylko predykcja wewnątrz, jedna referencja albo dwie referencje.
+Ryan: access unit. Wszystkie jednostki N A L, które tworzą jeden zdekodowany obraz.
+Sonia: profile. Baseline, Main, High. Zestaw narzędzi, które dekoder musi obsługiwać.
+Ryan: level. Na przykład cztery przecinek jeden dla ten eighty p. Limity rozmiaru, szybkości i maksymalnego bitrate.
+Sonia: S E I. supplemental enhancement information. Pomocne dodatki, które dekoder może pominąć.
+Ryan: I D R. instantaneous decoder refresh. I picture, który resetuje dekoder.
+Sonia: R T P. real-time transport protocol. Jak pakiety jadą przez internet w czasie rzeczywistym.
+Ryan: MPEG. Moving Picture Experts Group, czyli grupa stojąca za MPEG dwa i MPEG cztery, i powód, dla którego to wszystko ma tyle numerów.
+Sonia: To na tyle z powtórki. Następnym razem wychodzimy na zewnątrz i poznajemy The Codec Family Tree.
+Ryan: Dzięki za słuchanie, do zobaczenia w odcinku siódmym. Jeśli czytasz rozdział piąty Richardsona z kubkiem herbaty, miłej lektury.

@@ -8,4 +8,4 @@ Strony do nauki na GitHub Pages: https://wnasilow.github.io/nauka/
 - `dzis/` – codzienna lista zadań (języki, KPP, kursy, algorytmy, boks) z linkami otwierającymi aplikacje; `jezyki/` przekierowuje tutaj
 - `wideo/` – kurs H.264 i streamingu (vcodex, Demuxed, Stanford EE398A), odhaczanie z synchronizacją
 - `wideo/podcast/` – podcast Codec Talk (EN, Ryan i Sonia, edge-tts): odtwarzacz z odhaczaniem, `feed.xml`, transkrypcje w `tekst/`
-- `cpp/` – podcast C++ Talk (EN), ten sam układ; oba buduje `budowa.py` na serwerze nieciecz z katalogów `/mnt/dane/podcast_kodeki` i `/mnt/dane/podcast_cpp`
+- `cpp/` – podcast C++ Talk (EN), ten sam układ; polskie wersje obu w `pl/` (render_pl.py: głosy Marek/Zofia, terminy [[...]] angielskimi głosami); oba buduje `budowa.py` na serwerze nieciecz z katalogów `/mnt/dane/podcast_kodeki` i `/mnt/dane/podcast_cpp`

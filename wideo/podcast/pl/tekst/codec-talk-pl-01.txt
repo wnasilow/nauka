@@ -1,0 +1,130 @@
+Codec Talk po polsku – 1: Piksele, klatki i kolor
+Do lektury: "A Digital Media Primer for Geeks" (Video Vegetables) and "Basic terminology" plus "Colors, Luminance and our eyes" from Leandro Moreira's Hands-On Introduction in the Codecs for Programmers reading path; chapter 2 of Richardson's H.264 book (Video formats and quality)
+
+Ryan: Cześć i witajcie w Codec Talk po polsku, podkaście dla programistów, którzy ciągle trafiają na pliki wideo i zastanawiają się, co tak naprawdę siedzi w środku. Mówi do Was Ryan, a ja zadaję pytania, które czasem brzmią trochę głupio. To odcinek pierwszy z ośmiu, a ze mną, jak zawsze, Sonia.
+
+Sonia: Cześć wszystkim. Ja odpowiadam na te pytania. Dzisiejszy odcinek nosi tytuł Pixels, Frames and Colour i jest fundamentem pod wszystkie kolejne.
+
+Ryan: Od czego więc zacząć?
+
+Sonia: Najlepiej od trzech lektur. Po pierwsze, przewodnik Video Vegetables, czyli A Digital Media Primer for Geeks. Po drugie, sekcje Basic terminology oraz Colors, Luminance and our eyes z praktycznego wstępu Leandro Moreiry na ścieżce czytelniczej codecs for programmers. Po trzecie, rozdział drugi książki Iaina Richardsona o H two six four, zatytułowany Video formats and quality. H two six four to standard wideo, znany też jako A V C, czyli Advanced Video Coding, i będziemy do niego wracać. Ten podkast jest dodatkiem do tych książek, a nie ich zamiennikiem, więc koniecznie je przeczytajcie.
+
+Ryan: Czyli my jesteśmy przewodnikami po mieście, a książki to właściwa mapa.
+
+Sonia: Niezła definicja. Zacznijmy od najmniejszej rzeczy. Czym jest pixel?
+
+Ryan: No dawaj, cały ranek gapię się w ekran telefonu i nadal nie umiem tego wytłumaczyć.
+
+Sonia: Pixel to skrót od picture element, czyli najmniejsza kropka obrazu. Wyobraź sobie kartkę w kratkę, w której każde pole ma jeden kolor. Przybliż zdjęcie w telefonie wystarczająco mocno, a zobaczysz te kwadraciki. Każdy z nich to jeden pixel.
+
+Ryan: Czyli zdjęcie to duża mozaika z małych kolorowych kafelków. Jak ściana z klocków Lego.
+
+Sonia: Lego to dobre porównanie. Każdy klocek ma jeden kolor, a obraz to tylko ułożenie tych klocków.
+
+Ryan: To rozdzielczość to ile klocków w poziomie i ile w pionie?
+
+Sonia: Tak. Resolution to szerokość i wysokość obrazu w pikselach. Zobaczysz oznaczenia typu seven twenty p, ten eighty p i four K. Litera p ma znaczenie, do tego wrócimy za chwilę. Seven twenty p to tysiąc dwieście osiemdziesiąt pikseli w poziomie na siedemset dwadzieścia w pionie. Ten eighty p to tysiąc dziewięćset dwadzieścia na tysiąc osiemdziesiąt. Four K, czyli wersja kinowa i telewizory high-end, to około czterech tysięcy pikseli w poziomie, dokładnie trzy tysiące osiemset czterdzieści na dwa tysiące sto sześćdziesiąt.
+
+Ryan: Czyli four K ma mniej więcej cztery razy więcej pikseli niż ten eighty p, mimo że cztery to dużo mniejsza liczba niż cztery tysiące.
+
+Sonia: Tak, i to klasyczna pułapka. Podwój szerokość i wysokość, a łączna liczba pikseli wzrośnie czterokrotnie. Większość ludzi o tym zapomina, dopóki nie zrobi rachunku.
+
+Ryan: A kształt ekranu? Jedne filmy wyglądają na szersze od innych.
+
+Sonia: To aspect ratio, czyli proporcja szerokości do wysokości. Większość nowoczesnego wideo ma proporcje sixteen to nine, szerokoekranowe. Dawna telewizja miała four to three, czyli bardziej kwadratowy kształt. Na przykład obraz sixteen to nine w seven twenty p to tysiąc dwieście osiemdziesiąt na siedemset dwadzieścia, a w ten eighty p to tysiąc dziewięćset dwadzieścia na tysiąc osiemdziesiąt. Liczba pikseli jest inna, ale kształt dokładnie ten sam.
+
+Ryan: Czyli aspect ratio to kształt, a rozdzielczość to ile pikseli używamy, żeby ten kształt narysować. Jasne. Teraz frame rate, który brzmi jak coś, czym przejmuje się rysownik kreskówek.
+
+Sonia: Ha, trochę tak! Frame to jeden kompletny nieruchomy obraz. Pokaż ich wystarczająco dużo pod rząd, a mózg zobaczy ruch, jak w kartkowanej książeczce. Frame rate to liczba klatek odtwarzanych w każdej sekundzie. Zapisujemy ją jako F P S, czyli frames per second. Kino używa dwudziestu czterech F P S. Duża część Europy dwudziestu pięciu. Wiele krajów w Ameryce około trzydziestu. Sport i gry komputerowe często idą nawet do sześćdziesięciu, żeby ruch był bardzo płynny.
+
+Ryan: To dlaczego nie zawsze sześćdziesiąt? Wydaje się oczywistym zwycięzcą.
+
+Sonia: Bo każda dodatkowa klatka to więcej pikseli do zapisania i wysłania. Sześćdziesiąt klatek na sekundę kosztuje dwa razy więcej danych niż trzydzieści. Dobierasz szybkość do treści. Później kodeki nawet grupują klatki w G O P, czyli group of pictures, ale to historia na inny odcinek.
+
+Ryan: Przyjęte, dzisiaj bez G O P. Teraz interlaced. To ten, od którego stara telewizja wygląda, jakby ktoś ją przeczesał grzebieniem?
+
+Sonia: Tak, to poszarpane pasy widoczne przy szybkim ruchu. Wideo można wysyłać na dwa sposoby. Progressive wysyła kompletne klatki, jedna po drugiej. Interlaced wysyła pół obrazu naraz: najpierw nieparzyste linie, potem parzyste. Te połówki nazywają się fields. Dawna telewizja nadawana w Europie wysyłała pięćdziesiąt fields na sekundę, co wyglądało płynniej niż dwadzieścia pięć pełnych klatek, przy mniej więcej takiej samej ilości danych.
+
+Ryan: Czyli to p w seven twenty p oznacza progressive, a stare oznaczenie typu ten eighty i oznacza interlaced.
+
+Sonia: Tak, ten eighty i. A szybko poruszający się obraz z przeplotem, po zatrzymaniu, pokazuje ząbkowane paski, bo dwie połówki nie do końca do siebie pasują.
+
+Ryan: Dobra, to teraz kolory. Piksel ma kolor. Jak go zapisać?
+
+Sonia: Najbardziej znany sposób to R G B, czyli czerwony, zielony i niebieski. Twój ekran działa dokładnie tak. Każdy piksel to trzy maleńkie światełka, a oko miesza je w jeden kolor. Pełny czerwony i pełny zielony razem wyglądają na żółty. Pełna wartość we wszystkich trzech daje biel. Nic nie jest malowane. Światło po prostu się dodaje.
+
+Ryan: Czyli mieszamy światło, a nie farbę. Mieszanie farby dałoby pewnie brudny brąz.
+
+Sonia: Dokładnie. A teraz zwrot akcji. Kodeki zwykle nie zapisują R G B wprost. Nasze oczy są dużo bardziej czułe na jasność niż na kolor, więc wideo dzieli się na dwie części. Format często nazywa się Y C b C r, a w codziennej mowie czasem po prostu Y U V. Y to luma, czyli jasność. C b i C r to chroma, czyli różnice kolorów: niebieski i czerwony. Zielony da się policzyć z dwóch pozostałych.
+
+Ryan: Czyli luma to w zasadzie czarno-biała wersja obrazu, a chroma to kolor nałożony na wierzch.
+
+Sonia: Dobre skojarzenie. Jeśli przerobisz kolorowe zdjęcie na skalę szarości, zostajesz z luma i wyrzucasz chroma. Większość tego, co rozpoznajesz, czyli twarze, krawędzie i kontury, siedzi w kanale jasności.
+
+Ryan: I dlatego to ma znaczenie dla rozmiaru?
+
+Sonia: Tak. Oczy wyciągają dużo więcej detali z jasności niż z koloru, więc kolor można zapisać w niższej rozdzielczości, a większość ludzi tego nie zauważy. To właśnie chroma subsampling. Spotkasz trzy oznaczenia: four four four, four two two i four two zero.
+
+Ryan: No dawaj, rozszyfruj mi je. Widziałem four two zero na wszystkim.
+
+Sonia: Four four four oznacza pełny kolor dla każdego piksela, najbardziej szczegółową opcję, używaną w profesjonalnej produkcji. Four two two oznacza kolor w połowie poziomej rozdzielczości. Four two zero oznacza kolor w połowie rozdzielczości w obu kierunkach. Na przykład w four two zero każdy blok dwa na dwa piksele dzieli jedną wartość koloru zamiast czterech osobnych, a każdy piksel zachowuje własną jasność.
+
+Ryan: Czyli four two zero zachowuje cały detal jasności, ale na każdy mały kwadrat czterech pikseli ma tylko jedną próbkę koloru. I to nadal wystarcza, żeby wyglądało ostro?
+
+Sonia: Dla większości ludzi tak. To najpopularniejszy format na płytach D V D, w telewizji cyfrowej i w rozmowach wideo. Rozdział drugi książki bardzo wyraźnie to pokazuje, z przykładami liczbowymi, jeśli chcesz je sprawdzić.
+
+Ryan: Dobra. Dalej bit depth. Mój telefon czasem pisze o kolorze ten-bit, a ja kiwałem głową, jakbym rozumiał.
+
+Sonia: Bit depth to ile bitów zapisuje każdą wartość koloru. W trybie eight-bit każdy kanał czerwony, zielony lub niebieski może mieć jeden z dwustu pięćdziesięciu sześciu poziomów, od zera do dwustu pięćdziesięciu pięciu. W ten-bit jest tysiąc dwadzieścia cztery poziomy na kanał. Na przykład gładkie niebo w eight-bit potrafi pokazać widoczne pasy, gdzie kolor przeskakuje z jednego odcienia na następny. Ten-bit wygładza takie przejścia znacznie lepiej.
+
+Ryan: Czyli bit depth to tyle, jak drobno można pokroić każdy kolor. Jak liczba odcieni farby w puszce.
+
+Sonia: Idealna analogia, kradnę ją. Ostatnia duża idea to bitrate. To ile bitów wysyłasz lub zapisujesz na sekundę. Mierzymy to w kilobitach na sekundę, czyli tysiącach bitów, albo w megabitach na sekundę, czyli milionach. Zwykłe streamowane wideo może zużywać kilka megabitów na sekundę. Wyższa jakość wymaga więcej.
+
+Ryan: Dobra, to podaj mi przerażającą liczbę. Ile kosztuje wideo, zanim cokolwiek skompresujemy?
+
+Sonia: Policzmy. Weź klatkę ten eighty p. To około dwóch milionów pikseli. Każdy piksel ma trzy wartości koloru po osiem bitów, czyli dwadzieścia cztery bity na piksel. To mniej więcej pięćdziesiąt milionów bitów na jedną klatkę. Pomnóż przez trzydzieści klatek na sekundę i dostajesz około półtora gigabita na sekundę, samego surowego obrazu.
+
+Ryan: Ło matko. Czyli tysiąc pięćset megabitów na sekundę z jednego filmu. Dwugodzinny film to dobrze ponad terabajt.
+
+Sonia: Tak, dlatego kompresujemy. I to jest temat następnego odcinka.
+
+Ryan: Spoiler, no to robimy powtórkę.
+
+Sonia: Czas na powtórkę skrótów.
+
+Ryan: Pixel, czyli picture element: najmniejsza kolorowa kropka obrazu.
+
+Sonia: Resolution: szerokość i wysokość w pikselach, na przykład ten eighty p.
+
+Ryan: Aspect ratio: kształt obrazu, zwykle sixteen to nine.
+
+Sonia: F P S, czyli frames per second: ile nieruchomych obrazów przelatuje w każdej sekundzie.
+
+Ryan: Progressive: kompletne klatki, jedna po drugiej.
+
+Sonia: Interlaced: naprzemienne połówki obrazu, najpierw nieparzyste linie, potem parzyste.
+
+Ryan: R G B, czyli czerwony, zielony, niebieski: trzy wartości światła, które mieszają się w dowolny kolor.
+
+Sonia: Y C b C r: luma dla jasności plus chroma dla koloru.
+
+Ryan: Luma: jasność, czarno-biała część obrazu.
+
+Sonia: Chroma: różnice kolorów, niebieski i czerwony.
+
+Ryan: Chroma subsampling: zapisywanie koloru w niższej rozdzielczości niż jasność.
+
+Sonia: Four two zero: kolor wspólny dla bloków dwa na dwa, popularny format na płytach D V D i w rozmowach.
+
+Ryan: Bit depth: ile bitów dostaje każda wartość koloru, osiem albo dziesięć.
+
+Sonia: Bitrate: bity na sekundę, mierzone w kilobitach lub megabitach.
+
+Ryan: G O P, czyli group of pictures: klatki, które kodek traktuje razem, na później.
+
+Sonia: A V C, czyli Advanced Video Coding: oficjalna nazwa stojąca za H two six four.
+
+Ryan: Następnym razem: Why Compress? Codecs, Containers and Quality.
+
+Sonia: Dzięki za słuchanie i pilnujcie tych pikseli.

@@ -1,0 +1,146 @@
+Codec Talk po polsku – 2: Po co kompresja? Kodeki, kontenery i jakość
+Do lektury: "Redundancy removal" and "How does a video codec work? What? Why? How?" from Leandro Moreira's Hands-On Introduction; chapters 1 and 2 (section 2.6, Quality) of Richardson's H.264 book
+
+Ryan: Cześć i witajcie w drugim odcinku Codec Talk po polsku! Jestem Ryan, trochę wścibski przewodnik, i to ja zadaję pytania, żebyście wy nie musieli. Ostatnio spotkaliśmy piksele, klatki i kolor, czyli podstawowe klocki każdego wideo. Dziś pytamy, po co w ogóle upychać ten materiał i ile nas to kosztuje. Jak zawsze towarzyszy mi Sonia.
+
+Sonia: Dzięki, Ryan, i cześć wszystkim, którzy słuchają. Krótka uwaga dla tych, którzy czytają razem z nami: ten odcinek idzie w parze z dwoma fragmentami Hands-On Introduction Leandro Moreiry, konkretnie Redundancy Removal i How Does a Video Codec Work. Pasują też do pierwszych dwóch rozdziałów książki Iaina Richardsona o H two six four, a sekcja dwa kropka sześć to w całości o jakości.
+
+Ryan: To ja powinienem mieć otwartą książkę i herbatę pod ręką. Dobrze. Zacznijmy od dużego pytania. Po co w ogóle kompresować wideo? Pamięć przecież jest coraz tańsza, prawda?
+
+Sonia: Tak byś pomyślał! Policzmy to spokojnie. Nieskompresowane wideo w wysokiej rozdzielczości ten eighty p, przy dwudziestu pięciu klatkach na sekundę, potrzebuje mniej więcej sześciuset megabitów w każdej sekundzie. A to jeszcze bez dźwięku.
+
+Ryan: Sześćset megabitów. Mój domowy internet chyba jest całkiem szybki.
+
+Sonia: Szybki do przeglądania stron, owszem. Typowe łącze domowe wyciąga może dwadzieścia do stu megabitów na sekundę. Surowe wideo jest więc kilka razy szersze niż twoja rura. Dwugodzinny film w takim tempie to około pół terabajta. Telefon zapełniłby się po jednym filmie.
+
+Ryan: Czyli surowe wideo to strażacki wąż, a internet to zwykły ogrodowy wężyk. Kompresja to sposób, żeby ten strażacki wąż skurczyć.
+
+Sonia: Dokładnie. Przechowywanie, streaming i sieci komórkowe są na tym zbudowane. Bez tego aparat w telefonie zapełniłby się w jedno popołudnie.
+
+Ryan: Dobra, teraz słowo codec. Jest w każdym menu ustawień, a ja dalej kiwam głową, nie wiedząc, co znaczy.
+
+Sonia: Nikt się z tym nie rodzi! codec to skrót od coder-decoder. encoder ściska wideo przed zapisaniem albo wysłaniem. decoder je rozpakowuje, żeby ekran mógł je pokazać. Wyobraź sobie parę tłumaczy: jeden zamienia historię na krótki szyfr, a drugi zamienia ją z powrotem na czytelne zdania.
+
+Ryan: Czyli H two six four to kodek?
+
+Sonia: To raczej standard, czyli opublikowana instrukcja. Richardson pisze, że standard bardzo dokładnie opisuje dekoder, a enkoder zostawia producentom, byle wynik działał z każdym zgodnym dekoderem. H two six four nazywa się też A V C, czyli advanced video coding. Jego wielka zaleta to to, że kompresuje lepiej niż starszy MPEG dwa, czyli standard z Moving Picture Experts Group. Książka mówi, że ten sam dysk, który w MPEG dwa pomieści dwie godziny filmu, w H two six four pomieści cztery godziny albo więcej, przy tej samej jakości.
+
+Ryan: Czekaj, typy plików mnie mylą. Jest M P four, jest M K V. To też kodeki?
+
+Sonia: Nie, i to najczęstsze pomieszanie. Pomyśl o liście i kopercie. codec to list, czyli same dane wideo, zapisane w konkretnym języku. container to koperta. Trzyma w środku list z obrazem, a do tego dźwięk, napisy i etykiety, co jest czym. M P four, czyli MPEG cztery, część czternasta, to kontener. Tak samo M K V, czyli Matroska. Do obu możesz włożyć wideo w H two six four i to dalej jest to samo wideo.
+
+Ryan: Czyli zmiana koperty nie przepisuje listu?
+
+Sonia: Zgadza się. Przepakowanie do innego kontenera jest zwykle szybkie, a obraz zostaje dokładnie taki sam. Zmiana samego kodowania, czyli przekodowanie wideo, trwa i może kosztować jakość.
+
+Ryan: Dobrze. Następna para: lossless i lossy. Brzmi jak nazwa kiepskiej gry mobilnej.
+
+Sonia: Ha! lossless znaczy, że odzyskasz każdy bit, z którego zaczynałeś. Nic nie zostaje wyrzucone. lossy znaczy, że część informacji przepadła na dobre, a dekoder daje ci bliską kopię. Plik zip jest lossless: rozpakujesz go i dostaniesz dokładny oryginał. Zdjęcie JPEG, czyli od Joint Photographic Experts Group, jest lossy.
+
+Ryan: Czyli lossless jest zawsze lepszy?
+
+Sonia: Lepsza jakość, owszem, ale dużo słabsze ściskanie. Dla wideo lossless zwykle daje pliki tylko trzy, cztery razy mniejsze. lossy potrafi być kilkadziesiąt razy mniejszy. Dlatego prawie każde wideo, które oglądasz, jest lossy.
+
+Ryan: Czyli kodek wideo to w zasadzie decyzja, na co mu wolno zapomnieć?
+
+Sonia: Pięknie to ujęte. I jest sprytny w tym, co zapomina. Algorytmy szukają redundancy, czyli powtórzeń, których plik nie musi zapisywać drugi raz. Są trzy rodzaje. Po pierwsze, redundancja przestrzenna: sąsiednie piksele są podobne. Wyobraź sobie błękitne niebo. Nie musisz opisywać każdego niebieskiego piksela osobno.
+
+Ryan: Okej, drugi rodzaj?
+
+Sonia: Redundancja czasowa: kolejne klatki wyglądają podobnie. Jeśli ktoś przechodzi przez ekran, większość pokoju z klatki na klatkę stoi w miejscu. Po co zapisywać tapetę raz za razem?
+
+Ryan: A trzeci brzmi, jakby chodziło o ludzi.
+
+Sonia: Tak. Redundancja percepcyjna to szczegóły, których twoje oczy i tak nie zauważą. Nasz wzrok jest dużo bardziej czuły na jasność niż na kolor. Dlatego popularny format four two zero zapisuje kolor w połowie rozdzielczości, w poziomie i w pionie, a jasność zostaje w pełnym detalu. Większość widzów tego nie zauważa.
+
+Ryan: Czyli kodek to magik, który korzysta z nieba, tapety i moich martwych punktów.
+
+Sonia: Ha, tak. A to, ile oszczędza, mierzy się compression ratio. Jeśli surowy plik ma sto megabajtów, a skompresowany ma jeden, to compression ratio wynosi sto do jednego. Taką liczbę zobaczysz w technicznych porównaniach.
+
+Ryan: Sto do jednego brzmi świetnie. Ale skąd wiemy, że nadal dobrze wygląda? Jest na to jakiś wynik?
+
+Sonia: Są dwie rodziny. Pierwsza jest subiektywna, czyli oceniają ją ludzkie oczy. Klasyczny test pokazuje widzom oryginał i wersję skompresowaną i prosi o ocenę. Średnia z tych ocen to MOS, czyli mean opinion score. To złoty standard, ale wolny i drogi.
+
+Ryan: Czyli potrzebujesz pokoju pełnego ludzi wpatrzonych w ekran.
+
+Sonia: Mniej więcej. Dlatego inżynierowie chcą miar obiektywnych, czyli wzorów, które szacują jakość. Najstarsza i najpopularniejsza to P S N R, czyli peak signal to noise ratio. Porównuje oryginał i skompresowany obraz piksel po pikselu i daje wynik w decybelach. Dla wideo stratnego zwykle zobaczysz od trzydziestu do czterdziestu decybeli, a wyżej jest lepiej.
+
+Ryan: Wyżej jest zawsze lepiej? To brzmi za łatwo.
+
+Sonia: Nie jest idealnie, a Richardson ma świetny przykład. W jednym teście obraz, w którym rozmyto tylko tło, dostał niższy wynik w P S N R niż obraz, w którym rozmyto także twarz. Mimo to widzowie wyżej ocenili wersję z rozmytym tłem, bo twarz została ostra. Wzór liczy każdy błąd tak samo. Ludzie nie.
+
+Ryan: Czyli wzór jest jak nauczyciel, który ocenia każde słowo tak samo, a czytelnicy dbają o te ważne.
+
+Sonia: Ładnie. Dlatego powstały nowsze miary. S S I M, czyli structural similarity index, porównuje strukturę, jasność i kontrast w małych fragmentach obrazu. Daje wynik od zera do jednego, gdzie jeden oznacza identyczne. Zgadza się z ludzką oceną dużo lepiej niż P S N R.
+
+Ryan: A ta, którą firmy streamingowe wyraźnie kochają?
+
+Sonia: To VMAF, czyli Video Multimethod Assessment Fusion, opracowany w Netflix. Łączy kilka miar za pomocą machine learning, uczy się na ludzkich ocenach i daje wynik od zera do stu. Serwisy streamingowe używają go, żeby wybrać, jakie poziomy jakości ci zaproponować.
+
+Ryan: Mamy już wyniki. Jak kodek decyduje, jak mocno ściskać?
+
+Sonia: To najważniejsze: kompromis rate-distortion trade-off. rate to ile bitów wydajesz. distortion to ile błędu wprowadzasz. Wydasz więcej bitów, błąd spada. Wydasz mniej, obraz robi się kanciasty. W H two six four głównym pokrętłem jest Q P, czyli quantization parameter. Wyższe Q P mocniej ściska i wygląda gorzej.
+
+Ryan: Czyli to jak pakowanie walizki. Każdy dodatkowy sweter ją cięży, ale jak wepchniesz za dużo, zamek pęka.
+
+Sonia: Idealna analogia z walizką. Sztuka polega na tym, żeby znaleźć miejsce, w którym pakujesz wydajnie i nic ważnego nie zostaje zgniecione. Właśnie do tego wracają kolejne rozdziały książki.
+
+Ryan: No dobrze, dużo tego ściskania. Czas na powtórkę skrótów?
+
+Sonia: Czas na powtórkę skrótów. codec.
+
+Ryan: coder-decoder. encoder ściska, decoder rozpakowuje.
+
+Sonia: container.
+
+Ryan: Koperta trzymająca wideo, dźwięk i napisy. Przykłady to M P four i M K V.
+
+Sonia: lossless.
+
+Ryan: Każdy bit wraca, ale pliki zostają dość duże.
+
+Sonia: lossy.
+
+Ryan: Część szczegółów przepada na dobre, ale pliki mocno się kurczą.
+
+Sonia: redundancy.
+
+Ryan: Powtórzenia, których plik nie musi zapisywać: przestrzenne, czasowe, percepcyjne.
+
+Sonia: compression ratio.
+
+Ryan: Rozmiar oryginału porównany z rozmiarem skompresowanym. Sto do jednego to duże ściśnięcie.
+
+Sonia: MOS.
+
+Ryan: mean opinion score. Średnia ludzka ocena jakości.
+
+Sonia: P S N R.
+
+Ryan: peak signal to noise ratio. Błąd piksel po pikselu, w decybelach. Im wyżej, tym lepiej.
+
+Sonia: S S I M.
+
+Ryan: structural similarity index. Porównuje strukturę, od zera do jednego.
+
+Sonia: VMAF.
+
+Ryan: Video Multimethod Assessment Fusion. Złożony wynik opracowany przez Netflix, od zera do stu.
+
+Sonia: rate-distortion trade-off.
+
+Ryan: Więcej bitów, mniej błędu. Każdy kodek balansuje między tymi dwiema rzeczami.
+
+Sonia: Q P.
+
+Ryan: quantization parameter. Pokrętło, które mówi, jak mocno kodek ściska.
+
+Sonia: A V C.
+
+Ryan: advanced video coding, czyli inna nazwa H two six four.
+
+Sonia: Te litery warto zapamiętać w tym odcinku.
+
+Ryan: Następnym razem w Codec Talk po polsku: klatki I, P i B, czyli przewidywanie ruchu.
+
+Sonia: Te litery oznaczają intra, predicted i bi-directional, więc do usłyszenia!

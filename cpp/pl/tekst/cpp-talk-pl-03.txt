@@ -1,0 +1,140 @@
+C++ Talk po polsku – 3: Klasy, dziedziczenie i polimorfizm
+Do lektury: chapter 5 of A Tour of C++ (Classes) and chapters 5, 8, 9 and 10 of Professional C++ (Designing with Classes, classes and objects, inheritance)
+
+Ryan: Cześć wszystkim i witajcie w C plus plus Talk po polsku. Mówi do was Ryan, odcinek trzeci z ośmiu. Jestem tym, który zadaje pytania, o które wszyscy inni byli zbyt uprzejmi, żeby zapytać. Jak zawsze, ze mną jest Sonia.
+
+Sonia: Cześć Ryan i cześć wszystkim, którzy słuchacie. Ostatnio mówiliśmy o modularity i error handling, czyli o dzieleniu kodu na osobne pliki i używaniu wyjątków, kiedy coś pójdzie nie tak. Dziś dochodzimy do sedna języka, czyli do klas.
+
+Ryan: Klasy zawsze kojarzyły mi się trochę z planem lekcji.
+
+Sonia: Ha! Klasa w C plus plus jest dużo bardziej przydatna. Łączy dane z funkcjami, które na tych danych działają, w jedną zgrabną całość. Ten odcinek idzie równolegle z rozdziałem piątym z A Tour of C plus plus, który jest krótki i treściwy, oraz z rozdziałem piątym z Professional C plus plus, zatytułowanym Designing with Classes. Do tego rozdziały ósmy, dziewiąty i dziesiąty, obejmujące classes and objects i potem inheritance. Czytajcie razem z nami, jeśli możecie, ale nie martwcie się, jeśli coś pominiecie. Stawiamy na intuicję i słownictwo, a nie na każdy szczegół.
+
+Ryan: Czyli książki robią szczegóły, a my robimy klimat.
+
+Sonia: Dokładnie. Zacznijmy od typów. Niektóre typy to concrete type, a niektóre abstract type.
+
+Ryan: Konkretne brzmi solidnie. Czyli coś, co można złapać w ręce?
+
+Sonia: Prawie. Concrete type to taki, z którego możesz od razu tworzyć obiekty. Weźmy prosty punkt z pozycją w poziomie i w pionie. Tworzysz go, używasz i gotowe.
+
+Ryan: A abstrakcyjny?
+
+Sonia: Abstract type to raczej obietnica. Opisuje, co dana rzecz musi umieć, bez wypełniania wszystkich szczegółów. Nie możesz go stworzyć wprost, tylko wyprowadzasz z niego coś konkretnego. Wrócimy do tego, kiedy będziemy mówić o interface.
+
+Ryan: Czyli konkretny typ to gotowa kanapka, a abstrakcyjny to przepis, który mówi, że potrzeba chleba i jakiegoś nadzienia.
+
+Sonia: Wezmę to. Każda porządna klasa ma class invariant, czyli regułę, która zawsze musi być prawdziwa dla obiektu. Na przykład saldo konta bankowego nigdy nie powinno spaść poniżej zera. Klasa pilnuje, żeby każda operacja zachowała tę regułę.
+
+Ryan: Czyli to jak ochroniarz przy wejściu, który sprawdza wszystkich, którzy wchodzą.
+
+Sonia: Podoba mi się. Ochroniarzem jest constructor, który ustawia wszystko jak trzeba, oraz member function, czyli funkcje żyjące wewnątrz klasy i działające na jej danych. Każda z nich musi szanować tę regułę.
+
+Ryan: No dobrze, ale jak nie dopuścić, żeby ktoś obszedł ochroniarza i grzebał bezpośrednio w saldzie?
+
+Sonia: Od tego służą access specifiers. public oznacza, że każdy może użyć składowej. private znaczy, że dotknąć jej może tylko sama klasa. protected to środek: klasa i jej klasy pochodne mogą z niej korzystać, ale z zewnątrz nie. W naszym koncie saldo jest private, a wpłata jest public.
+
+Ryan: Czyli private to zamknięty sejf, a public to okienko w banku.
+
+Sonia: A protected to korytarz tylko dla personelu, który przyda się przy dziedziczeniu.
+
+Ryan: Dobra, dziedziczenie. Czy to znaczy, że klasy dostają pieniądze po rodzicach?
+
+Sonia: Niestety tylko kod. Inheritance pozwala nowej klasie przejąć wszystko z istniejącej. Nowa klasa to derived class, a oryginał to base class. Załóżmy, że klasa bazowa to pojazd z liczbą kół i sposobem na odpalenie silnika. Samochód to klasa pochodna, która dodaje drzwi i bagażnik. Rower to kolejna klasa pochodna, która dodaje dzwonek.
+
+Ryan: Rower z dzwonkiem i nic więcej?
+
+Sonia: To bardzo uprzejmy rower.
+
+Ryan: Teraz ta część, która brzmi jak magia. Polymorphism. Słyszałem to słowo mnóstwo razy, ale co ono naprawdę znaczy?
+
+Sonia: Polymorphism oznacza jeden interfejs, wiele zachowań. Wyobraź sobie listę pojazdów i wywołujesz na każdym funkcję odpalającą silnik. Samochód przekręca kluczyk, motocykl zapala, a rower no cóż, rower nic nie robi, ale i tak dostaje swoją wersję tego wywołania. Kod, który prosi o start, nie musi wiedzieć, jaki pojazd ma przed sobą. I w tym tkwi magia.
+
+Ryan: Skąd C plus plus wie, którą wersję wywołać?
+
+Sonia: Robią to virtual function. Virtual function to taka, którą klasa pochodna może nadpisać własną wersją. Za kulisami kompilator buduje vtable, czyli virtual table. To mała tabelka adresów funkcji, po jednej na klasę. Każdy obiekt niesie wskaźnik do swojej tabelki, więc przy wywołaniu w trakcie działania programu wybierana jest właściwa wersja. Nie musisz zapamiętywać mechaniki. Wystarczy wiedzieć, że tam jest i że kosztuje odrobinę szybkości.
+
+Ryan: Virtual brzmi, jakby tak naprawdę go nie było.
+
+Sonia: Ha, nie do końca! Jest prawdziwe, tylko ustalane późno.
+
+Ryan: Jak powiedzieć kompilatorowi, że coś nadpisuję, a nie piszę nową funkcję o tej samej nazwie?
+
+Sonia: Używasz słowa kluczowego override. Jeśli pomylisz nazwę albo źle podasz parametry, kompilator zaprotestuje, i uratuje cię to przed bardzo podstępnym błędem. A jeśli chcesz zablokować dalsze klasy pochodne przed zmienianiem funkcji, oznacz ją jako final. Traktuj final jak napis na drzwiach: bez dalszych remontów.
+
+Ryan: Czyli override znaczy "miałem to na myśli", a final znaczy "to jest skończone".
+
+Sonia: Ładnie ujęte.
+
+Ryan: A pure virtual? Brzmi jak jakiś modny napój na zdrowie.
+
+Sonia: Ha! Pure virtual to funkcja wirtualna bez ciała. Deklarujesz ją i przyrównujesz do zera, w kodzie wygląda to jak equals zero. Klasa z choćby jedną czysto wirtualną funkcją jest abstrakcyjna, więc nie stworzysz z niej obiektu wprost. Klasę złożoną wyłącznie z takich funkcji często nazywa się interface. Na przykład interface kształtu może mieć funkcję rysującą, którą musi zaimplementować każde kółko i każdy kwadrat.
+
+Ryan: Czyli interface to kontrakt. Kto go podpisze, musi dowieźć towar.
+
+Sonia: Dokładnie. Teraz uważaj na pułapkę. Nazywa się slicing.
+
+Ryan: Zawsze jest jakaś pułapka.
+
+Sonia: Jeśli skopiujesz obiekt klasy pochodnej do obiektu bazowego przez wartość, dodatkowe części zostaną odcięte. Wyobraź sobie samochód wciśnięty do pudełka na rower. Mieszczą się tylko części rowerowe, a te specyficzne dla samochodu znikają. Dlatego obiekty polimorficzne obsługuje się zwykle przez wskaźniki albo referencje. One zachowują cały obiekt w całości.
+
+Ryan: Czyli problemem jest pudełko, a nie samochód.
+
+Sonia: Zgadza się. Ale co, jeśli masz wskaźnik do klasy bazowej i naprawdę musisz wiedzieć, czy to samochód, czy rower?
+
+Ryan: Tak, właśnie to chciałem zapytać.
+
+Sonia: Tu wchodzi dynamic cast. Pyta obiekt w trakcie działania programu, czy rzeczywiście jest takim typem, jakiego się spodziewasz. Opiera się na R T T I, czyli run-time type information. Jeśli odpowiedź brzmi nie, dynamic cast na wskaźniku daje null pointer zamiast wywalić program na twarz.
+
+Ryan: Czyli jak sprawdzanie etykiety na pudełku przed otwarciem.
+
+Sonia: Dokładnie. Choć jeśli ciągle sprawdzasz typy, to zwykle znak, że projekt mógłby być lepszy.
+
+Ryan: Czyli mam używać dziedziczenia do wszystkiego?
+
+Sonia: Proszę, nie rób tego. Dobra zasada to composition over inheritance. Zamiast mówić, że samochód to rodzaj silnika, mówisz, że samochód ma silnik. Wkładasz obiekt silnika do klasy samochodu. To jest bardziej elastyczne. Możesz wymienić silnik, a drzewo klas nie zamieni się w drzewo genealogiczne z piekła rodem.
+
+Ryan: Drzewo genealogiczne z piekła rodem. Zapisuję.
+
+Sonia: Dziedziczenia używaj wtedy, gdy zachodzi prawdziwa relacja is-a, a kompozycji, gdy zachodzi relacja has-a.
+
+Ryan: Dobra, chyba czas na powtórkę?
+
+Sonia: Czas na powtórkę skrótów. Ryan, zaczynasz.
+
+Ryan: Concrete type. Typ, z którego możesz tworzyć obiekty wprost.
+
+Sonia: Abstract type. Obietnica, której nie da się zainstancjonować samodzielnie.
+
+Ryan: Class invariant. Reguła, która zawsze musi być spełniona dla obiektu.
+
+Sonia: public, private, protected. Kto może używać składowej i w jakim zakresie.
+
+Ryan: Member function. Funkcja żyjąca wewnątrz klasy, która działa na jej danych.
+
+Sonia: vtable, czyli virtual table. Tabela adresów funkcji dla każdej klasy.
+
+Ryan: Virtual function. Funkcja, którą klasa pochodna może nadpisać.
+
+Sonia: Pure virtual. Funkcja wirtualna bez ciała, która zmusza klasy pochodne do dostarczenia własnej wersji.
+
+Ryan: Interface. Klasa złożona wyłącznie z czysto wirtualnych funkcji.
+
+Sonia: override. Mówi kompilatorowi, że celowo zastępujesz wersję z klasy bazowej.
+
+Ryan: final. Zatrzymuje dalsze nadpisywanie.
+
+Sonia: Inheritance. Klasy pochodne wykorzystują i rozszerzają kod klasy bazowej.
+
+Ryan: Polymorphism. Jeden interfejs, wiele zachowań.
+
+Sonia: Slicing. Kopiowanie obiektu pochodnego przez wartość odcina jego dodatkowe części.
+
+Ryan: R T T I, czyli run-time type information. Pozwala programowi zapytać, jakim typem naprawdę jest obiekt.
+
+Sonia: dynamic cast. Sprawdza rzeczywisty typ wskaźnika w trakcie działania programu.
+
+Ryan: Composition over inheritance. Preferuj relacje has-a zamiast is-a.
+
+Sonia: Następnym razem zajmiemy się Essential Operations: copy, move i R A I I, czyli resource acquisition is initialization.
+
+Ryan: Przynieście pytania i może coś do przegryzienia. Dzięki za słuchanie, do zobaczenia w odcinku czwartym.

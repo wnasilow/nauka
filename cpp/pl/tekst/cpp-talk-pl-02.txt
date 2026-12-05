@@ -1,0 +1,124 @@
+C++ Talk po polsku – 2: Modularność i obsługa błędów
+Do lektury: chapters 3 and 4 of A Tour of C++ (Modularity, Error Handling) and chapter 11 of Professional C++ (Modules, Header Files, and Miscellaneous Topics)
+
+Ryan: Cześć i witajcie w podcaście C plus plus Talk po polsku. Jestem Ryan, ten, który zadaje pytania, o które reszta jest zbyt uprzejma, żeby je zadać.
+
+Sonia: A ja jestem Sonia i cieszę się, że tu jestem. To odcinek drugi z ośmiu. W zeszłym razie rozmawialiśmy o typach, wartościach i U B, czyli undefined behaviour, czyli o momencie, w którym kompilator wzrusza ramionami i wszystko może się wydarzyć.
+
+Ryan: Na samą myśl mam koszmary. To co dziś na tapecie?
+
+Sonia: Dwa duże tematy. Modularność, czyli sposób dzielenia programu na kawałki, które dobrze do siebie pasują, i obsługa błędów, czyli to, co robisz, gdy coś pójdzie nie tak. Dzisiejsza lektura to rozdziały trzeci i czwarty A Tour of C plus plus oraz rozdział jedenasty Professional C plus plus. A Tour of C plus plus jest krótka i szybka, a Professional C plus plus to dłuższy podręcznik referencyjny. Czytajcie je razem z tym odcinkiem, a nie zamiast niego.
+
+Ryan: Czyli my jesteśmy przystawką, a książki daniem głównym.
+
+Sonia: Dobrze to ujęłeś. Zacznijmy od dwóch słów, które brzmią podobnie, a znaczą co innego: declaration i definition.
+
+Ryan: Brzmią jak bliźniaki. Które jest które?
+
+Sonia: Declaration mówi, że coś istnieje, i podaje jego typ. Pomyśl o tabliczce na drzwiach: tu jest pokój, nazywa się add, przyjmuje dwie liczby całkowite i zwraca liczbę całkowitą. Definition to faktyczne zbudowanie tego pokoju. To ciało funkcji, prawdziwy kod, który dodaje.
+
+Ryan: Czyli tabliczka to obietnica, a budynek to dostawa.
+
+Sonia: Świetnie. Coś możesz zadeklarować wiele razy, ale zdefiniować powinieneś dokładnie raz. I tu wchodzi reguła, do której zaraz dojdziemy.
+
+Ryan: Dobra, a gdzie zazwyczaj mieszkają deklaracje?
+
+Sonia: W plikach header. Header to trochę jak spis treści fragmentu kodu. Jego nazwa często kończy się na dot h i wymienia to, co twój kod oferuje światu zewnętrznemu. Taka lista to pewien A P I, czyli application programming interface, a po polsku: zestaw rzeczy, z których może korzystać inny kod.
+
+Ryan: Jak więc inny plik czyta ten spis treści?
+
+Sonia: Za pomocą hash include i nazwy pliku. To polecenie wykonuje preprocessor, czyli mały pomocnik działający przed prawdziwym kompilatorem. A on w zasadzie tylko wkleja tekst nagłówka do twojego pliku. Nic sprytnego. Kopiuj, wklej.
+
+Ryan: Kopiuj i wklej brzmi niebezpiecznie.
+
+Sonia: Bo bywa! I to nas prowadzi do O D R, czyli one definition rule. Mówi, że każda funkcja i każdy obiekt musi mieć dokładnie jedną definicję w całym programie. Oto częsta pułapka. Załóżmy, że wrzucasz pełne ciało funkcji do nagłówka, a dwa pliki źródłowe dołączają ten nagłówek. Masz teraz dwie kopie tej samej funkcji, a linker, czyli krok, który skleja wszystko w całość, głośno protestuje.
+
+Ryan: Czyli w nagłówkach powinny leżeć tabliczki, a nie budynki.
+
+Sonia: Głównie tak. Książki opisują wyjątki, na przykład krótkie funkcje inline albo template, ale to zdrowy nawyk. Trzymaj nagłówki lekkie.
+
+Ryan: Dobra, a co z przestrzeniami nazw? Brzmią jak szafka na dokumenty.
+
+Sonia: Dobre skojarzenie. Traktuj je jak nazwiska dla twoich nazw. Może być dwie Anny w jednym biurze, ale Anna Kowalska i Anna Nowak to wyraźnie różne osoby. Załóżmy, że masz namespace o nazwie geometry z funkcją area i drugi, o nazwie graphics, z własną funkcją area. Piszesz geometry, double colon, area i obie się nie gryzą.
+
+Ryan: Przydatne. Teraz nowsze rzeczy. Ciągle słyszę o modules.
+
+Sonia: Wsparcie dla modules weszło do C plus plus twenty. Zamiast wklejać tekst przez hash include, piszesz import. Module mówi, co eksportuje, czyli co z zewnątrz wolno zobaczyć, a reszta zostaje prywatna. Czyli taki module o nazwie geometry eksportuje area, a inny plik pisze import geometry i dostaje tylko to.
+
+Ryan: Po co to? hash include działa od dekad.
+
+Sonia: Dwa powody. Po pierwsze czystsze granice. macro zdefiniowane w jednym nagłówku nie wycieknie przypadkiem do kodu pliku, który o nie nie prosił. Po drugie szybkość budowania. Przy nagłówkach kompilator czyta ten sam tekst w kółko, dla każdego pliku źródłowego. Moduły są przetwarzane raz i potem wykorzystywane ponownie, więc duże projekty mogą się budować dużo szybciej, czasem w sekundy zamiast w minuty.
+
+Ryan: Sekundy zamiast minut, to biorę od ręki zamiast drugiej kawy. A C plus plus twenty three?
+
+Sonia: C plus plus twenty three dało nam import standard. Jedna linijka i masz całą standardową bibliotekę, zamiast długiej listy hash include na górze każdego pliku.
+
+Ryan: Import standard. Brzmi jak magiczne zaklęcie.
+
+Sonia: Mniej magii, więcej wygody. A teraz obsługa błędów. Klasycznym narzędziem jest exception. Rzucasz błąd, gdy coś pójdzie źle, a gdzieś wyżej go łapiesz. Blok try oznacza kod, który chcesz obserwować. Załóżmy, że otwierasz plik z ustawieniami, którego nie ma. Rzucasz błąd z wnętrza bloku try, a blok catch mówi: spokojnie, wypisz przyjazną wiadomość i jedź dalej.
+
+Ryan: Czyli throw to jak pociągnięcie za alarm pożarowy, a catch to osoba, która go usłyszy.
+
+Sonia: Uwielbiam to. Alarm wędruje w górę przez kolejne wywołania, aż ktoś go złapie. Jeśli nikt tego nie zrobi, program się zatrzymuje. Dlatego wyjątki są przeznaczone na naprawdę nieoczekiwane problemy, a nie na codzienne sprawy, jak użytkownik wpisujący złe słowo.
+
+Ryan: A noexcept? Brzmi jak wyzwanie.
+
+Sonia: To obietnica. Mówisz kompilatorowi, że ta funkcja nigdy nie rzuci wyjątku. Kompilator może wtedy zoptymalizować kod trochę mocniej, a jeśli mimo to wyjątek poleci, program natychmiast się zatrzyma. Pomyśl o tabliczce w sklepie: tu nie ma alarmów. Świetnie nadaje się do małych, prostych funkcji, na przykład do getter, nie, do getter, który po prostu zwraca liczbę.
+
+Ryan: Teraz invariant. Brzmi jak wymyślne określenie mandatu za parkowanie.
+
+Sonia: Ha, nie do końca. Invariant to reguła, która zawsze musi być prawdziwa dla obiektu. Na przykład saldo konta bankowego nigdy nie jest ujemne. Dobry kod dba o to, żeby jego invariant został zachowany nawet wtedy, gdy coś się sypie. Trudne jest to, że wyjątek może wyskoczyć w połowie operacji i zostawić obiekt zepsuty, więc trzeba uważać.
+
+Ryan: Jak sprawdzić, że reguła naprawdę trzyma?
+
+Sonia: Dwa narzędzia. Static assert działa w czasie kompilacji. Jeśli napiszesz static assert, że typ ma co najmniej cztery bajty, a nie ma, kompilacja się wywali, zanim program w ogóle ruszy. Zwykłe assert działa, kiedy program już chodzi. Sprawdza na przykład, czy indeks jest mniejszy od rozmiaru listy. Haczyk jest taki, że zwykły assert można wyłączyć w wersji release, więc nie polegaj na nim przy niczym, co użytkownik może wywołać.
+
+Ryan: Czyli static sprawdza przed przedstawieniem, a assert w trakcie przedstawienia.
+
+Sonia: Dokładnie tak. Czasem wcale nie rzucasz wyjątku. Starszy kod zwraca error code, czyli liczbę, która mówi, co poszło nie tak. Działa, ale bardzo łatwo zapomnieć to sprawdzić.
+
+Ryan: Zapominanie to mój nadprzyrodzony talent. Jaki jest nowoczesny sposób?
+
+Sonia: Dwie opcje. Standard optional może trzymać wartość albo nic. Załóżmy, że szukasz użytkownika po nazwisku, a takiego może nie być. Zwracasz optional z użytkownikiem. Pusty oznacza, że nie znaleziono, a to jest jaśniejsze niż magiczna liczba. Potem C plus plus twenty three dodaje standard expected, które przechowuje albo wartość, albo błąd. Załóżmy, że parsujesz liczbę z tekstu. Dostajesz z powrotem albo liczbę, albo błąd tłumaczący, że tekst nie był liczbą.
+
+Ryan: Czyli optional to: jest rzecz albo nic. A expected to: jest rzecz albo powód, dlaczego jej nie ma.
+
+Sonia: Idealne podsumowanie. Dobra, czas na powtórkę skrótów.
+
+Ryan: Declaration: obietnica, że coś istnieje, z jego typem.
+
+Sonia: Definition: faktyczny budynek, prawdziwy kod.
+
+Ryan: Header file: spis treści, który czytają inne pliki.
+
+Sonia: Hash include: wkleja tekst nagłówka do twojego pliku.
+
+Ryan: O D R, one definition rule: każda rzecz zdefiniowana dokładnie raz.
+
+Sonia: Namespace: nazwisko dla twoich nazw, żeby się nie gryzły.
+
+Ryan: Module: samodzielny kawałek kodu z jasno określonym eksportem.
+
+Sonia: Import: wprowadza eksport modułu, bez wklejania.
+
+Ryan: Import standard: cała standardowa biblioteka w jednej linijce.
+
+Sonia: Throw, try i catch: rzucasz błąd, obserwujesz go, obsługujesz.
+
+Ryan: noexcept: obietnica, że funkcja nigdy nie rzuca wyjątku.
+
+Sonia: Invariant: reguła, która zawsze musi być prawdziwa.
+
+Ryan: Static assert: sprawdza w czasie kompilacji. Assert: sprawdza w czasie działania.
+
+Sonia: Error code: liczba, która mówi, co poszło nie tak.
+
+Ryan: Standard optional: wartość albo nic.
+
+Sonia: Standard expected: wartość albo błąd.
+
+Ryan: A U B, czyli undefined behaviour, to powód, dla którego w ogóle o to wszystko dbamy.
+
+Sonia: Następnym razem zajmiemy się classes, dziedziczeniem i polimorfizmem.
+
+Ryan: Przygotujcie się, słów zaczynających się od poli jest więcej, niż się spodziewacie. Do zobaczenia w odcinku trzecim!

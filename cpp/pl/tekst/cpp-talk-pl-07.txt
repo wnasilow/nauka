@@ -1,0 +1,142 @@
+C++ Talk po polsku – 7: Biblioteka standardowa: stringi, I/O, kontenery, algorytmy i ranges
+Do lektury: chapters 9 to 14 of A Tour of C++ (Library Overview, Strings, Input and Output, Containers, Algorithms, Ranges) and chapters 2 and 13 of Professional C++ (Strings and String Views, C++ I O)
+
+Ryan: Cześć, witajcie w C++ Talk po polsku, podcaście, w którym bierzemy ten język po kawałku. Tu Ryan, ten od trochę głupawych pytań. To odcinek siódmy z ośmiu, a jak zawsze towarzyszy mi Sonia.
+
+Sonia: Cześć, Ryan, i cześć wszystkim, którzy słuchają. Tu Sonia, i staram się odpowiadać na te pytania, nie robiąc ich jeszcze głupszymi.
+
+Ryan: Ostatnio omawialiśmy template, concept i lambda. Lambda to bezimienne małe funkcje, które piszesz dokładnie tam, gdzie są potrzebne, a concept mówią template, jakie typy może przyjąć. Dobrze zrozumiałem?
+
+Sonia: Dobrze. Dzisiaj to się przydaje, bo prawie wszystko w standard library jest zbudowane z templates. Więc ten odcinek jest o samej bibliotece: o strings, wejściu i wyjściu, containers, algorithms i ranges.
+
+Ryan: Czekaj, co to w ogóle jest standard library? Publiczna biblioteka z kodem?
+
+Sonia: Ha, trochę tak. To duże pudło gotowych narzędzi, które jest dostarczane z każdym kompilatorem C plus plus, więc nie wymyślasz za każdym razem listy ani procedury sortowania od nowa. Część zbudowana z templates nazywa się S T L, od standard template library.
+
+Ryan: Czyli S T L to zestaw narzędzi napędzany przez templates. Gdzie słuchacze mogą zajrzeć, jeśli chcą iść razem z nami?
+
+Sonia: Mogą przeczytać rozdziały od dziewiątego do czternastego z książki A Tour of C plus plus, które obejmują przegląd biblioteki, strings, wejście i wyjście, containers, algorithms i ranges. Jeśli mają Professional C plus plus, to idą z nami rozdziały drugi i trzynasty: strings i string views oraz C plus plus I O. Ja trzymam się intuicji i słownictwa, a książki uzupełnią szczegóły.
+
+Ryan: Super. Zacznijmy od strings, bo wszyscy mamy z nimi relację miłość-nienawiść.
+
+Sonia: Bardzo prawdziwe. Codzienny string nazywa się standard string. Sam posiada swój tekst, rośnie, gdy coś do niego dopisujesz, i sam po sobie sprząta. Pomyśl o nim jak o notesie, który sam ogarnia swoje kartki.
+
+Ryan: To notes rośnie za każdym razem, gdy w nim coś nabazgrolę?
+
+Sonia: Czasem. Krótkie strings są bardzo częste, więc większość bibliotek standardowych stosuje trik zwany S S O, od small string optimization. Jeśli tekst jest wystarczająco krótki, jest przechowywany wewnątrz samego obiektu string, bez osobnego żądania pamięci. To jak trzymanie karteczki z notatką w portfelu zamiast zamawiania całej szafy na dokumenty.
+
+Ryan: Uwielbiam karteczki w portfelu. Więc po co miałbym kiedykolwiek chcieć czegoś innego?
+
+Sonia: Czasem chcesz tylko patrzeć na tekst, a nie go posiadać. Do tego służy string view. String view to lekkie okno na istniejący tekst. Powiedzmy, że masz długą linijkę z pliku logów i chcesz tylko pierwsze słowo. String view wskazuje na to słowo i kosztuje prawie nic.
+
+Ryan: Czyli to naklejka na cudzą stronę, wskazująca jedno słowo, bez kopiowania całej strony.
+
+Sonia: Dokładnie. Jedyne ostrzeżenie jest takie samo jak przy każdym oknie: jeśli oryginalny tekst zniknie, twój widok wskazuje na nic.
+
+Ryan: Zapisane. A wzorce? Ludzie mówią regex i zamilkają.
+
+Sonia: Regex to skrót od regular expression, zwięzły język wzorców do opisywania tekstu. Wzorzec może powiedzieć: "słowo, potem małpa, potem kropka i kilka liter", co z grubsza pasuje do adresu e-mail. Biblioteka standardowa to wspiera, ale działa wolniej, niż byś się spodziewał, więc sięgaj po niego, gdy prosta wyszukiwarka nie wystarczy.
+
+Ryan: Dobra, strings omówione. Teraz wejście i wyjście, czyli moment, w którym program rozmawia z ekranem i klawiaturą.
+
+Sonia: W C plus plus to się nazywa I O, od input and output. Klasycznym narzędziem są iostreams, obiekty strumieni, których używasz do wysyłania i wczytywania tekstu. Do ładnego formatowania są trochę niezgrabne.
+
+Ryan: Niezgrabne jak?
+
+Sonia: Wyobraź sobie listę zakupów, w której każda cena ma być wyrównana do dwóch miejsc po przecinku. W iostreams przed każdym elementem ustawiasz flagi i szerokości. Nowsze narzędzia są milsze. Od C plus plus twenty mamy standard format, który wypełnia znaczniki w szablonie tekstu, jak formularz z pustymi polami. Od C plus plus twenty three mamy standard print, który formatuje i wypisuje w jednym kroku.
+
+Ryan: Czyli standard format buduje string, a standard print wysyła go na ekran?
+
+Sonia: Tak. Używaj standard format, gdy potrzebujesz tekstu na później, a standard print, gdy chcesz to po prostu pokazać.
+
+Ryan: Teraz containers. To wydaje się sercem biblioteki.
+
+Sonia: Bo tak jest. Po który sięgnąć najpierw? vector. To domyślny wybór prawie do wszystkiego: lista, która rośnie, przechowywana w jednym, równym bloku pamięci. Jeśli potrzebujesz listy wyników, vector z int to zazwyczaj właściwa odpowiedź.
+
+Ryan: Dlaczego to domyślny wybór? Brzmi trochę nudno.
+
+Sonia: Nudne jest dobre! Komputery bardzo szybko przechodzą przez sąsiednie fragmenty pamięci, więc vector jest w praktyce często najszybszy, nawet gdy inny container na papierze wygląda lepiej. Dalej jest list, łańcuch, w którym każdy element wskazuje na następny. Dobrze wstawia w środku, ale przechodzenie jest wolniejsze, więc to wybór niszowy.
+
+Ryan: Jak łańcuch papierowych ludzików trzymających się za ręce, versus rząd szafek.
+
+Sonia: Przyznaję. Potem jest map, który przechowuje pary klucz i wartość w posortowanej kolejności, jak książka telefoniczna. I unordered map, czyli tablica haszująca. Zamienia twój klucz na liczbę, która mówi jej dokładnie, gdzie leży wartość, i od razu tam skacze. Słownik od nazw użytkowników do profili to naturalne zastosowanie.
+
+Ryan: Tablica haszująca brzmi jak magia.
+
+Sonia: To sprytna arytmetyka, a nie magia. Ostatni, array, ma stały rozmiar, który wybierasz, pisząc kod. Nigdy nie rośnie, co jest wygodne, gdy rozmiar jest znany.
+
+Ryan: Jak przejść przez to wszystko bez osobnej pętli dla każdego?
+
+Sonia: Do tego służą iterators. Iterator to obiekt podobny do wskaźnika, który przechodzi przez container po jednym elemencie. Każdy container daje ci begin i end. Begin wskazuje na pierwszy element, a end na miejsce tuż za ostatnim. To zakładka, która zaczyna na pierwszej stronie i idzie w stronę tylnej okładki.
+
+Ryan: Czyli begin i end to drzwi frontowe i tylne?
+
+Sonia: Tylne są o jeden krok za ostatnim pokojem. Nigdy nie czytaj elementu pod samym end.
+
+Ryan: Jasne. Teraz algorithms. Zgaduję, że działają na containers.
+
+Sonia: Dokładnie. Algorithms to ogólne operacje, które przyjmują parę iterators, więc działają na vectors, lists, arrays i innych. Trzy, które warto znać od początku: sort, find i transform. Sort układa elementy po kolei. Find szuka wartości i mówi, gdzie jest. Transform stosuje funkcję do każdego elementu i zapisuje wyniki gdzie indziej. Możesz posortować wektor nazwisk jednym wywołaniem, a potem znaleźć w nim "Adę".
+
+Ryan: Transform to jak taśmociąg z małą maszyną, która przerabia każdy przedmiot.
+
+Sonia: Idealnie. Skoro mówimy o szybkości, zapamiętaj jedno zdanie: Big O notation opisuje, jak rośnie praca wraz ze wzrostem danych. O of one oznacza, że czas zostaje taki sam, bez względu na to, jak duże wejście, a O of n oznacza, że rośnie razem z liczbą elementów.
+
+Ryan: Przydatne zdanie do kieszeni. Ostatni temat: ranges.
+
+Sonia: Ranges przyszły z C plus plus twenty i sprawiają, że biblioteka wygląda jak potok. Przekazujesz sam container zamiast dwóch iterators i możesz łańcuchowo łączyć kroki. Składnia z rurą pozwala czytać je od lewej do prawej, jak przepis: weź liczby, zostaw parzyste, podnieś do kwadratu, pokaż pierwsze trzy.
+
+Ryan: To jak łączenie poleceń w terminalu.
+
+Sonia: Bardzo blisko. Każdy krok to view, lekki sposób patrzenia na dane w trakcie ich przekształcania. Kluczowa idea to lazy evaluation. Views nie robią pracy od razu. Nic nie jest liczone, dopóki nie przejdziesz pętlą po wyniku. View, który podnosi do kwadratu milion liczb, nic nie kosztuje, dopóki nie poprosisz o pierwsze trzy.
+
+Ryan: Czyli kuchnia zaczyna gotować dopiero, gdy bierzesz kęs.
+
+Sonia: Chętnie jadłabym w tej restauracji. Czas na powtórkę skrótów.
+
+Ryan: Dawaj, po jednej linijce.
+
+Sonia: S T L, standard template library. Gotowe narzędzia w postaci templates.
+
+Ryan: S S O, small string optimization. Krótki tekst mieszka wewnątrz obiektu string.
+
+Sonia: String view. Lekkie okno na istniejący tekst, bez kopiowania.
+
+Ryan: Regex, regular expression. Zwięzły język wzorców do dopasowywania tekstu.
+
+Sonia: I O, input and output. Wysyłanie i czytanie tekstu.
+
+Ryan: Iostreams. Klasyczne obiekty strumieni do tej roboty.
+
+Sonia: Standard format. C plus plus twenty. Wypełnia szablon wartościami.
+
+Ryan: Standard print. C plus plus twenty three. Formatuje i wypisuje w jednym kroku.
+
+Sonia: Vector. Domyślny container, rosnąca lista.
+
+Ryan: List. Łańcuch połączonych elementów, w praktyce niszowy.
+
+Sonia: Map. Posortowane pary klucz i wartość, jak książka telefoniczna.
+
+Ryan: Unordered map. Tablica haszująca, która skacze prosto do wartości.
+
+Sonia: Array. Container o stałym rozmiarze.
+
+Ryan: Iterator. Zakładka, która przechodzi przez container.
+
+Sonia: Begin i end. Pierwszy element i miejsce tuż za ostatnim.
+
+Ryan: Algorithm. Ogólna operacja, na przykład sort, find albo transform.
+
+Sonia: Big O notation. Jak rośnie praca wraz z danymi.
+
+Ryan: Range. Container przekazany jako jedna całość, gotowy do łączenia.
+
+Sonia: View. Leniwe spojrzenie na dane.
+
+Ryan: Pipe syntax. Łączenie kroków od lewej do prawej, jak przepis.
+
+Sonia: Lazy evaluation. Praca czeka, aż wynik będzie potrzebny.
+
+Ryan: I to koniec siódmego odcinka. Następnym razem bierzemy narzędzia pomocnicze i concurrency, czyli wygodne pomocniki i robienie kilku rzeczy naraz.
+
+Sonia: Przynieście ciekawość i trzymajcie zakładki pod ręką. Do zobaczenia w odcinku ósmym!

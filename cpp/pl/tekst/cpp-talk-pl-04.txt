@@ -1,0 +1,69 @@
+C++ Talk po polsku – 4: Operacje podstawowe: copy, move i RAII
+Do lektury: chapter 6 of A Tour of C++ (Essential Operations) and chapter 9 of Professional C++ (Mastering Classes and Objects)
+
+Ryan: Cześć i witajcie w C plus plus Talk po polsku. Jestem Ryan i to czwarty z ośmiu odcinków. Ze mną jak zawsze Sonia, która jest bardzo cierpliwa, kiedy coś psuję.
+Sonia: Cześć, Ryan, i pozdrawiam wszystkich, którzy słuchają. W poprzednim odcinku rozmawialiśmy o klasach, dziedziczeniu i polimorfizmie, czyli o tym, jak obiekty mogą mieć wspólne drzewo genealogiczne i mimo to zachowywać się inaczej.
+Ryan: Dokładnie, kot, który miauczy, i pies, który szczeka. Dzisiaj mówimy o tym, co dzieje się za kulisami, kiedy obiekty się rodzą, kopiują, przenoszą i sprzątają po sobie.
+Sonia: Zgadza się. Ten odcinek warto czytać razem z rozdziałem szóstym książki A Tour of C plus plus, o podstawowych operacjach, i rozdziałem dziewiątym książki Professional C plus plus, o klasach i obiektach. Nie będziemy wchodzić w szczegóły, skupimy się na intuicji i słownictwie.
+Ryan: Czyli to mapa przed podróżą. Zacznijmy od samego początku i samego końca życia obiektu.
+Sonia: Dobrze. Constructor uruchamia się, kiedy obiekt powstaje, i wszystko przygotowuje. Destructor uruchamia się, kiedy obiekt umiera, i sprząta. Nazwa destruktora zaczyna się od znaku tilde, który wymawia się po prostu tilde.
+Ryan: Tilde. Okej. Ale po co mi sprzątanie? Czy C plus plus sam nie czyści pamięci?
+Sonia: Pamięć to tylko jeden rodzaj zasobu. Zasobem może być otwarty plik, połączenie sieciowe albo lock. Tutaj wchodzi w grę potężna idea, nazywana R A I I, czyli resource acquisition is initialization.
+Ryan: Brzmi jak zaklęcie. Podaj mi coś z życia codziennego.
+Sonia: Pomyśl o karcie do pokoju w hotelu. Odbierasz ją przy meldunku, to jak constructor. Przestaje działać, kiedy się wymeldujesz, to jak destructor. Reguła brzmi więc tak: zdobywasz zasób w konstruktorze, zwalniasz go w destruktorze. Czas życia obiektu sam zarządza zasobem.
+Ryan: Czyli plik otwiera się, kiedy obiekt powstaje, i zamyka, kiedy obiekt wychodzi poza scope?
+Sonia: Dokładnie. Albo weźmy blokadę na mutex, czyli narzędzie, które pilnuje, żeby wątki nie wchodziły sobie w drogę. Lock guard zakłada blokadę w konstruktorze, a zdejmuje ją w destruktorze. Nawet jeśli błąd wyrzuci cię z funkcji w połowie, destruktor i tak się wykona.
+Ryan: Czyli nigdy nie muszę pamiętać o odblokowaniu. Super, bo ja zapominam o wszystkim.
+Sonia: W tym cały urok. Kompilator pamięta za ciebie.
+Ryan: Dobra, kopiowanie. Jeśli zrobię drugi obiekt z istniejącego, co się stanie?
+Sonia: To jest copy constructor. Buduje zupełnie nowy obiekt na podstawie istniejącego. Copy assignment to podobna idea, ale dla obiektu, który już istnieje, kiedy nadpisujesz go innym.
+Ryan: Czemu to miałoby być trudne? Kopiowanie brzmi łatwo.
+Sonia: Wyobraź sobie notatnik, który ma wskaźnik do kartki z notatkami przechowywanej gdzie indziej. Zwykła kopia daje ci dwa notatniki wskazujące na tę samą kartkę. Piszesz w jednym, a w drugim też się zmienia. Porządny copy constructor zrobi nową kartkę z tymi samymi notatkami. To się nazywa deep copy.
+Ryan: Czyli kopia potrzebuje własnej kartki, a nie tylko karteczki z informacją, gdzie leży pierwsza.
+Sonia: Idealnie. Teraz: kopiowanie ogromnego obiektu jest wolne. Wyobraź sobie listę z milionem liczb.
+Ryan: Auć. Moja kserówka by się rozpłakała.
+Sonia: Dlatego istnieje move. Move constructor i move assignment biorą wnętrzności obiektu, który zaraz zostanie wyrzucony, i przejmują jego wewnętrzne wskaźniki. Nic się nie duplikuje. Po prostu przekazujesz klucze.
+Ryan: Czyli jak przekazanie pudełka z jedzeniem na wynos zamiast kserowania całego menu.
+Sonia: Podoba mi się. Żeby wiedzieć, kiedy przenoszenie jest bezpieczne, potrzebujesz dwóch pojęć. Lvalue to coś z nazwą, co zostaje na dłużej, jak zmienna leżąca na biurku. Rvalue to tymczasowy obiekt, który za chwilę zniknie, jak wynik wywołania funkcji, którego nikt jeszcze nie zapisał.
+Ryan: Czyli nazwana zmienna to lvalue, a tymczasowy obiekt to rvalue. Proste. A co to za podwójny znak, który ciągle widzę?
+Sonia: To jest rvalue reference. Zapisuje się go dwoma znakami ampersand, a wiąże z tymczasowymi obiektami. Mówi kompilatorowi, że można bezpiecznie od nich zabrać wnętrzności, bo nikt za nimi nie zatęskni.
+Ryan: A potem jest standard move. Nazwa sugeruje, że coś faktycznie przenosi.
+Sonia: I to jest słynne zaskoczenie. Standard move niczego nie przenosi. To tylko rzutowanie, etykieta mówiąca, że wolno traktować ten obiekt jak rvalue. Prawdziwe przenoszenie dzieje się później, w środku move constructor albo move assignment. To raczej zgoda na piśmie.
+Ryan: Czyli tabliczka „Tylko dla personelu”, ale drzwi nie są zamknięte.
+Sonia: Ha, tak, dokładnie. Teraz reguły na szybko. Rule of zero mówi: jeśli twoja klasa trzyma tylko grzeczne składowe, jak standardowy string albo unique pointer, nie pisz żadnej z tych specjalnych funkcji. Niech kompilator zrobi robotę.
+Ryan: Najłatwiejsza zasada. A reszta?
+Sonia: Rule of three mówi: jeśli piszesz destruktor, copy constructor albo copy assignment, to prawdopodobnie potrzebujesz wszystkich trzech. Rule of five dodaje move constructor i move assignment, czyli razem pięć.
+Ryan: Zero, trzy, pięć. Brzmi jak losowanie w totolotku. Jak powiedzieć, że chcę, żeby kompilator coś wygenerował, albo że nigdy nie chcę, żeby to się stało?
+Sonia: Użyj default i delete. Po deklaracji piszesz default, żeby poprosić o standardową wersję. Piszesz delete, żeby tego zakazać. Na przykład kopiowanie uchwytu do pliku warto zakazać, bo dwa obiekty nie powinny być właścicielami tego samego otwartego pliku.
+Ryan: To ma sens. Dobra, a zwracanie obiektów z funkcji? Czy to nie kopiuje ich za każdym razem?
+Sonia: Zwykle nie. Kompilatory stosują R V O, czyli return value optimization. Zwracany obiekt powstaje od razu tam, gdzie chce go wywołujący. Pomijanie kopii nazywa się copy elision. Od C plus plus seventeen jest to gwarantowane w typowych przypadkach, więc zwracanie przez wartość jest całkowicie w porządku.
+Ryan: Czyli kompilator jest leniwy, w najlepszym możliwym sensie.
+Sonia: Bardzo leniwy i bardzo pomocny.
+Ryan: Teraz operator overloading. Czy mogę sprawić, żeby plus działał na moich własnych typach?
+Sonia: Tak. Weź klasę money. Możesz zdefiniować plus tak, żeby dodawanie dwóch obiektów money wyglądało naturalnie. Nadajesz operatorom znaczenie w swojej klasie. Tylko zrób to intuicyjnie, żeby nikt się nie zdziwił.
+Ryan: Jak sprawienie, żeby jeden vector dodawał się do drugiego.
+Sonia: Dokładnie. A C plus plus twenty przynosi spaceship operator, czyli porównanie trójstronne. Jedna funkcja mówi, czy wartość jest mniejsza, równa, czy większa od innej. Jeśli oznaczysz ją jako default, kompilator sam napisze wszystkie operatory porównania na podstawie tej jednej definicji.
+Ryan: Spaceship operator to moja ulubiona nazwa w całym języku.
+Sonia: Całkiem zabawna. Czas na powtórkę skrótów.
+Ryan: Constructor. Uruchamia się, kiedy obiekt powstaje, i go przygotowuje.
+Sonia: Destructor. Uruchamia się, kiedy obiekt umiera, i sprząta.
+Ryan: R A I I. Resource acquisition is initialization. Wiąże życie zasobu z życiem obiektu.
+Sonia: Copy constructor. Buduje nowy obiekt z istniejącego.
+Ryan: Copy assignment. Nadpisuje istniejący obiekt kopią.
+Sonia: Move constructor. Buduje nowy obiekt, przejmując wnętrzności innego.
+Ryan: Move assignment. Robi to samo dla obiektu, który już istnieje.
+Sonia: Lvalue. Coś z nazwą, co zostaje na dłużej.
+Ryan: Rvalue. Tymczasowy obiekt, który zaraz zniknie.
+Sonia: Rvalue reference. Zapisywana dwoma znakami ampersand, wiąże się z tymczasowymi obiektami, żeby można je było przejąć.
+Ryan: Standard move. Tylko rzutowanie, zgoda na przenoszenie.
+Sonia: Rule of zero. Nie pisz żadnej z tych specjalnych funkcji, niech kompilator się tym zajmie.
+Ryan: Rule of three. Jeśli napiszesz jedną z wielkiej trójki, napisz wszystkie trzy.
+Sonia: Rule of five. Wielka trójka plus move constructor i move assignment.
+Ryan: Default i delete. Poproś o standardową wersję albo zakaż jej wprost.
+Sonia: R V O. Return value optimization. Zwracany obiekt powstaje na miejscu.
+Ryan: Copy elision. Kompilator w ogóle pomija kopie.
+Sonia: Operator overloading. Nadawanie plus i reszcie operatorów znaczenia dla własnego typu.
+Ryan: Spaceship operator. Porównanie trójstronne w jednej funkcji, od C plus plus twenty.
+Sonia: To wszystkie podstawy. Następnym razem bierzemy się za memory i smart pointers.
+Ryan: Dzięki, Sonia, i dzięki wszystkim, którzy słuchają. Następny odcinek to Memory and Smart Pointers, więc weźcie kawę.
+Sonia: Ćwiczcie konstruktory i do zobaczenia następnym razem.

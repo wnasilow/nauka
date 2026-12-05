@@ -1,0 +1,174 @@
+Codec Talk po polsku – 7: Drzewo genealogiczne kodeków
+Do lektury: "History" and "How does H.265 achieve a better compression ratio than H.264?" from Moreira's Hands-On Introduction; chapters 1, 9 and 10 (performance, extensions) of Richardson
+
+Ryan: Cześć wszystkim i witamy ponownie w Codec Talk po polsku. Tu Ryan, a to odcinek siódmy, zatytułowany The Codec Family Tree.
+
+Sonia: A ja jestem Sonia. W poprzednim odcinku zajrzeliśmy do środka H two six four i przyjrzeliśmy się jednostkom N A L, czyli network abstraction layer, wycinkom i profilom. Dzisiaj zrobimy krok w tył i zapytamy, skąd wzięły się te wszystkie kodeki.
+
+Ryan: Dobrze, bo w mojej głowie jest cała rodzina kodeków, a nie mam pojęcia, kto jest z kim spokrewniony.
+
+Sonia: Na ten odcinek czytanie idzie w parze z sekcją History z książki Moreiry, Hands-On Introduction, oraz z pytaniem, dlaczego H two six five kompresuje lepiej niż H two six four. Z książki Richardsona przejrzymy rozdziały pierwszy, dziewiąty i dziesiąty: wprowadzenie, wydajność i rozszerzenia. Nie musisz ich czytać wcześniej. Traktuj to jako mapę.
+
+Ryan: Czyli to drzewo genealogiczne, zanim otworzymy album ze zdjęciami.
+
+Sonia: Dokładnie. Każdy kodek ma rodziców, rodzeństwo i kuzynów, a większość z nich zaprojektowały komitety.
+
+Ryan: Komitety? Kto podpisuje się pod formatem wideo?
+
+Sonia: Głównie dwie grupy. Pierwsza to I T U T, czyli International Telecommunication Union, sektor telekomunikacyjny, a w jego środku siedzi V C E G, czyli Video Coding Experts Group. Wyrosły z rozmów telefonicznych i wideokonferencji.
+
+Ryan: A ta druga?
+
+Sonia: ISO, czyli International Organization for Standardization, razem z MPEG, czyli Moving Picture Experts Group. Wywodzą się z filmu i rozrywki.
+
+Ryan: Czyli jedna strona to telefony, druga to filmy. Jak dwie rodziny, które otworzyły osobne firmy.
+
+Sonia: Dokładnie. Przez lata działały osobno, a potem często łączyły siły.
+
+Ryan: Zacznijmy od początku. Co to jest H two six one?
+
+Sonia: H two six one powstał w V C E G pod koniec lat osiemdziesiątych. Zrobiono go z myślą o wideorozmowach przez wolne łącza. Wyobraź sobie ziarnistą twarz w małym okienku. To był cel.
+
+Ryan: Czyli pierwszy kodek to w gruncie rzeczy wideorozmowa w rozmiarze znaczka pocztowego.
+
+Sonia: Ha, tak. Małe obrazy, niska frame rate, ale udowodnił, że ten pomysł może działać.
+
+Ryan: A potem przyszedł MPEG one?
+
+Sonia: Mniej więcej w tysiąc dziewięćset dziewięćdziesiątym trzecim roku. Jego wielkim momentem było Video C D, czyli Video Compact Disc. Na jednej płycie mieścił się cały film, w jakości zbliżonej do kasety wideo.
+
+Ryan: Film na płycie, przed DVD. Mój kuzyn miał stos takich płyt obok karaoke.
+
+Sonia: Bardzo typowe. Obraz był w porządku, ale nie świetny. Jednak to sprawiło, że wideo na komputerach i odtwarzaczach stało się praktyczne.
+
+Ryan: A co było dalej?
+
+Sonia: MPEG two, mniej więcej w tysiąc dziewięćset dziewięćdziesiątym piątym roku. Ten pamiętamy najlepiej. Stał za D V D, czyli digital versatile disc, oraz cyfrową telewizją. Wystarczająco ostry na salon.
+
+Ryan: Czyli MPEG two to kodek za płytą, która wciąż leży mi w szufladzie.
+
+Sonia: Pewnie tak. Wstęp Richardsona mówi o tym wprost: standard to coś, co pozwala płycie wyprodukowanej przez jedną firmę odtworzyć się w odtwarzaczu innej firmy.
+
+Ryan: Czyli standard to wspólny kształt wtyczki. Teraz: MPEG four part two brzmi jak numer modelu.
+
+Sonia: Trochę tak. Pojawił się mniej więcej w tysiąc dziewięćset dziewięćdziesiątym dziewiątym roku i był silnikiem DivX i Xvid. To były społeczności entuzjastów, które ułatwiały upchnięcie filmu w jednym pliku.
+
+Ryan: O, pamiętam, jak je ściągałem. Nazwy plików zawsze kończyły się nawiasem z nazwą grupy.
+
+Sonia: To jest kultura scene. MPEG four part two był prawdziwym ulepszeniem, ale wciąż bardzo daleko mu było do tego, co nadeszło potem.
+
+Ryan: A co nadeszło potem? Chodzi o H two six four, prawda?
+
+Sonia: Tak, koń roboczy. Został ukończony w dwa tysiące trzecim roku jako wspólny projekt zwany Joint Video Team, łączący V C E G i MPEG. Jego pełna nazwa to Advanced Video Coding, czyli A V C.
+
+Ryan: Dwa komitety, jeden kodek. Wreszcie się dogadali?
+
+Sonia: Na jakiś czas tak. H two six four stał się domyślnym. Blu-ray, streaming, aparaty w telefonach, wideorozmowy. Jeśli w ostatnich dziesięciu latach oglądałeś wideo, duża szansa, że było w H two six four.
+
+Ryan: Czyli praktycznie wszędzie.
+
+Sonia: Praktycznie. Pierwszy rozdział Richardsona wymienia te zastosowania. Dziewiąty tłumaczy, dlaczego się przyjął: lepiej kompresuje, ale kosztuje więcej mocy obliczeniowej.
+
+Ryan: Więcej mocy obliczeniowej brzmi jak problem dla telefonów.
+
+Sonia: I prowadzi do czegoś ważnego. Mały układ, zaprojektowany tak, żeby dekodował jeden konkretny kodek bezpośrednio w krzemie, to hardware decoder. Jest jak wyspecjalizowany tłumacz, w porównaniu z tym, jak ty szukasz każdego słowa w słowniku.
+
+Ryan: Czyli układ jest szybki i oszczędza baterię.
+
+Sonia: Dokładnie. Bez takiego układu główny procesor pracuje na pełnych obrotach, telefon się nagrzewa, a bateria szybko się wyczerpuje. Dlatego nowy kodek odnosi sukces tylko wtedy, gdy producenci wbudują wsparcie w telewizory i telefony.
+
+Ryan: Czyli kodek może być genialny na papierze i wciąż utknąć, jeśli nikt nie zbuduje układu.
+
+Sonia: Tak. Warto to zapamiętać, bo to tłumaczy sporo późniejszych dramatów.
+
+Ryan: Słyszałem też regułę kciuka. Każda generacja zmniejsza rozmiar pliku o połowę?
+
+Sonia: Mniej więcej. Reguła mówi, że każda generacja zmniejsza o połowę bitrate przy tej samej jakości. Bitrate to liczba bitów, którą wysyłasz w ciągu sekundy. Jeśli film wymagał osiem megabitów na sekundę w jednym kodeku, następna generacja celuje w około cztery, przy tym samym obrazie.
+
+Ryan: Czyli następny kodek to lepszy sposób pakowania tej samej walizki.
+
+Sonia: Podoba mi się. A teraz następny: H two six five, czyli H E V C.
+
+Ryan: H E V C to High Efficiency Video Coding, prawda?
+
+Sonia: Zgadza się. H E V C, czyli High Efficiency Video Coding, znany też jako H two six five. Został ukończony w dwa tysiące trzynastym roku i jest o około pięćdziesiąt procent mniejszy od H two six four przy tej samej jakości.
+
+Ryan: Połowa? To dlaczego nie wszyscy go używają?
+
+Sonia: Są dwa powody. Po pierwsze, jest cięższy w kodowaniu, a wczesne układy słabo go obsługiwały. Po drugie, bałagan patentowy. Pojawiło się kilka konkurencyjnych patent pools, każda pobierała opłaty licencyjne od producentów urządzeń i nadawców, z różnymi zasadami i cenami. Firmy się zdenerwowały.
+
+Ryan: Czyli najlepszy kodek przyszedł z prawnym bólem głowy.
+
+Sonia: Tak. I to jest pytanie z książki: jak H two six five kompresuje lepiej? Głównie przez większe bloki w gładkich obszarach, aż do sześćdziesiąt cztery na sześćdziesiąt cztery, oraz bardziej elastyczne sposoby przewidywania i dzielenia obrazu. Matematyki na razie nie potrzebujesz.
+
+Ryan: Czyli duże bloki na błękitne niebo, małe na twarz. Jak krojenie tortu: duże kawałki tam, gdzie jest gładko, a drobne przy ozdobach.
+
+Sonia: Dobra analogia.
+
+Ryan: A Google to wszystko zobaczył i powiedział: dzięki, nie?
+
+Sonia: Mniej więcej. Google zbudował V P eight, potem V P nine, i zapakował je w kontener WebM. Są royalty-free, więc nie ma opłat za urządzenie. Potem wrzucili je na YouTube, więc miliony ludzi z nich korzystały, nie zauważając tego.
+
+Ryan: Czyli YouTube to ogromny klient.
+
+Sonia: Ogromny. V P nine stał się codziennym formatem dla wielu filmów na YouTube. Nie jest identyczny z H two six five, ale to mocny konkurent, zwłaszcza w sieci.
+
+Ryan: A teraz grupa z długą nazwą.
+
+Sonia: Alliance for Open Media, w skrócie A O Media. W dwa tysiące osiemnastym roku wypuścili A V one, czyli A O Media Video One. Jest royalty-free i wspierany przez duże firmy, takie jak Google, Netflix, Amazon i Microsoft.
+
+Ryan: Czyli jedna z największych firm strumieniujących wideo chciała własnego kodeka bez opłat patentowych.
+
+Sonia: Tak. A V one daje mniej więcej taką samą albo lepszą kompresję niż H two six five, bez kłopotów z licencjami. Haczyk jest taki, że jest ciężki obliczeniowo, a wsparcie sprzętowe dopiero się rozkręca.
+
+Ryan: A najnowszy to V V C?
+
+Sonia: V V C, czyli Versatile Video Coding, znany też jako H two six six. Został ukończony w dwa tysiące dwudziestym roku. To kolejny duży krok za H two six five, ale na telefonach i telewizorach wciąż jest na początku, a kodowanie jest bardzo ciężkie.
+
+Ryan: Dobra, podsumuję. Telefony i filmy się połączyły, potem jeden obóz mniej więcej co dekadę tworzy coraz lepsze kodeki, a drugi zaczął robić darmowe.
+
+Sonia: Tak. Dziesiąty rozdział Richardsona opisuje rozszerzenia, jak S V C, czyli scalable video coding. Dostajesz jeden plik z warstwami: podstawową, którą odtworzy twój stary telefon, i dodatkowe, dla lepszej jakości na nowym telewizorze.
+
+Ryan: Jak stos matrioszek, tylko że możesz odciąć górne części i wciąż otworzyć resztę.
+
+Sonia: Dobrze. To ciekawy pomysł, nawet jeśli S V C nigdy nie trafił do głównego nurtu. Richardson omawia też M V C, czyli multiview video coding, używany w 3D.
+
+Ryan: To który kodek mam wybrać?
+
+Sonia: Szczera odpowiedź: ten, który twoje urządzenia dekodują sprzętowo. Świetny kodek bez układu za nim to tylko teoria.
+
+Ryan: Ma sens. Sonia, zrobimy powtórkę skrótów?
+
+Sonia: Czas na powtórkę skrótów. Lecimy szybko.
+
+Ryan: I T U T, ramię standardów telekomunikacyjnych, czyli International Telecommunication Union.
+
+Sonia: V C E G, czyli Video Coding Experts Group, zespół po stronie telefonów, który stoi za H two six one.
+
+Ryan: ISO i MPEG, zespół standardów po stronie filmu, czyli Moving Picture Experts Group.
+
+Sonia: H two six one, pierwszy praktyczny kodek do wideorozmów, z końca lat osiemdziesiątych.
+
+Ryan: MPEG one, kodek za Video C D, czyli filmem na płycie.
+
+Sonia: MPEG two, kodek za D V D i cyfrową telewizją.
+
+Ryan: MPEG four part two, silnik DivX i Xvid.
+
+Sonia: H two six four, czyli A V C, koń roboczy z dwa tysiące trzeciego roku.
+
+Ryan: H E V C, czyli High Efficiency Video Coding, około połowa rozmiaru, z bólem głowy o patenty.
+
+Sonia: V P eight i V P nine, darmowe kodeki Google, ulubieńcy YouTube.
+
+Ryan: A V one, czyli A O Media Video One, bez opłat, wspierany przez duże platformy strumieniowe.
+
+Sonia: V V C, czyli Versatile Video Coding, najnowszy krok, znany też jako H two six six.
+
+Ryan: hardware decoder, czyli układ, który odtwarza kodek wydajnie i oszczędza baterię.
+
+Sonia: Reguła kciuka: każda generacja zmniejsza o połowę bitrate przy tej samej jakości.
+
+Ryan: Następnym razem w Codec Talk porozmawiamy o Sound, Streaming i Settings.
+
+Sonia: Do usłyszenia i dzięki za słuchanie.

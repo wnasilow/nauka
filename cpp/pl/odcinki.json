@@ -1,0 +1,74 @@
+[
+{
+"n": 1,
+"tytul": "Podstawy: typy, wartości i undefined behaviour",
+"rozdz": "chapters 1 and 2 of A Tour of C++ (The Basics, User-Defined Types) and chapter 1 of Professional C++ (A Crash Course in C++ and the Standard Library)",
+"plik": "odc/cpp-talk-pl-01.mp3",
+"tekst": "tekst/cpp-talk-pl-01.txt",
+"sek": 1137,
+"bajty": 9096214
+},
+{
+"n": 2,
+"tytul": "Modularność i obsługa błędów",
+"rozdz": "chapters 3 and 4 of A Tour of C++ (Modularity, Error Handling) and chapter 11 of Professional C++ (Modules, Header Files, and Miscellaneous Topics)",
+"plik": "odc/cpp-talk-pl-02.mp3",
+"tekst": "tekst/cpp-talk-pl-02.txt",
+"sek": 902,
+"bajty": 7212866
+},
+{
+"n": 3,
+"tytul": "Klasy, dziedziczenie i polimorfizm",
+"rozdz": "chapter 5 of A Tour of C++ (Classes) and chapters 5, 8, 9 and 10 of Professional C++ (Designing with Classes, classes and objects, inheritance)",
+"plik": "odc/cpp-talk-pl-03.mp3",
+"tekst": "tekst/cpp-talk-pl-03.txt",
+"sek": 861,
+"bajty": 6889738
+},
+{
+"n": 4,
+"tytul": "Operacje podstawowe: copy, move i RAII",
+"rozdz": "chapter 6 of A Tour of C++ (Essential Operations) and chapter 9 of Professional C++ (Mastering Classes and Objects)",
+"plik": "odc/cpp-talk-pl-04.mp3",
+"tekst": "tekst/cpp-talk-pl-04.txt",
+"sek": 846,
+"bajty": 6771854
+},
+{
+"n": 5,
+"tytul": "Pamięć i smart pointery",
+"rozdz": "chapter 7 of Professional C++ (Memory Management) and chapter 15 of A Tour of C++ (Pointers and Containers)",
+"plik": "odc/cpp-talk-pl-05.mp3",
+"tekst": "tekst/cpp-talk-pl-05.txt",
+"sek": 867,
+"bajty": 6933694
+},
+{
+"n": 6,
+"tytul": "Templates, concepts i lambdy",
+"rozdz": "chapters 7 and 8 of A Tour of C++ (Templates, Concepts and Generic Programming) and chapter 12 of Professional C++ (Writing Generic Code with Templates)",
+"plik": "odc/cpp-talk-pl-06.mp3",
+"tekst": "tekst/cpp-talk-pl-06.txt",
+"sek": 730,
+"bajty": 5837572
+},
+{
+"n": 7,
+"tytul": "Biblioteka standardowa: stringi, I/O, kontenery, algorytmy i ranges",
+"rozdz": "chapters 9 to 14 of A Tour of C++ (Library Overview, Strings, Input and Output, Containers, Algorithms, Ranges) and chapters 2 and 13 of Professional C++ (Strings and String Views, C++ I O)",
+"plik": "odc/cpp-talk-pl-07.mp3",
+"tekst": "tekst/cpp-talk-pl-07.txt",
+"sek": 1026,
+"bajty": 8209962
+},
+{
+"n": 8,
+"tytul": "Narzędzia i współbieżność",
+"rozdz": "chapters 16, 17 and 18 of A Tour of C++ (Utilities, Numerics, Concurrency)",
+"plik": "odc/cpp-talk-pl-08.mp3",
+"tekst": "tekst/cpp-talk-pl-08.txt",
+"sek": 973,
+"bajty": 7782718
+}
+]

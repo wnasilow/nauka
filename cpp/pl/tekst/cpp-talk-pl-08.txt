@@ -1,0 +1,142 @@
+C++ Talk po polsku – 8: Narzędzia i współbieżność
+Do lektury: chapters 16, 17 and 18 of A Tour of C++ (Utilities, Numerics, Concurrency)
+
+Ryan: Cześć i witajcie w podcaście C plus plus Talk po polsku. Tu Ryan, a to odcinek ósmy, ostatni w serii. W roli eksperta, jak zawsze, Sonia.
+
+Sonia: Cześć, Ryan, i cześć wszystkim, którzy słuchają. Trochę szkoda, że to już koniec.
+
+Ryan: Ostatnio omawialiśmy bibliotekę standardową: string, I O, czyli input output, containers, algorithms i ranges. Dziś zamykamy temat utilities i concurrency.
+
+Sonia: Zgadza się. Ten odcinek idzie razem z rozdziałami szesnastym, siedemnastym i osiemnastym książki A Tour of C plus plus. Rozdział szesnasty to utilities, siedemnasty to numerics, o których dziś tylko wspomnimy, a osiemnasty to concurrency. Czytajcie książkę razem z podcastem, a nie zamiast niego.
+
+Ryan: Czyli podcast to przystawka, a książka to danie główne. Od czego zaczynamy?
+
+Sonia: Od utilities, czyli małych pomocników, które pojawiają się wszędzie. Pierwszy jest optional. Wyobraź sobie pudełko, które albo trzyma wartość, albo jest puste. Funkcja, która szuka użytkownika, może zwrócić optional user, bo czasem nikogo tam nie ma.
+
+Ryan: Czyli taka samoprzylepna karteczka z napisem: może tu coś jest.
+
+Sonia: Ha, podoba mi się. Następnie mamy variant, czyli container, który trzyma dokładnie jedną wartość z listy podanych typów. Pomyśl o szufladzie, w której leży albo moneta, albo klucz, ale nigdy oba naraz.
+
+Ryan: Dobra, a any?
+
+Sonia: any trzyma jedną wartość dowolnego typu, ustalanego dopiero w trakcie działania programu. To bardzo elastyczne rozwiązanie, ale kompilator pomaga mniej, więc sięgaj po nie rzadko. Traktuj to jak torbę, w której trzeba pamiętać, co do niej wrzucono.
+
+Ryan: Torbę już ogarniam. Co z tuple i pair?
+
+Sonia: pair trzyma dokładnie dwie wartości, a tuple dowolnie wiele. Powiedzmy, że chcesz razem imię i wiek. pair robi to ładnie. Potem structured bindings pozwalają je rozpakować za jednym razem. Piszesz auto, nazywasz elementy, i one wypadają do osobnych zmiennych.
+
+Ryan: Czyli jak rozpakowanie prezentu jednym ruchem.
+
+Sonia: Dokładnie. Następny jest chrono, biblioteka do obsługi czasu. Daje czytelne typy dla czasów trwania i zegarów, więc nie dodasz przypadkiem metrów do sekund. Na przykład jeśli piszesz „czekaj dwie sekundy”, typ zna jednostkę, więc pomylenie milisekund z sekundami jest dużo trudniejsze.
+
+Ryan: Fajnie, kompilator znów jest po naszej stronie. Co z function?
+
+Sonia: function to opakowanie, które przechowuje wszystko, co da się wywołać, na przykład lambda albo zwykłą funkcję. Wyobraź sobie przycisk, który trzyma callback. Gdy go klikniesz, zapisany kod się wykona. Liczby losowe pochodzą z biblioteki random, która jest dużo lepsza niż stare rand. Na przykład łączysz generator z distribution, żeby rzucić uczciwą sześciościenną kostką.
+
+Ryan: Sześciościenna kostka, jasne. Teraz ta straszniejsza część: concurrency. Czy to to samo co parallelism?
+
+Sonia: Bliscy kuzyni, ale nie bliźniaki. Concurrency oznacza obsługę kilku zadań w nakładających się okresach czasu, jak jeden kucharz, który jednocześnie pilnuje makaronu i sosu. Parallelism oznacza robienie rzeczy w tym samym momencie, jak dwóch kucharzy stojących obok siebie, każdy na osobnym rdzeniu C P U, czyli central processing unit. Concurrency to kwestia struktury, a parallelism to kwestia szybkości.
+
+Ryan: Dobrze. Jak więc uruchomić thread?
+
+Sonia: Ze standard thread. Dajesz mu funkcję, a on działa na własnej ścieżce. Na przykład jeden thread pobiera plik, a główny thread w tym czasie dba o to, żeby ekran dalej reagował. Haczyk jest taki, że stary standard thread trzeba przed zniszczeniem wywołać na nim join, bo inaczej program się wywali. Dlatego w C plus plus twenty dostaliśmy jthread, czyli joining thread. Sam się dołącza, gdy wychodzi z zakresu, więc nie da się o tym zapomnieć.
+
+Ryan: Czyli jthread to thread z siatką bezpieczeństwa.
+
+Sonia: Tak, bardzo dobrze to ujęte.
+
+Ryan: Dobra, strefa niebezpieczna. Co się psuje?
+
+Sonia: data race. Dzieje się tak, gdy dwa thread dotykają tej samej zmiennej, przynajmniej jeden z nich ją zapisuje, a nic ich nie koordynuje. To U B, czyli undefined behavior, z którym już mieliśmy do czynienia. Program może zrobić dosłownie wszystko, nawet wyglądać idealnie aż do demo. Wyobraź sobie dwie osoby piszące na tej samej kartce jednym długopisem, obie naciskające jednocześnie.
+
+Ryan: Ała. Czyli rozwiązaniem jest jakiś rodzaj blokady?
+
+Sonia: Tak, mutex, czyli mutual exclusion. Tylko jeden thread trzyma go naraz. Jego partnerem jest lock guard. Blokuje się przy tworzeniu i odblokowuje, gdy opuszcza swój zakres. To jest R A I I, czyli resource acquisition is initialization, sztuczka, która sprząta automatycznie. Na przykład wstawiasz lock guard na początku funkcji, która aktualizuje wspólną listę, a odblokowanie nastąpi na każdej ścieżce powrotu z funkcji.
+
+Ryan: Czyli nie mogę o tym zapomnieć. Fajnie. A scoped lock?
+
+Sonia: scoped lock to ulepszona wersja. Może bezpiecznie zablokować naraz kilka obiektów mutex. Jeśli potrzebujesz dwóch blokad, scoped lock omija klasyczną pułapkę zwaną deadlock.
+
+Ryan: deadlock brzmi dramatycznie.
+
+Sonia: Bo jest! Dwa thread trzymają każdy blokadę, której potrzebuje drugi, i oba czekają w nieskończoność. To jak dwie osoby w wąskich drzwiach, obie nie chcą się cofnąć. scoped lock chwyta wszystkie blokady w jednym ruchu, więc pułapka znika.
+
+Ryan: Dobrze. Czy jest coś lżejszego niż mutex?
+
+Sonia: atomic. Zmienna atomic pozwala wielu thread czytać i zapisywać jedną wartość bez mutex, a aktualizacja nie może zostać przecięta w połowie. Przykład: licznik odwiedzin, do którego dostęp mają różne thread, a każda wizyta liczy się dokładnie raz.
+
+Ryan: Jak więc thread czeka, aż coś będzie gotowe?
+
+Sonia: Przez condition variable. Jeden thread śpi, dopóki inny nie zadzwoni dzwonkiem. Pomyśl o kelnerze czekającym na dzwonek z kuchni. Pracownik czeka na condition variable, aż w kolejce pojawi się zadanie, po czym się budzi i bierze się do pracy.
+
+Ryan: Dzwonek z kuchni, podoba mi się. Teraz future, promise i async?
+
+Sonia: future to pudełko na wynik, który przyjdzie później. promise to strona wysyłająca, czyli ta, która wypełnia pudełko. async to łatwy przycisk. Uruchamia funkcję w tle i oddaje ci future. Na przykład async pobiera liczbę, ty w tym czasie robisz inne rzeczy, a potem wołasz get na future.
+
+Ryan: Czyli async jest tym przyjaznym.
+
+Sonia: Zazwyczaj tak. Następnie mamy parallel algorithms. Wiele standardowych algorytmów przyjmuje execution policy, dzięki czemu sortowanie może się rozłożyć na rdzenie. Na przykład sortowanie miliona elementów z parallel execution policy rozkłada pracę na rdzenie C P U, a kod prawie się nie zmienia.
+
+Ryan: Prawie za łatwo. Ostatnie: coroutines.
+
+Sonia: coroutines to funkcje, które mogą się zatrzymać w połowie i wznowić później, co świetnie pasuje do strumieni wartości oraz do wzorca generator.
+
+Ryan: Zatrzymać, zdrzemnąć się, wznowić. To ogarnę.
+
+Sonia: Teraz rozdziały książki pozwolą wam zajrzeć głębiej. Czas na powtórkę skrótów.
+
+Ryan: optional, pudełko trzymające wartość albo nic.
+
+Sonia: variant, jedna wartość z listy nazwanych typów.
+
+Ryan: any, jedna wartość dowolnego typu, sprawdzana w czasie działania.
+
+Sonia: pair, dokładnie dwie wartości razem.
+
+Ryan: tuple, dowolnie wiele wartości razem.
+
+Sonia: structured bindings, rozpakowanie do nazwanych elementów w jednym kroku.
+
+Ryan: chrono, biblioteka do czasu z czytelnymi jednostkami.
+
+Sonia: function, opakowanie na wszystko, co da się wywołać.
+
+Ryan: Liczby losowe, czyli generator plus rozkład.
+
+Sonia: Concurrency, kilka zadań w nakładających się okresach czasu.
+
+Ryan: Parallelism, robienie rzeczy w tym samym momencie na wielu rdzeniach.
+
+Sonia: jthread, wątek, który sam się dołącza.
+
+Ryan: U B, czyli undefined behavior, który wywołuje data race.
+
+Sonia: mutex, czyli mutual exclusion, tylko jeden posiadacz naraz.
+
+Ryan: lock guard, blokada, która odblokowuje się przy wyjściu z zakresu.
+
+Sonia: R A I I, czyli resource acquisition is initialization, sztuczka stojąca za lock guard.
+
+Ryan: scoped lock, kilka obiektów mutex zablokowanych razem bezpiecznie.
+
+Sonia: deadlock, dwa thread czekające na siebie w nieskończoność.
+
+Ryan: atomic, wartość aktualizowana jednym niepodzielnym krokiem.
+
+Sonia: condition variable, dzwonek, którym jeden thread dzwoni dla drugiego.
+
+Ryan: future, pudełko na wynik, który przyjdzie później.
+
+Sonia: promise, strona wysyłająca, która wypełnia future.
+
+Ryan: async, uruchamia funkcję w tle i zwraca future.
+
+Sonia: parallel algorithms, standardowe algorytmy wykorzystujące wiele rdzeni.
+
+Ryan: C P U, czyli central processing unit, układ, który wykonuje pracę.
+
+Sonia: coroutines, funkcje, które się zatrzymują i wznawiają.
+
+Ryan: To koniec C plus plus Talk. Dzięki za słuchanie wszystkich ośmiu odcinków.
+
+Sonia: Piszcie kod, czytajcie książkę i do zobaczenia w następnym projekcie.

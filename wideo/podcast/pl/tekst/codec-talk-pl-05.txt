@@ -1,0 +1,54 @@
+Codec Talk po polsku – 5: Kodowanie entropijne: wyciskanie bitów
+Do lektury: "5th step, entropy coding" from Moreira's Hands-On Introduction; section 3.5 and the CAVLC and CABAC part of chapter 7 of Richardson
+
+Ryan: Cześć wszystkim, słuchacze Codec Talk po polsku, witamy w odcinku piątym. Jestem Ryan, a obok mnie jak zawsze Sonia, która naprawdę zna się na tym temacie.
+Sonia: Dzięki, Ryan. Cześć wszystkim. Ostatnio omawialiśmy bloki, transformacje i kwantyzację. Pocięliśmy obraz na małe kwadraciki, zamieniliśmy je na fale i zaokrągliliśmy liczby tak, że większość z nich zamieniła się w zera.
+Ryan: Zgadza się, a te zera to była dobra wiadomość. Więc ten odcinek jest o ostatnim kroku: jak zapisać tę kupę liczb możliwie najzwięźlej?
+Sonia: Dokładnie. To jest entropy coding, czyli etap, który ściska bity. Jeśli czytasz razem z nami, ten odcinek idzie równolegle z piątym krokiem praktycznego, hands-on wprowadzenia Moreiry, tym o entropy coding. Po stronie Richardsona przeczytajcie sekcję trzy kropka pięć, a potem fragmenty o C A V L C i CABAC w rozdziale siedem. Nie martwcie się każdym szczegółem. Podam wam słownictwo i intuicję, żeby te strony nie wyglądały jak ściana tekstu.
+Ryan: Dobra, zacznijmy od wielkiego słowa. Entropia brzmi jak coś z lekcji fizyki.
+Sonia: Pożyczono ją z fizyki, ale pomysł jest prosty. Entropia mierzy, jak zaskakująca jest wiadomość, średnio biorąc. Pomyśl o pogodzie. Jeśli powiem, że latem będzie słonecznie, prawie nic się nie dowiedziałeś. Jeśli powiem, że w lipcu będzie padał śnieg, nagle masz mnóstwo informacji.
+Ryan: Czyli rzeczy przewidywalne niosą mniej informacji.
+Sonia: Tak. Entropia to średnia informacja na symbol i mówi, jaka jest najmniejsza liczba bitów, jaką możesz średnio uzyskać. Żaden sprytny koder tej granicy nie pobije. Entropy coding stara się podejść do niej jak najbliżej.
+Ryan: Dobrze, ale jak właściwie używa się tego pomysłu?
+Sonia: Pierwszy trik to kody o zmiennej długości, czyli variable length codes, w skrócie V L C. Częste symbole dostają krótkie kody, rzadkie długie. Klasyczny przykład to Morse code. Litera E to jedna kropka, a litera Q to kreska kreska kropka kreska. Ryan, jaka jest najczęstsza litera w angielskim?
+Ryan: E, oczywiście. Każdy fan Wordle to wie.
+Sonia: Dobrze, o to właśnie chodzi. Słynna metoda budowania takich kodów to Huffman coding. Bierzesz najmniej prawdopodobne symbole, łączysz je w pary i łączysz dalej, aż powstanie drzewo. Im częstszy symbol, tym krótsza jego ścieżka od góry.
+Ryan: Możesz podać prawdziwy przykład, a nie tylko drzewo?
+Sonia: Jasne. W książce wartości od minus dwóch do dwóch występują z pewnymi prawdopodobieństwami. Wartość zero jest najczęstsza, więc dostaje kod jednobitowy. Pozostałe wartości dostają po trzy bity. Ciąg jeden, zero, minus dwa daje w sumie siedem bitów.
+Ryan: Fajnie. Jaki jest haczyk?
+Sonia: Huffman coding zawsze używa pełnych bitów. Symbol, któremu należy się trzecia część bitu, i tak kosztuje cały bit. Dlatego standardy często dostarczają gotowe tabele, a istnieją też sprytniejsze opcje.
+Ryan: Dobra, teraz znów zera. Po odczytaniu zygzakiem chyba zostaje długi ogon z zerami?
+Sonia: Tak. Niezerowe liczby zbierają się z przodu, a zera piętrzą się na końcu. Zamiast zapisywać każde zero, zapisujesz serie. To jest run-length encoding. Liczysz, ile zer jest przed każdą wartością, i zapisujesz wartość. Weźmy szesnaście, zero, zero, minus trzy, pięć, sześć, zero, zero, zero, zero, minus siedem. Zapisujesz to jako pięć par: zero i szesnaście, dwa i minus trzy, zero i pięć, zero i sześć, cztery i minus siedem.
+Ryan: Czyli liczysz zera zamiast wypisywać je wszystkie. Jedenaście liczb zamienia się w pięć par.
+Sonia: Dokładnie. To ten sam trik, którego używasz, gdy mówisz „dwadzieścia siedem zer” zamiast czytać je jedno po drugim.
+Ryan: Słyszałem też o Exp-Golomb. Do czego on jest?
+Sonia: Exp-Golomb to skrót od exponential Golomb codes. H two six four używa ich do nagłówków i ustawień, czyli bitów opisujących strumień, a nie piksele. Fajne jest to, że nie potrzebują żadnej tabeli. Kod zaczyna się od kilku zer, potem jest jedynka, a potem kilka bitów informacji. Zero to po prostu jedynka. Jeden to zero jeden zero. Trzy to zero zero jeden zero zero.
+Ryan: Czyli dekoder może je czytać w locie, bez zaglądania do żadnej tabeli.
+Sonia: Tak. Małe liczby dostają krótkie kody i łatwo je generować. To idealne dla wartości, których nie ma w stałej tabeli.
+Ryan: Teraz duże. Mówiłaś, że H two six four nazywa się też A V C. Czy C A V L C jest jego krewnym?
+Sonia: Pisze się to C A V L C, a stoi za tym context-adaptive variable length coding. Rozpakujmy środkowe słowo. Context-adaptive znaczy, że tabela kodowania zmienia się zależnie od sąsiadów. Jeśli bloki wokół tego były pełne niezerowych wartości, to pewnie ten też jest, więc koder wybiera tabelę pasującą do tej sytuacji.
+Ryan: Czyli podgląda, co robią sąsiedzi przez płot.
+Sonia: Ha, tak. Liczy też niezerowe wartości i trailing ones, czyli małe wartości plus minus jeden na końcu listy. W książce blok z pięcioma niezerowymi wartościami mieści się w zaledwie dwudziestu czterech bitach. C A V L C to ten prosty wariant, którego używa Baseline profile, przeznaczony do rozmów wideo i telefonów.
+Ryan: A jaki jest drugi duży, o którym ciągle wspominasz?
+Sonia: CABAC, czyli context-adaptive binary arithmetic coding. Mówi się to jednym słowem: CABAC. To cięższa opcja. Zanim do niej dojdziemy, musimy poznać arithmetic coding.
+Ryan: Dobra, mów.
+Sonia: Huffman coding daje każdemu symbolowi własny kod. Arithmetic coding robi coś innego. Bierze całą wiadomość i ściska ją w jedną długą liczbę między zero a jeden. Zaczynasz od pełnego zakresu. Każdy symbol zawęża ten zakres proporcjonalnie do swojego prawdopodobieństwa. Na końcu każda liczba w ostatnim małym wycinku identyfikuje całą wiadomość. W przykładzie z książki krótki ciąg czterech wartości mieści się między zero przecinek trzy dziewięć dwa osiem a zero przecinek trzy dziewięć sześć. Wystarczy więc zero przecinek trzy dziewięć cztery, co kosztuje około dziewięciu bitów.
+Ryan: Czyli nie ma zaokrąglania do pełnych bitów.
+Sonia: Zgadza się. Rzadki symbol może kosztować ułamek bitu, a niewykorzystana przestrzeń nigdy się nie marnuje.
+Ryan: Teraz część o uczeniu się. To jest właśnie context adaptivity?
+Sonia: Tak. Context adaptivity oznacza, że prawdopodobieństwa uczą się w trakcie. Koder zaczyna od zgadywania, trochę jak ekspedientka w ulubionej kawiarni, która po kilku wizytach zna twoje zamówienie. Za każdym razem, gdy symbol pojawia się w danej sytuacji, koder aktualizuje swoje oszacowanie. Ten sam symbol może więc kosztować różnie, zależnie od tego, co jest wokół.
+Ryan: Czyli ekspedientka wie, że po trzeciej wizycie chcesz mleko owsiane.
+Sonia: Dokładnie. CABAC zamienia każdą wartość na serię pytań tak lub nie, czyli decyzji binarnych. Potem koduje każdą odpowiedź arytmetycznie, używając nauczonych prawdopodobieństw. Wynik to pliki około dziesięć procent mniejsze niż przy C A V L C. Cena jest w szybkości, bo potrzeba więcej obliczeń. Dlatego Main profile, używany w telewizji i na płytach D V D, korzysta z CABAC, a prostsze urządzenia często zostają przy C A V L C.
+Ryan: Czyli to kompromis między rozmiarem a szybkością, jak wybór między plikiem zip a szybkim kopiowaniem.
+Sonia: Dobrze to ujęłeś. A teraz czas na powtórkę skrótów.
+Ryan: Dobra, jedziemy. Entropia: średnia zaskakującość wiadomości i dolna granica liczby potrzebnych bitów.
+Sonia: V L C, variable length codes: częste symbole dostają krótkie kody.
+Ryan: Huffman coding: drzewo zbudowane z najmniej prawdopodobnych symboli, dające kody z pełnych bitów.
+Sonia: Run-length encoding: zlicz zera pod rząd zamiast zapisywać każde z osobna.
+Ryan: Exp-Golomb, exponential Golomb: kod bez tabeli, używany w nagłówkach i ustawieniach.
+Sonia: C A V L C, context-adaptive variable length coding: tabela zależy od sąsiednich bloków, używana w Baseline profile.
+Ryan: Arithmetic coding: cała wiadomość ściśnięta w jeden ułamek między zero a jeden.
+Sonia: Context adaptivity: prawdopodobieństwa, które uczą się w trakcie.
+Ryan: CABAC, context-adaptive binary arithmetic coding: około dziesięć procent mniejsze pliki, ale wolniejsze.
+Sonia: Następnym razem w Codec Talk otworzymy pudełko z H two six four: jednostki N A L, slices i profiles.
+Ryan: Dzięki za słuchanie, a teraz idźcie przeczytać ten rozdział. Do zobaczenia w odcinku szóstym!

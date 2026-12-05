@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+<head><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#c4122f"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../sw.js',{scope:'../../'})</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>C++ Talk po polsku</title>
+<link rel="alternate" type="application/rss+xml" title="C++ Talk po polsku" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f3f4f2;--panel:#fff;--ink:#1b1f22;--muted:#5d666c;--line:#d9ddda;--accent:#c4122f;--accent-ink:#fff;--accent-soft:#fbe7ea;--ok:#1f7a3a;
+  --font-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141719;--panel:#1d2124;--ink:#e8eae8;--muted:#9aa3a8;--line:#30363a;--accent:#ff5468;--accent-ink:#1a0005;--accent-soft:#3a1a20;--ok:#5fd17f;color-scheme:dark}}
+*{box-sizing:border-box} html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-body);padding:env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+.wrap{max-width:680px;margin:0 auto}
+h1,h2{font-family:var(--font-display);font-weight:700;line-height:1.1;margin:0} h1{font-size:2rem}
+header{padding:20px 0 6px} header a{color:var(--muted);font-size:.9rem;text-decoration:none}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 6px} .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 14px} .tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
+#sync{font-size:.85rem}
+.player{position:sticky;top:0;z-index:2;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.player b{display:block;font-family:var(--font-display);font-size:1.2rem} audio{width:100%;margin-top:8px}
+.speed{display:flex;gap:6px;margin-top:6px} .speed button{background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:.85rem;padding:2px 8px;cursor:pointer} .speed button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+ul{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-top:1px solid var(--line)} li:first-child{border-top:0}
+li input{width:22px;height:22px;flex:none;accent-color:var(--accent);cursor:pointer;margin-top:2px}
+li .t{flex:1;min-width:0} li button.p{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink);text-align:left;cursor:pointer} li button.p:hover{color:var(--accent)}
+li .r{display:block;color:var(--muted);font-size:.82rem;margin-top:2px} li .r a{color:var(--accent)}
+li .sz{color:var(--muted);font-size:.8rem;white-space:nowrap}
+li.w button.p{color:var(--muted)} li.nx{background:var(--accent-soft)} li.gra button.p{color:var(--accent)}
+body.hide li.w{display:none}
+.feed{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0;font-size:.9rem}
+.feed code{overflow-wrap:anywhere;font-size:.82rem} .feed button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="../../">← Nauka</a><h1>C++ Talk po polsku</h1></header>
+<p class="small"><a href="../">🇬🇧 English version</a></p>
+<p class="muted small">Polska wersja: te same osiem odcinków, opowiedziane po polsku, z fachowymi terminami po angielsku (czytanymi z angielskim akcentem). Przy każdym odcinku są rozdziały do lektury, na końcu powtórka skrótów.</p>
+<div class="bar"><i id="pasek"></i></div><div class="small muted" id="stat"></div>
+<div class="player"><b id="teraz">Wybierz odcinek</b><audio id="au" controls preload="none"></audio>
+<div class="speed" id="speed"></div></div>
+<div class="tools"><label><input type="checkbox" id="hide"> ukryj przesłuchane</label><span id="sync" class="muted"></span></div>
+<ul id="lista"></ul>
+<div class="feed"><b>Podcast w aplikacji</b><br>Dodaj ten adres RSS w aplikacji do podcastów (np. Pocket Casts, AntennaPod, Apple Podcasts → „Obserwuj program za pomocą URL”):<br><code id="feedurl">https://wnasilow.github.io/nauka/cpp/pl/feed.xml</code><br><button id="kopiuj">Kopiuj adres</button></div>
+</div>
+<script>
+const ODC = [{"n": 1, "tytul": "Podstawy: typy, wartości i undefined behaviour", "rozdz": "chapters 1 and 2 of A Tour of C++ (The Basics, User-Defined Types) and chapter 1 of Professional C++ (A Crash Course in C++ and the Standard Library)", "plik": "odc/cpp-talk-pl-01.mp3", "tekst": "tekst/cpp-talk-pl-01.txt", "sek": 1137, "bajty": 9096214}, {"n": 2, "tytul": "Modularność i obsługa błędów", "rozdz": "chapters 3 and 4 of A Tour of C++ (Modularity, Error Handling) and chapter 11 of Professional C++ (Modules, Header Files, and Miscellaneous Topics)", "plik": "odc/cpp-talk-pl-02.mp3", "tekst": "tekst/cpp-talk-pl-02.txt", "sek": 902, "bajty": 7212866}, {"n": 3, "tytul": "Klasy, dziedziczenie i polimorfizm", "rozdz": "chapter 5 of A Tour of C++ (Classes) and chapters 5, 8, 9 and 10 of Professional C++ (Designing with Classes, classes and objects, inheritance)", "plik": "odc/cpp-talk-pl-03.mp3", "tekst": "tekst/cpp-talk-pl-03.txt", "sek": 861, "bajty": 6889738}, {"n": 4, "tytul": "Operacje podstawowe: copy, move i RAII", "rozdz": "chapter 6 of A Tour of C++ (Essential Operations) and chapter 9 of Professional C++ (Mastering Classes and Objects)", "plik": "odc/cpp-talk-pl-04.mp3", "tekst": "tekst/cpp-talk-pl-04.txt", "sek": 846, "bajty": 6771854}, {"n": 5, "tytul": "Pamięć i smart pointery", "rozdz": "chapter 7 of Professional C++ (Memory Management) and chapter 15 of A Tour of C++ (Pointers and Containers)", "plik": "odc/cpp-talk-pl-05.mp3", "tekst": "tekst/cpp-talk-pl-05.txt", "sek": 867, "bajty": 6933694}, {"n": 6, "tytul": "Templates, concepts i lambdy", "rozdz": "chapters 7 and 8 of A Tour of C++ (Templates, Concepts and Generic Programming) and chapter 12 of Professional C++ (Writing Generic Code with Templates)", "plik": "odc/cpp-talk-pl-06.mp3", "tekst": "tekst/cpp-talk-pl-06.txt", "sek": 730, "bajty": 5837572}, {"n": 7, "tytul": "Biblioteka standardowa: stringi, I/O, kontenery, algorytmy i ranges", "rozdz": "chapters 9 to 14 of A Tour of C++ (Library Overview, Strings, Input and Output, Containers, Algorithms, Ranges) and chapters 2 and 13 of Professional C++ (Strings and String Views, C++ I O)", "plik": "odc/cpp-talk-pl-07.mp3", "tekst": "tekst/cpp-talk-pl-07.txt", "sek": 1026, "bajty": 8209962}, {"n": 8, "tytul": "Narzędzia i współbieżność", "rozdz": "chapters 16, 17 and 18 of A Tour of C++ (Utilities, Numerics, Concurrency)", "plik": "odc/cpp-talk-pl-08.mp3", "tekst": "tekst/cpp-talk-pl-08.txt", "sek": 973, "bajty": 7782718}];
+const API = "https://nieciecz.taile0bd49.ts.net:8443/sync/";
+const SERWIS = "podcast_cpp_pl", LS = "nauka_" + SERWIS + "_stan", LSK = "nauka_sync_klucz", LSH = "nauka_" + SERWIS + "_ukryj", LSP = "nauka_" + SERWIS + "_poz", LSS = "nauka_podcast_tempo";
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const m = location.hash.match(/sync=([\w-]+)/);
+if (m) { ls.set(LSK, m[1]); history.replaceState(null, "", location.pathname); }
+const KLUCZ = ls.get(LSK);
+let stan = {}; try { stan = JSON.parse(ls.get(LS) || "{}") || {}; } catch (e) {}
+let poz = {}; try { poz = JSON.parse(ls.get(LSP) || "{}") || {}; } catch (e) {}
+const $ = s => document.querySelector(s), au = $("#au");
+let gra = null;
+const scal = (a, b) => { const o = {...a}; for (const [k, v] of Object.entries(b || {})) if (!o[k] || (v.t || 0) > (o[k].t || 0)) o[k] = v; return o; };
+const ob = n => !!(stan["e" + n] && stan["e" + n].w);
+const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+function rysuj() {
+  const ul = $("#lista"); ul.innerHTML = "";
+  const nast = ODC.find(e => !ob(e.n));
+  const razem = ODC.reduce((s, e) => s + e.sek, 0), zost = ODC.reduce((s, e) => s + (ob(e.n) ? 0 : e.sek), 0);
+  $("#pasek").style.width = (100 * (razem - zost) / razem) + "%";
+  $("#stat").textContent = `${ODC.filter(e => ob(e.n)).length}/${ODC.length} przesłuchanych · zostało ${Math.round(zost / 60)} min`;
+  for (const e of ODC) {
+    const li = document.createElement("li");
+    li.className = ob(e.n) ? "w" : (nast && e.n === nast.n ? "nx" : ""); if (gra === e.n) li.classList.add("gra");
+    li.innerHTML = `<input type="checkbox" aria-label="przesłuchane"><span class="t"><button class="p"></button><span class="r"></span></span><span class="sz"></span>`;
+    const cb = li.querySelector("input"); cb.checked = ob(e.n); cb.onchange = () => ustaw(e.n, cb.checked);
+    const b = li.querySelector("button.p"); b.textContent = (gra === e.n ? "▶ " : "") + e.n + ". " + e.tytul; b.onclick = () => graj(e);
+    const r = li.querySelector(".r"); r.textContent = "Do czytania: " + e.rozdz + " · ";
+    const a = document.createElement("a"); a.href = e.tekst; a.target = "_blank"; a.textContent = "transkrypcja"; r.appendChild(a);
+    li.querySelector(".sz").textContent = mmss(e.sek);
+    ul.appendChild(li);
+  }
+}
+function graj(e) {
+  if (gra !== e.n) { gra = e.n; au.src = e.plik; au.currentTime = 0; const p = poz[e.n]; if (p) au.addEventListener("loadedmetadata", () => { au.currentTime = p; }, {once: true}); }
+  $("#teraz").textContent = e.n + ". " + e.tytul; au.playbackRate = +(ls.get(LSS) || 1); au.play(); rysuj();
+  if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({title: e.tytul, artist: "C++ Talk po polsku", artwork: [{src: "icon-512.png", sizes: "512x512", type: "image/png"}]});
+}
+let ost = 0;
+au.ontimeupdate = () => { if (!gra || Date.now() - ost < 5000) return; ost = Date.now(); poz[gra] = Math.floor(au.currentTime); ls.set(LSP, JSON.stringify(poz)); };
+au.onended = () => { const n = gra; delete poz[n]; ls.set(LSP, JSON.stringify(poz)); ustaw(n, true); const i = ODC.findIndex(e => e.n === n); if (ODC[i + 1]) graj(ODC[i + 1]); };
+for (const v of [0.9, 1, 1.1, 1.25, 1.5]) { const b = document.createElement("button"); b.textContent = v + "×"; b.onclick = () => { ls.set(LSS, v); au.playbackRate = v; tempo(); }; $("#speed").appendChild(b); }
+function tempo() { const v = +(ls.get(LSS) || 1); document.querySelectorAll("#speed button").forEach(b => b.classList.toggle("on", parseFloat(b.textContent) === v)); }
+function ustaw(n, w) { stan["e" + n] = {w: w ? 1 : 0, t: Date.now()}; ls.set(LS, JSON.stringify(stan)); rysuj(); wyslij(); }
+const info = t => { $("#sync").textContent = t; };
+const godz = () => "zsynchronizowano " + new Date().toLocaleTimeString("pl", {hour: "2-digit", minute: "2-digit"});
+async function pobierz() { const r = await fetch(API + KLUCZ + "/" + SERWIS, {cache: "no-store"}); if (!r.ok) throw new Error(r.status); return (await r.json()).v || {}; }
+let trwa = false, znowu = false;
+async function wyslij() {
+  if (!KLUCZ) return; if (trwa) { znowu = true; return; } trwa = true;
+  try { stan = scal(stan, await pobierz());
+    const r = await fetch(API + KLUCZ + "/" + SERWIS, {method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify({v: stan})});
+    if (!r.ok) throw new Error(r.status); ls.set(LS, JSON.stringify(stan)); info(godz());
+  } catch (e) { info("offline, zapisano w tej przeglądarce"); }
+  trwa = false; if (znowu) { znowu = false; wyslij(); }
+}
+async function synchronizuj() {
+  if (!KLUCZ) { info("synchronizacja wyłączona (otwórz stronę z linkiem #sync=…)"); return; }
+  try { const zdalny = await pobierz(), przed = JSON.stringify(stan); stan = scal(stan, zdalny); ls.set(LS, JSON.stringify(stan));
+    if (JSON.stringify(stan) !== przed) rysuj();
+    if (JSON.stringify(scal(zdalny, stan)) !== JSON.stringify(zdalny)) await wyslij(); else info(godz());
+  } catch (e) { info("offline, zapisano w tej przeglądarce"); }
+}
+$("#kopiuj").onclick = () => navigator.clipboard.writeText($("#feedurl").textContent).then(() => { $("#kopiuj").textContent = "Skopiowano"; });
+$("#hide").checked = ls.get(LSH) === "1"; document.body.classList.toggle("hide", $("#hide").checked);
+$("#hide").onchange = e => { document.body.classList.toggle("hide", e.target.checked); ls.set(LSH, e.target.checked ? "1" : "0"); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden) synchronizuj(); });
+tempo(); rysuj(); synchronizuj();
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+C++ Talk po polsku – 1: Podstawy: typy, wartości i undefined behaviour
+Do lektury: chapters 1 and 2 of A Tour of C++ (The Basics, User-Defined Types) and chapter 1 of Professional C++ (A Crash Course in C++ and the Standard Library)
+
+Ryan: Cześć i witajcie w C plus plus Talk po polsku, w odcinku pierwszym z ośmiu. Jestem Ryan, ten, który zadaje pytania, o które wszyscy inni są zbyt uprzejmi, żeby zapytać.
+Sonia: A ja jestem Sonia, ta, która odpowiada na te pytania od wielu lat. Witajcie wszyscy!
+Ryan: Zanim zaczniemy, Sonia, dla kogo właściwie jest ten podcast?
+Sonia: Dla każdego, kto napisał kilka linijek kodu, może w innym języku, i chce zrozumieć C plus plus bez tonięcia w nim. Ten odcinek idzie równolegle z pierwszymi dwoma rozdziałami książki A Tour of C plus plus, czyli The Basics i User Defined Types, oraz z rozdziałem pierwszym książki Professional C plus plus, który jest kursem skróconym z języka i biblioteki standardowej. Traktujcie nas jak kolegę, który siedzi obok, kiedy czytacie. Nie zastępujemy książek, więc najpierw przeczytajcie rozdziały, a potem posłuchajcie jeszcze raz.
+Ryan: Dobrze, to bierzcie książki. Zacznijmy od najbardziej podstawowego pytania. Kiedy piszę kod w C plus plus, co się z nim właściwie dzieje?
+Sonia: Twój kod to po prostu tekst, a procesor nie potrafi uruchomić tekstu bezpośrednio. Compiler to program, który czyta pliki źródłowe i zamienia je w machine code, czyli instrukcje, które rozumie procesor. Ten krok tłumaczenia nazywa się kompilacją.
+Ryan: Czyli kompilator to jak tłumacz w wydawnictwie.
+Sonia: Dobry obraz. Każdy plik źródłowy razem z wszystkim, co wciąga przez include, nazywa się translation unit. Wyobraź sobie to jako jeden rozdział tłumaczony osobno. Kompilator obsługuje każdy rozdział z osobna i tworzy object file dla każdego z nich.
+Ryan: A potem ktoś musi połączyć wszystkie rozdziały w jedną książkę.
+Sonia: To jest linking. Linker bierze wszystkie pliki obiektowe, skleja je i rozwiązuje odwołania między nimi, więc funkcja zdefiniowana w jednym rozdziale może być wywołana z innego. Kompilacja sprawdza każdy kawałek, a linkowanie sprawia, że kawałki działają jako całość.
+Ryan: Czyli jeśli dostanę błąd na etapie linkowania, to znaczy, że rozdział istnieje w brudnopisie, ale nigdy nie trafił do ostatecznego składu.
+Sonia: Dokładnie tak. Dobrze to ujęłeś.
+Ryan: Następna rzecz, o której ciągle słyszę, to to, że C plus plus jest statically typed. Co to znaczy prostym językiem?
+Sonia: Każda zmienna ma typ, a kompilator zna ten typ, zanim program w ogóle ruszy. Static oznacza sprawdzone wcześniej, w czasie kompilacji. Wyobraź sobie kuchnię, w której każdy słoik jest podpisany „mąka” albo „cukier”, zanim ktokolwiek go otworzy. Jeśli przepis wymaga cukru, a ty sięgasz po słoik z mąką, kuchnia zaprotestuje, zanim ciasto trafi do piekarnika.
+Ryan: Czyli mniej nieprzyjemnych niespodzianek, kiedy program już działa.
+Sonia: Zdecydowanie mniej. Teraz typy podstawowe, czyli wbudowane klocki. Pierwszy to int, do liczb całkowitych. int przechowujący liczbę jabłek w koszyku to oczywisty przykład, z wartością pięć.
+Ryan: Dobrze, całkowite są proste. A ułamki?
+Sonia: To double, do liczb dziesiętnych, z dużo większą precyzją niż mniejszy typ zmiennoprzecinkowy. Na przykład double przechowujący cenę kawy, czyli trzy złote pięćdziesiąt, albo cokolwiek w twojej walucie.
+Ryan: Dobra. A bool?
+Sonia: bool przechowuje tylko true albo false. Dobry przykład to bool o nazwie shop open, ustawiony na true, kiedy drzwi są odblokowane. Ostatni jest char, który przechowuje jeden znak, na przykład literę A.
+Ryan: Czyli char to jedna litera, a kilka takich daje tekst.
+Sonia: Mniej więcej. Tekst jako całość jest bogatszy niż to, a biblioteka standardowa obsługuje go za ciebie. Do tego dojdziemy.
+Ryan: Wpisywanie tych wszystkich nazw typów jest żmudne. Jest jakiś skrót?
+Sonia: Tak, auto. Piszesz słowo auto, a kompilator sam ustala typ na podstawie tego, co stoi po prawej stronie. To się nazywa type deduction, czyli wnioskowanie typu. Na przykład auto total równa się price razy count, i jeśli price jest double, to total automatycznie staje się double. To jak zamówienie w kawiarni po swojemu. Bariście nie trzeba nic tłumaczyć.
+Ryan: Dobra, ale w nowoczesnym kodzie wszędzie widzę klamry. O co z nimi chodzi?
+Sonia: To brace initialization, czyli inicjalizacja klamrami. Możesz nadać wartość zmiennej nawiasami klamrowymi zamiast zwykłego znaku równości, a klamry są bardziej rygorystyczne. Ogromna zaleta to ochrona przed narrowing. Narrowing to wciskanie wartości do typu, który jej nie utrzyma, na przykład wciśnięcie trzy przecinek siedem do int. Jeśli napiszesz int age w klamrach i podasz trzy przecinek siedem, kompilator odmówi. Klamry mówią: nie chcę, żebyś po cichu zgubił ten siedem dziesiątych.
+Ryan: Czyli jak wlewanie litra soku do małej szklanki, a kuchnia zatrzymuje cię, zanim się rozleje.
+Sonia: Idealnie. Klamry to ta uprzejma, ale stanowcza forma rygoru.
+Ryan: Teraz const. Chyba to znam. Znaczy stała, prawda? Nie da się jej zmienić po ustawieniu?
+Sonia: Zgadza się. const oznacza, że wartość jest tylko do odczytu po ustawieniu. To obietnica, którą składasz czytelnikowi i kompilatorowi. constexpr jest inne. Oznacza, że wartość może zostać wyliczona w czasie kompilacji, więc można jej użyć wszędzie tam, gdzie język wymaga stałej liczby, na przykład jako rozmiaru tablicy. Na przykład constexpr int rooms równa się dziesięć razy dwa. Myśl o const jak o tabliczce „nie dotykać”, a o constexpr jak o przepisie, który kuchnia przygotowuje, zanim przyjdą goście.
+Ryan: A consteval?
+Sonia: To doszło w C plus plus twenty. Funkcja consteval musi być obliczona w czasie kompilacji. Jeśli wywołasz ją w czasie działania programu, program się nie skompiluje. Weźmy funkcję consteval, która podnosi liczbę do kwadratu. Jeśli wywołasz ją z trzema w kodzie źródłowym, wynik liczy się podczas kompilacji. Jeśli spróbujesz wywołać ją z liczbą, którą użytkownik wpisze podczas działania programu, to błąd. To przepis tylko dla fabryki, nie coś, co ugotujesz w domu.
+Ryan: Dobra, porozmawiajmy o referencjach i wskaźnikach, bo brzmią dla mnie tak samo.
+Sonia: Są powiązane, ale różne. Reference to inna nazwa istniejącego obiektu, jak przezwisko przyjaciela. Jeśli zadeklarujesz reference o nazwie alias do zmiennej score, to zmiana alias zmienia score, bo to ta sama rzecz. Pointer jest inny. Przechowuje adres obiektu, trochę jak kartkę z zapisanym adresem ulicy. Kartka może być pusta, a dom może już nie istnieć.
+Ryan: Czyli wskaźnik może wskazywać na nic.
+Sonia: I tu wchodzi nullptr. C plus plus eleven wprowadził nullptr jako właściwy sposób na powiedzenie, że wskaźnik donikąd nie prowadzi. Wcześniej ludzie używali zera albo makra o nazwie NULL, co powodowało zamieszanie. Na przykład ustawiasz wskaźnik na nullptr, a potem sprawdzasz go, zanim go użyjesz. To sprawdzenie oszczędza mnóstwo kłopotów.
+Ryan: Dobrze. Teraz typy, które definiujesz sam. Wszędzie widzę struct i class.
+Sonia: Oba grupują powiązane dane. struct jest prostszy, a jego składowe są domyślnie publiczne. class domyślnie ukrywa składowe jako private, i tu zaczynasz chować szczegóły. Na przykład możesz mieć typ punkt z położeniem poziomym i pionowym. Każde z nich działa, a różnica to głównie intencja i konwencja.
+Ryan: A enum class?
+Sonia: enum class, czyli enumeration class, to zakresowa lista nazwanych opcji. Pomyśl o kolorach sygnalizatora: red, amber i green. Zakresowa znaczy, że nazwy zostają wewnątrz typu, więc red z traffic light nie koliduje z red z listy kolorów farb gdzieś indziej w kodzie. Piszesz traffic light, a potem red, żeby się do tego odwołać.
+Ryan: Dobra, ostatnia duża rzecz, i ta straszna. W notatkach wspomniałaś o U B. Undefined behaviour, prawda?
+Sonia: Tak. U B, czyli undefined behaviour. Oznacza, że standard języka nie mówi, co się stanie, więc może się stać cokolwiek. Na przykład masz tablicę pięciu liczb, a kod czyta szósty element. W tej pamięci może być śmieć, albo program może się wywalić. Gorzej, może wyglądać idealnie dzisiaj, a jutro się zepsuć po aktualizacji kompilatora.
+Ryan: Czyli program może robić, co mu się podoba?
+Sonia: Praktycznie tak. Kompilatory mogą zakładać, że undefined behaviour nigdy się nie zdarza, i optymalizują na podstawie tego założenia, przez co powstające błędy są bardzo dziwne. Jest niebezpiecznie, bo błąd może być daleko od swojej przyczyny i może się chować podczas testów. Pomyśl o schodzeniu po schodach w ciemności, w przekonaniu, że jest jeszcze jeden stopień, którego nie ma. Nie przewidzisz, gdzie wylądujesz.
+Ryan: Czyli zasada jest prosta. Nigdy nie dopuszczać do tego.
+Sonia: Dokładnie. Pilnuj indeksów, żeby były w zakresie, a jak coś wygląda dziwnie, najpierw podejrzewaj U B.
+Ryan: Zakończmy tym, skąd to wszystko się wzięło. C plus plus ma historię, prawda?
+Sonia: Ma, i zarządza nim komitet standaryzacyjny. Język jest standaryzowany przez ISO, czyli International Organization for Standardization, a nowa wersja pojawia się co kilka lat. C plus plus eleven była dużą modernizacją. Dała nam auto, nullptr, klamry i lambda, czyli małe anonimowe funkcje. C plus plus fourteen był wydaniem dopracowującym. C plus plus seventeen dodał przydatne typy w bibliotece, a C plus plus twenty przyniósł duże funkcje, takie jak concepts, ranges i modules. C plus plus twenty three dodał mniejsze usprawnienia, w tym łatwiejszy sposób wypisywania tekstu.
+Ryan: Czyli jeśli zobaczę poradnik używający funkcji, której nie znam, mogę sprawdzić, która wersja ją wprowadziła.
+Sonia: To nawyk, który warto wyrobić. Do tego biblioteka standardowa, często nazywana S T L, też jest częścią standardu. Daje ci gotowe vector, string, map i wiele algorytmów, więc nie musisz ich wymyślać od nowa. Professional C plus plus dobrze to omawia w rozdziale pierwszym.
+Ryan: W porządku. Sonia, czas na powtórkę skrótów?
+Sonia: Czas na powtórkę skrótów.
+Ryan: Compiler. Zamienia kod źródłowy w machine code.
+Sonia: Linking. Łączy pliki obiektowe w jeden działający program.
+Ryan: Translation unit. Jeden plik źródłowy plus wszystko, co zawiera.
+Sonia: Static typing. Typy są sprawdzane, zanim program ruszy.
+Ryan: Fundamental types. Wbudowane podstawy: int, double, bool i char.
+Sonia: Type deduction. Kompilator ustala typ, zwykle przez auto.
+Ryan: Narrowing. Wciskanie wartości do typu, który jej nie utrzyma, a klamry to blokują.
+Sonia: const. Tylko do odczytu po ustawieniu.
+Ryan: constexpr. Wyliczone w czasie kompilacji, więc może być stałą liczbą.
+Sonia: consteval. Musi być obliczone w czasie kompilacji, inaczej się nie skompiluje.
+Ryan: Reference. Inna nazwa istniejącego obiektu.
+Sonia: Pointer. Przechowuje adres obiektu i może nie wskazywać na nic.
+Ryan: nullptr. Właściwy pusty wskaźnik, wskazujący donikąd.
+Sonia: enum class. Zakresowa lista nazwanych opcji.
+Ryan: U B, undefined behaviour. Standard nie mówi, co się stanie, więc może się stać cokolwiek.
+Sonia: S T L, standard template library. Zestaw kontenerów i algorytmów z biblioteki standardowej.
+Ryan: ISO, International Organization for Standardization. Organizacja, która publikuje standard C plus plus.
+Sonia: W następnym odcinku porozmawiamy o Modularity i Error Handling.
+Ryan: Dzięki za słuchanie, do usłyszenia!
