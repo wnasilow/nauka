@@ -1,0 +1,174 @@
+Codec Talk – kodowanie audio i wideo – episode 7: The Codec Family Tree
+Companion to: "History" and "How does H.265 achieve a better compression ratio than H.264?" from Moreira's Hands-On Introduction; chapters 1, 9 and 10 (performance, extensions) of Richardson
+
+Ryan: Hi everyone, and welcome back to Codec Talk. I'm Ryan, and this is episode seven, The Codec Family Tree.
+
+Sonia: And I'm Sonia. Last time we went inside H dot two six four and looked at NAL, the network abstraction layer, units, slices and profiles. Today we zoom out and ask where all these codecs came from.
+
+Ryan: Good, because I have a family of codecs in my head and no idea who's related to whom.
+
+Sonia: For this episode, the reading goes with the History section of Moreira's Hands-On Introduction, and with the question about how H dot two six five gets better compression than H dot two six four. From Richardson, we'll touch chapters one, nine and ten: the introduction, performance, and extensions. You don't need to read them first. Think of this as the map.
+
+Ryan: So it's the family tree before you open the photo album.
+
+Sonia: Exactly. Every codec has parents, siblings and cousins, and most of them were designed by committees.
+
+Ryan: Committees? Who signs off on a video format?
+
+Sonia: Two groups, mainly. One is I T U T, the telecommunication sector of the International Telecommunication Union, and inside it sits V C E G, the Video Coding Experts Group. They came from phone and video calls.
+
+Ryan: And the other?
+
+Sonia: ISO, the International Organization for Standardization, together with MPEG, the Moving Picture Experts Group. They came from film and entertainment.
+
+Ryan: So one side is phones, the other is movies. Like two families who started separate businesses.
+
+Sonia: Perfect. For years they worked apart, and then they often joined forces.
+
+Ryan: Let's start at the beginning. What's H dot two six one?
+
+Sonia: H dot two six one came from V C E G in the late nineteen eighties. It was made for video calls over slow connections. Picture a grainy face in a small window. That was the target.
+
+Ryan: So the first codec was basically a video call in a postage stamp.
+
+Sonia: Ha, yes. Small pictures, a low frame rate, but it proved the idea could work.
+
+Ryan: Then MPEG-1 arrived?
+
+Sonia: In nineteen ninety-three. Its big moment was Video C D, which stands for Video Compact Disc. You could fit a whole film on a compact disc at roughly tape quality.
+
+Ryan: A film on a disc, before DVDs. My cousin had a stack of those next to his karaoke machine.
+
+Sonia: Very typical. The picture was okay, not great, but it made video on computers and players practical.
+
+Ryan: What came next?
+
+Sonia: MPEG-2, around nineteen ninety-five. This is the one most of us remember. It powered D V D, digital versatile disc, and digital television broadcasting. Sharp enough for the living room.
+
+Ryan: So MPEG-2 is the codec behind the disc I still have in a drawer.
+
+Sonia: Probably. Richardson's introduction makes this point: a standard is what lets a disc made by one company play in a player made by another.
+
+Ryan: So a standard is like a shared plug shape. Now, MPEG-4 Part two sounds like a model number.
+
+Sonia: It kind of is. It arrived around nineteen ninety-nine, and it was the engine behind DivX and Xvid. Those were enthusiast communities that made it easy to squeeze a film into one file.
+
+Ryan: Oh, I remember downloading those. The file names always had a bracket with a group name at the end.
+
+Sonia: That's the scene culture. Part two was a real improvement, but it was still a long way from what came next.
+
+Ryan: And what came next was H dot two six four, right?
+
+Sonia: Yes, the workhorse. It was finished in two thousand and three, as a joint project called the Joint Video Team, combining V C E G and MPEG. Its full name is Advanced Video Coding, or A V C.
+
+Ryan: Two committees, one codec. Did they finally agree?
+
+Sonia: For a while, yes. H dot two six four became the default. Blu-ray, streaming, phone cameras, video calls. If you watched a video in the last ten years, the odds are good it was H dot two six four.
+
+Ryan: So basically everywhere.
+
+Sonia: Basically. Richardson's first chapter lists those uses. His ninth chapter explains why it became popular: it compresses better, but it costs more computing power.
+
+Ryan: More computing power sounds like a problem for phones.
+
+Sonia: That leads to something important: hardware decoders. A hardware decoder is a small chip built to decode one codec directly in silicon. It's like a specialist translator, compared with you looking up every word in a dictionary.
+
+Ryan: So the chip is fast and sips battery.
+
+Sonia: Exactly. Without the chip, the main processor works hard, the phone heats up, and the battery drains. That's why a new codec only succeeds when chipmakers build support into TVs and phones.
+
+Ryan: So a codec can be brilliant on paper and still stuck, if nobody builds the chip.
+
+Sonia: Yes. Keep that in mind, because it explains a lot of the later drama.
+
+Ryan: I've also heard a rule of thumb. Each generation halves the file size?
+
+Sonia: Roughly. The rule of thumb is that each generation halves the bitrate for the same quality. Bitrate is how many bits you send per second. If a film needed eight megabits a second with one codec, the next generation aims for about four, with the same picture.
+
+Ryan: So the next codec is a better packing method for the same suitcase.
+
+Sonia: I like that. Now the next one is H dot two six five, HEVC.
+
+Ryan: HEVC is High Efficiency Video Coding, right?
+
+Sonia: Right. H E V C, High Efficiency Video Coding, is also called H dot two six five. It was finished in two thousand and thirteen, and it's about fifty percent smaller than H dot two six four at the same quality.
+
+Ryan: Half? So why isn't everyone using it?
+
+Sonia: Two reasons. First, it's heavier to encode, and early chips were slow to support it. Second, the patent mess. Several competing patent pools appeared, each collecting licence money from device makers and broadcasters, with different rules and different prices. Companies got nervous.
+
+Ryan: So the best codec came with a legal headache.
+
+Sonia: Yes. And that's the book's question: how does H dot two six five compress better? Mainly it uses bigger blocks in smooth areas, up to sixty-four by sixty-four, and more flexible ways to predict and split the picture. You don't need the maths yet.
+
+Ryan: So big blocks for a blue sky, small ones for a face. Like cutting a cake: big slices where it's plain, tiny pieces around the decorations.
+
+Sonia: Good analogy.
+
+Ryan: And Google looked at all this and said, no thanks?
+
+Sonia: Pretty much. Google built V P eight, then V P nine, and packaged them in the WebM container. They're royalty-free, so there are no per-device fees. Then they put them on YouTube, which means millions of people used them without noticing.
+
+Ryan: So YouTube is a huge customer.
+
+Sonia: Huge. V P nine became the everyday format for lots of YouTube videos. It isn't identical to H dot two six five, but it's a strong competitor, especially on the web.
+
+Ryan: And then there's the group with the long name.
+
+Sonia: The Alliance for Open Media, or A O Media for short. In two thousand and eighteen they released A V one, which stands for A O Media Video One. It's royalty-free and backed by big names like Google, Netflix, Amazon and Microsoft.
+
+Ryan: So one of the biggest streaming companies wanted its own codec without patent fees.
+
+Sonia: Right. A V one gives roughly the same or better compression than H dot two six five, without the licence headaches. The catch is that it's computationally heavy, and hardware support is still rolling out.
+
+Ryan: And the newest one is V V C?
+
+Sonia: V V C, Versatile Video Coding, also known as H dot two six six. It was finished in two thousand and twenty. It's another big step beyond H dot two six five, but it's still early on phones and TVs, and encoding is very heavy.
+
+Ryan: Okay, let me summarise. Phones and movies merged, then one camp kept making better codecs every decade or so, and another camp started making free ones.
+
+Sonia: Yes. And Richardson's tenth chapter covers extensions, like S V C, scalable video coding. You get one file with layers: a basic layer your old phone can play, and extra layers for better quality on a new TV.
+
+Ryan: Like a stack of Russian dolls, except you can cut off the top bits and still open the rest.
+
+Sonia: Good. It's a neat idea, even if S V C never became mainstream. Richardson also covers M V C, multiview video coding, which is used for 3D.
+
+Ryan: So which codec should I pick?
+
+Sonia: The honest answer is the one your devices can decode in hardware. A great codec with no chip behind it is just a theory.
+
+Ryan: That makes sense. Sonia, can we do the acronym recap?
+
+Sonia: Time for the acronym recap. Let's go quickly.
+
+Ryan: I T U T, the telecom standards arm of the International Telecommunication Union.
+
+Sonia: V C E G, the Video Coding Experts Group, the phone-side team behind H dot two six one.
+
+Ryan: ISO and MPEG, the film-side standards team, Moving Picture Experts Group.
+
+Sonia: H dot two six one, the first practical video-call codec, from the late nineteen eighties.
+
+Ryan: MPEG-1, the codec behind Video C D, a film on a disc.
+
+Sonia: MPEG-2, the codec behind DVDs and digital television.
+
+Ryan: MPEG-4 Part two, the engine behind DivX and Xvid.
+
+Sonia: H dot two six four, A V C, the workhorse from two thousand and three.
+
+Ryan: H E V C, High Efficiency Video Coding, about half the size, with patent headaches.
+
+Sonia: V P eight and V P nine, Google's royalty-free codecs, a YouTube staple.
+
+Ryan: A V one, A O Media Video One, royalty-free and backed by the big streamers.
+
+Sonia: V V C, Versatile Video Coding, the newest step, also H dot two six six.
+
+Ryan: Hardware decoder, a chip that plays a codec efficiently and saves battery.
+
+Sonia: Rule of thumb: each generation halves the bitrate for the same quality.
+
+Ryan: Next time on Codec Talk, we cover Sound, Streaming and Settings.
+
+Sonia: See you then, and thanks for listening.

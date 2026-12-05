@@ -1,0 +1,75 @@
+Codec Talk – kodowanie audio i wideo – episode 2: Why Compress? Codecs, Containers and Quality
+Companion to: "Redundancy removal" and "How does a video codec work? What? Why? How?" from Leandro Moreira's Hands-On Introduction; chapters 1 and 2 (section 2.6, Quality) of Richardson's H.264 book
+
+Ryan: Hello and welcome to Codec Talk, episode two! I'm Ryan, your slightly nosy guide, and I'm the one who asks the questions so you don't have to. Last time we met pixels, frames and colour, the basic bricks of every video. Today we ask why we squash all that stuff down at all, and what the squashing costs us. Joining me, as always, is Sonia.
+Sonia: Thanks, Ryan, and hello to everyone listening. A quick heads up for anyone reading along: this episode goes with two pieces of Leandro Moreira's Hands-On Introduction, the ones called Redundancy Removal, and How Does a Video Codec Work. It also goes with chapters one and two of Iain Richardson's book on H dot two six four, and section two point six there is all about quality.
+Ryan: So I should have the book open and a cup of tea nearby. Good. Let's start with the big question. Why compress video at all? Storage keeps getting cheaper, surely.
+Sonia: You'd think so! Let's do the sums, gently. Uncompressed high definition video, ten eighty p, at twenty-five frames a second, needs roughly six hundred megabits every single second. That's before any sound.
+Ryan: Six hundred megabits. My home internet is pretty fast, I think.
+Sonia: Fast for browsing, perhaps. A typical home connection might manage twenty to a hundred megabits a second. So raw video is several times wider than your pipe. And a two hour film at that rate comes to around half a terabyte. Your phone would be full after one movie.
+Ryan: So raw video is a firehose, and the internet is a garden hose. Compression is the trick that shrinks the firehose.
+Sonia: Exactly. Storage, streaming and mobile networks all depend on it. Without it, your phone camera would fill up in an afternoon.
+Ryan: Okay, now the word codec. It's on every settings menu, and I still nod along without knowing what it means.
+Sonia: Nobody's born knowing it! Codec is short for coder-decoder. The encoder squeezes the video down before storing or sending it. The decoder unpacks it so your screen can show it. Think of a pair of translators: one turns a story into a short secret code, and the other turns it back into readable words.
+Ryan: So H dot two six four is a codec?
+Sonia: It's a standard, which is a published rulebook. Richardson's book says the standard describes the decoder very precisely, and leaves the encoder to the makers, as long as the output works with any compliant decoder. H dot two six four is also called A V C, advanced video coding. Its big selling point is that it compresses better than older MPEG-2, from the Moving Picture Experts Group. The book says a two hour film that fits on a disc in MPEG-2 would fit into four hours or more in H dot two six four, at the same quality.
+Ryan: Hold on, the file types confuse me. There's M P four, and there's M K V. Are those codecs too?
+Sonia: No, and this is the most common mix-up. Think of a letter and an envelope. The codec is the letter: the actual video data, written in a specific language. The container is the envelope. It holds the video letter, plus the audio, the subtitles, and labels saying what's what. M P four, short for MPEG-4 Part 14, is a container. So is M K V, short for Matroska. You can put an H dot two six four video inside either one, and it's the same video.
+Ryan: So changing the envelope doesn't rewrite the letter?
+Sonia: Right. Repackaging into another container is usually quick, and the picture stays exactly the same. Changing the codec means re-encoding the video, which takes time and can cost quality.
+Ryan: Good. Next pair: lossless and lossy. Sounds like a bad mobile game.
+Sonia: Ha! Lossless means you can get back every single bit you started with. Nothing is thrown away. Lossy means some information is gone for good, and the decoder gives you a close copy. A zip file is lossless: unzip it and you get the exact original. A JPEG photo, from the Joint Photographic Experts Group, is lossy.
+Ryan: So lossless is always better?
+Sonia: Better quality, yes, but much weaker squeezing. For video, lossless typically gives you files only three or four times smaller. Lossy can be dozens of times smaller. That's why almost every video you watch is lossy.
+Ryan: So a video codec is basically deciding what it's allowed to forget?
+Sonia: Beautifully put. And it's clever about what it forgets. Codecs hunt for redundancy, which means repetition the file doesn't need to store again. There are three kinds. First, spatial redundancy: neighbouring pixels are similar. Picture a blue sky. You don't need to describe every blue pixel separately.
+Ryan: Okay, second kind?
+Sonia: Temporal redundancy: consecutive frames look alike. If someone walks across the screen, most of the room stays put from one frame to the next. Why store the wallpaper again and again?
+Ryan: And the third one sounds like it's about people.
+Sonia: It is. Perceptual redundancy means details your eyes can't really notice. Our eyes are far more sensitive to brightness than to colour. So the common format, four two zero, stores colour at half the resolution, both across and down, while brightness keeps full detail. Most viewers never notice.
+Ryan: So the codec is a magician that uses the sky, the wallpaper and my blind spots.
+Sonia: Ha, yes. And the amount it saves is measured by the compression ratio. If a raw file is a hundred megabytes and the compressed version is one megabyte, the ratio is a hundred to one. That's the number you'll see in technical comparisons.
+Ryan: A hundred to one sounds amazing. But how do we know it still looks good? Is there a score?
+Sonia: There are two families. The first is subjective, meaning human eyes. The classic test shows viewers the original and the compressed version, and asks them to rate it. The average of those ratings is the MOS, mean opinion score. It's the gold standard, but slow and expensive.
+Ryan: So you need a room full of people staring at a screen.
+Sonia: Pretty much. Which is why engineers want objective measures, formulas that estimate quality. The oldest and most common is P S N R, peak signal to noise ratio. It compares the original and compressed picture pixel by pixel, and gives a number in decibels. For lossy video you'll usually see thirty to forty decibels, and higher is better.
+Ryan: Higher is always better, though? That feels too easy.
+Sonia: It isn't perfect, and Richardson has a lovely example. In one test, an image with only the background blurred scored lower on P S N R than an image with the face blurred too. Yet viewers rated the background-blurred one higher, because the face stayed sharp. The formula counts every error equally. People don't.
+Ryan: So the formula is a teacher marking every word the same, while readers care about the important words.
+Sonia: Lovely. That's why newer measures exist. S S I M, structural similarity index, compares structure, brightness and contrast in small patches. It gives a number from zero to one, where one means identical. It agrees with human judgement much better than P S N R does.
+Ryan: And the one streaming companies seem to love?
+Sonia: That's VMAF, Video Multimethod Assessment Fusion, developed at Netflix. It blends several measures with machine learning, trained on human ratings, and gives a score from zero to one hundred. Streaming services use it to decide which quality levels to offer you.
+Ryan: So we've got the scores. How does the codec decide how hard to squash?
+Sonia: That's the big one: the rate-distortion trade-off. Rate means how many bits you spend. Distortion means how much error you introduce. Spend more bits and distortion drops. Spend fewer and the picture gets blocky. In H dot two six four, the main knob for this is called Q P, quantization parameter. A higher Q P squashes harder and looks worse.
+Ryan: So it's like packing a suitcase. Every extra jumper makes it heavier, but cram too much in and the zip bursts.
+Sonia: Perfect suitcase analogy. The trick is finding the spot where you pack efficiently and nothing important gets crushed. That's exactly what the next chapters of the book keep returning to.
+Ryan: Right, that's a lot of squashing. Time for the acronym recap?
+Sonia: Time for the acronym recap. Codec.
+Ryan: Coder-decoder. The encoder squeezes, the decoder unpacks.
+Sonia: Container.
+Ryan: The envelope holding video, audio and subtitles. M P four and M K V are examples.
+Sonia: Lossless.
+Ryan: Every bit comes back, but the files stay fairly large.
+Sonia: Lossy.
+Ryan: Some detail is gone for good, but the files shrink dramatically.
+Sonia: Redundancy.
+Ryan: Repetition the file doesn't need to store: spatial, temporal, perceptual.
+Sonia: Compression ratio.
+Ryan: Original size compared with compressed size. A hundred to one is a big squeeze.
+Sonia: MOS.
+Ryan: Mean opinion score. The average human rating of quality.
+Sonia: P S N R.
+Ryan: Peak signal to noise ratio. Pixel by pixel error, in decibels. Higher is better.
+Sonia: S S I M.
+Ryan: Structural similarity index. Compares structure, from zero to one.
+Sonia: VMAF.
+Ryan: Video Multimethod Assessment Fusion. Netflix's blended score, zero to one hundred.
+Sonia: Rate-distortion trade-off.
+Ryan: More bits, less error. Every codec balances the two.
+Sonia: Q P.
+Ryan: Quantization parameter. The knob for how hard the codec squashes.
+Sonia: A V C.
+Ryan: Advanced video coding, the other name for H dot two six four.
+Sonia: Those are the letters to remember this time.
+Ryan: Next time on Codec Talk: I, P and B frames, predicting motion.
+Sonia: Those letters stand for intra, predicted and bi-directional, so see you then!

@@ -1,0 +1,140 @@
+C++ Talk – nowoczesne C++ – episode 3: Classes, Inheritance and Polymorphism
+Companion to: chapter 5 of A Tour of C++ (Classes) and chapters 5, 8, 9 and 10 of Professional C++ (Designing with Classes, classes and objects, inheritance)
+
+Ryan: Hi everyone, and welcome to C plus plus Talk, episode three of eight. I'm Ryan, and I'm the one who asks the questions everyone else was too polite to ask. With me, as always, is Sonia.
+
+Sonia: Hi Ryan, and hi to everyone listening. Last time we talked about modularity and error handling, which means splitting code into separate files and using exceptions when something goes wrong. Today we get to the heart of the language: classes.
+
+Ryan: Classes always sounded a bit like school timetables to me.
+
+Sonia: Ha! A class in C plus plus is much more useful than that. It bundles data together with the functions that work on that data, into one neat package. This episode goes with chapter five of A Tour of C plus plus, which is short and sweet, and with chapter five of Professional C plus plus, Designing with Classes, plus chapters eight, nine and ten, which cover classes and objects, and then inheritance. Read along if you can, but don't worry if you skip a bit. We're going for intuition and vocabulary, not every detail.
+
+Ryan: So the books do the details, and we do the vibe.
+
+Sonia: Exactly. Let's start with types. Some types are concrete, and some are abstract.
+
+Ryan: Concrete sounds solid. Like, something you can actually hold?
+
+Sonia: Close enough. A concrete type is one you can create objects of directly. Think of a simple point with a horizontal and a vertical position. You make one, you use it, done.
+
+Ryan: And abstract?
+
+Sonia: An abstract type is more of a promise. It describes what something must be able to do, without filling in every detail. You can't create one directly. You derive something concrete from it. We'll come back to that when we get to interfaces.
+
+Ryan: So a concrete type is a finished sandwich, and an abstract type is the recipe card that says it needs bread and some filling.
+
+Sonia: I'll take that. Now, every good class has a class invariant. That's a rule that must always be true for an object. For example, a bank account's balance should never drop below zero. The class makes sure every operation keeps that rule intact.
+
+Ryan: So it's like a bouncer at the door, checking everyone who comes in.
+
+Sonia: I like that. The bouncer is the constructor, which sets things up correctly, and the member functions, which are the functions living inside the class that act on its data. Every member function has to respect the invariant.
+
+Ryan: Then how do I stop someone from walking past the bouncer and messing with the balance directly?
+
+Sonia: That's what access specifiers are for. Public means anyone can use the member. Private means only the class itself can touch it. Protected is a middle ground: the class and its derived classes can use it, but outsiders can't. For our bank account, the balance is private, and deposit is public.
+
+Ryan: So private is the locked safe, and public is the front counter.
+
+Sonia: And protected is the staff-only corridor, which will come in handy when we talk about inheritance.
+
+Ryan: Okay, inheritance. Does this mean classes get their parents' money?
+
+Sonia: Only the code, sadly. Inheritance lets a new class take on everything from an existing class. The new class is the derived class, and the original is the base class. Say your base class is vehicle, with a wheel count and a way to start the engine. A car is a derived class that adds doors and a trunk. A bicycle is another derived class that adds a bell.
+
+Ryan: A bicycle with a bell and nothing else?
+
+Sonia: It's a very polite bicycle.
+
+Ryan: Now here's the part that sounds like magic. Polymorphism. I've heard the word a lot, but what does it really mean?
+
+Sonia: Polymorphism means one interface, many behaviors. Imagine a list of vehicles, and you call start engine on each one. The car turns a key, the motorbike kicks, and the bicycle, well, the bicycle does nothing, but it still gets its own version of the call. The code asking for the start doesn't need to know which vehicle it has. That's the magic.
+
+Ryan: How does C plus plus know which version to call?
+
+Sonia: That's done with virtual functions. A virtual function is one that a derived class is allowed to override with its own version. Behind the scenes, the compiler builds a vtable, short for virtual table. It's a little lookup table of function addresses, one per class. Each object carries a pointer to its table, so when you make the call, the right version gets picked while the program runs. You don't need to memorize the mechanics. Just know it's there, and that it costs a tiny bit of speed.
+
+Ryan: Virtual sounds like it's not really there.
+
+Sonia: Ha, not quite! It's real, just decided late.
+
+Ryan: How do I tell the compiler that I'm overriding something, and not just writing a new function with the same name?
+
+Sonia: Use the keyword override. If you misspell the name or get the parameters wrong, the compiler complains, which saves you from a very sneaky bug. And if you want to stop further derived classes from changing a function, mark it final. Think of final as a sign on the door saying no further renovations.
+
+Ryan: So override means "I meant this," and final means "this is finished."
+
+Sonia: Nicely put.
+
+Ryan: What about pure virtual? That sounds like a fancy health drink.
+
+Sonia: Ha! A pure virtual function is a virtual function with no body at all. You declare it and set it equal to zero, which in code looks like the words equals zero. A class with at least one pure virtual function is abstract, so you can't create objects from it directly. A class made up only of pure virtual functions is often called an interface. For example, a shape interface might have a draw function that every circle and every square has to implement.
+
+Ryan: So an interface is a contract. Anyone who signs it has to deliver the goods.
+
+Sonia: Exactly. Now, here's a trap you should know about. It's called slicing.
+
+Ryan: There's always a trap.
+
+Sonia: If you copy a derived object into a base object by value, the extra parts get chopped off. Picture a car getting squeezed into a bicycle-sized box. Only the bicycle parts fit, and the car-specific bits are gone. That's why polymorphic objects are usually handled through pointers or references. Those keep the full object intact.
+
+Ryan: So the box is the problem, not the car.
+
+Sonia: Right. But what if you have a base pointer and really need to know whether it's a car or a bicycle?
+
+Ryan: Yes, that's exactly what I was about to ask.
+
+Sonia: That's where dynamic cast comes in. It asks the object, at run time, whether it really is the type you're hoping for. It relies on R T T I, which stands for run-time type information. If the answer is no, a dynamic cast on a pointer gives you a null pointer instead of blowing up in your face.
+
+Ryan: So it's like checking the label on the box before you open it.
+
+Sonia: Exactly. Though if you find yourself checking types all the time, that's usually a sign the design could be better.
+
+Ryan: So should I just use inheritance for everything?
+
+Sonia: Please don't. A good rule of thumb is composition over inheritance. Instead of saying a car is a kind of engine, you say a car has an engine. You put an engine object inside the car class. That's more flexible. You can swap engines, and your class tree doesn't turn into a family tree from hell.
+
+Ryan: A family tree from hell. I'm writing that down.
+
+Sonia: Use inheritance when there's a true is-a relationship, and composition when it's a has-a relationship.
+
+Ryan: Got it. Okay, I think it's recap time?
+
+Sonia: Time for the acronym recap. Ryan, you start.
+
+Ryan: Concrete type. A type you can create objects of directly.
+
+Sonia: Abstract type. A promise that can't be instantiated on its own.
+
+Ryan: Class invariant. A rule that must always hold for an object.
+
+Sonia: Public, private, protected. Who may use a member, and how far.
+
+Ryan: Member function. A function living inside a class that works on its data.
+
+Sonia: Vtable, short for virtual table. A lookup table of function addresses for each class.
+
+Ryan: Virtual function. A function a derived class is allowed to override.
+
+Sonia: Pure virtual. A virtual function with no body, which forces derived classes to provide one.
+
+Ryan: Interface. A class made only of pure virtual functions.
+
+Sonia: Override. Tells the compiler you're replacing a base version on purpose.
+
+Ryan: Final. Stops any further overriding.
+
+Sonia: Inheritance. Derived classes reuse and extend base class code.
+
+Ryan: Polymorphism. One interface, many behaviors.
+
+Sonia: Slicing. Copying a derived object by value chops off its extra parts.
+
+Ryan: R T T I, run-time type information. Lets a program ask what type an object really is.
+
+Sonia: Dynamic cast. Checks a pointer's real type while the program runs.
+
+Ryan: Composition over inheritance. Prefer has-a relationships over is-a.
+
+Sonia: Next time we tackle Essential Operations: Copy, Move and R A I I, short for resource acquisition is initialization.
+
+Ryan: Bring your questions and maybe a snack. Thanks for listening, and see you in episode four.

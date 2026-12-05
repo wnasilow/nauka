@@ -1,0 +1,130 @@
+Codec Talk – kodowanie audio i wideo – episode 1: Pixels, Frames and Colour
+Companion to: "A Digital Media Primer for Geeks" (Video Vegetables) and "Basic terminology" plus "Colors, Luminance and our eyes" from Leandro Moreira's Hands-On Introduction in the Codecs for Programmers reading path; chapter 2 of Richardson's H.264 book (Video formats and quality)
+
+Ryan: Hello and welcome to Codec Talk, the podcast for programmers who keep bumping into video files and wondering what is actually inside them. I'm Ryan, and I'm the one who asks the questions that might sound a bit silly. This is episode one of eight, and with me, as always, is Sonia.
+
+Sonia: Hello, everyone. I'm the one who has to answer those questions. Today's episode is called Pixels, Frames and Colour, and it's the groundwork for everything else in the series.
+
+Ryan: So where should listeners start?
+
+Sonia: Alongside three reading items. First, the Video Vegetables guide, A Digital Media Primer for Geeks. Second, the Basic terminology and Colors, Luminance and our eyes sections from Leandro Moreira's hands-on introduction in the codecs for programmers reading path. Third, chapter two of Iain Richardson's book on H dot two six four, which is called Video formats and quality. H dot two six four is a video standard also known as A V C, Advanced Video Coding, and we'll keep coming back to it. This podcast is a companion to those books, not a replacement, so do read them.
+
+Ryan: So we're the friendly tour guide, and the books are the actual map.
+
+Sonia: That's a fair description. Let's start tiny. What's a pixel?
+
+Ryan: Go on, I've been staring at my phone screen all morning and I still couldn't tell you.
+
+Sonia: A pixel is short for picture element, the smallest dot in an image. Picture a sheet of graph paper where every square holds one colour. Zoom into a photo on your phone far enough and you'll see the squares. Each square is one pixel.
+
+Ryan: So a photo is a big mosaic made of tiny coloured tiles. Like a wall of Lego bricks.
+
+Sonia: Lego is a great analogy. Every brick is one colour, and the picture is just the arrangement.
+
+Ryan: Then resolution must be how many bricks across and how many bricks down?
+
+Sonia: Yes. Resolution is the width and height of the picture in pixels. You'll see labels like seven twenty p, ten eighty p and four K. The p matters, and we'll get to it in a minute. Seven twenty p is twelve eighty pixels across by seven hundred and twenty down. Ten eighty p is nineteen twenty by ten eighty. Four K, the cinema and high-end TV version, is about four thousand pixels across, or three thousand eight hundred and forty by two thousand one hundred and sixty.
+
+Ryan: So four K has roughly four times as many pixels as ten eighty p, even though four is a much smaller number than four thousand.
+
+Sonia: Yes, and that's a classic trap. Double the width and double the height, and you quadruple the total pixel count. Nobody remembers that until they've done the sums.
+
+Ryan: What about the shape of the screen? Some videos look wider than others.
+
+Sonia: That's the aspect ratio, the proportion of width to height. Most modern video is sixteen to nine, which is the widescreen shape. Older television was four to three, which is squarer. For example, a sixteen to nine picture at seven twenty p is twelve eighty by seven twenty, and at ten eighty p it's nineteen twenty by ten eighty. Different numbers of pixels, but exactly the same shape.
+
+Ryan: So aspect ratio is the shape, and resolution is how many pixels you use to draw that shape. Got it. Now frame rate, which sounds like something a cartoonist would care about.
+
+Sonia: Ha, a bit! A frame is one complete still picture. Show enough of them in a row and your brain sees movement, like a flip book. Frame rate is how many frames play each second, and we write it F P S, frames per second. Cinema uses twenty four F P S. Much of Europe uses twenty five. Many countries in America use around thirty. Sport and video games often go up to sixty, for very smooth motion.
+
+Ryan: So why not always sixty? Sounds like the obvious winner.
+
+Sonia: Because every extra frame is more pixels to store and send. Sixty frames per second costs twice the data of thirty. You choose the rate that suits the content. And later codecs even bundle frames into a G O P, a group of pictures, but that's a story for another episode.
+
+Ryan: Noted, no G O P today. Now, interlaced. Is that the one that makes old TV look like it's been combed?
+
+Sonia: Yes, that's the combing you see on fast movement. There are two ways to send video. Progressive video sends complete frames, one after another. Interlaced video sends half a picture at a time, first the odd lines, then the even lines. Those halves are called fields. Old broadcast TV in Europe sent fifty fields per second, which looked smoother than twenty five full frames, for roughly the same amount of data.
+
+Ryan: So the p in seven twenty p means progressive, and an old label like ten eighty i means interlaced.
+
+Sonia: Yes, ten eighty i. And a fast-moving interlaced picture, when paused, shows those jagged stripes where the two halves don't quite line up.
+
+Ryan: Right, so now colour. A pixel has a colour. How do you store that?
+
+Sonia: The most familiar way is R G B, red, green and blue. Your screen works exactly like this. Each pixel is three tiny lights, and your eye mixes them. Full red and full green together look yellow. Full value on all three looks white. Nothing is painted. It's light being added together.
+
+Ryan: So it's mixing light, not paint. Mixing paint would give you a muddy brown, I assume.
+
+Sonia: Exactly. Now here's the twist. Video codecs usually don't store R G B directly. Our eyes are much more sensitive to brightness than to colour, so video is split into two parts. The format is often called Y C b C r, sometimes just Y U V in everyday talk. Y is luma, the brightness. Cb and Cr are chroma, the colour differences, blue and red. The green can be worked out from the other two.
+
+Ryan: So luma is basically the black and white version of the picture, and chroma is the colour painted on top.
+
+Sonia: That's a good way to picture it. If you convert a colour photo to grayscale, you've kept the luma and thrown away the chroma. Most of what you recognise, faces, edges and outlines, lives in that brightness channel.
+
+Ryan: And that's why it matters for storage?
+
+Sonia: Yes. Our eyes pack in far more detail for brightness than for colour, so the colour can be stored at a lower resolution without most people noticing. That's chroma subsampling. You'll see three labels: four four four, four two two and four two zero.
+
+Ryan: Go on, decode those for me. I've seen four two zero on everything.
+
+Sonia: Four four four means full colour for every pixel, which is the most detailed option and used in high-end production. Four two two means colour at half the horizontal resolution. Four two zero means colour at half the resolution in both directions. For example, in four two zero, each two by two block of pixels shares one colour value instead of four separate ones, while every pixel keeps its own brightness.
+
+Ryan: So four two zero keeps all the brightness detail but only one colour sample for every little square of four pixels. And that's still good enough to look sharp?
+
+Sonia: For most people, yes. It's the most popular format for DVDs, digital television and video calls. The book's chapter two makes that point clearly, with worked numbers if you want to check them.
+
+Ryan: Fine. Next, bit depth. My phone sometimes says ten-bit colour, and I nodded like I understood.
+
+Sonia: Bit depth is how many bits store each colour value. Eight-bit means each red, green or blue value can be one of two hundred and fifty-six levels, from zero to two fifty-five. Ten-bit gives one thousand and twenty-four levels per channel. For example, a smooth blue sky in eight-bit can show visible bands, where the colour jumps from one shade to the next. Ten-bit makes those gradients much smoother.
+
+Ryan: So bit depth is how finely you can slice each colour. Like the number of shades of paint in the tin.
+
+Sonia: Perfect analogy, I'm stealing it. And the last big idea is bitrate. That's how many bits you send or store per second, and we measure it in kilobits per second, which are thousands of bits, or megabits per second, which are millions. A standard-quality streamed video might use a few megabits per second. Higher quality needs more.
+
+Ryan: Okay, so give me the scary number. What does a video cost before any squashing?
+
+Sonia: Let's do the sums. Take a ten eighty p frame. That's about two million pixels. Each pixel has three colour values at eight bits each, so twenty four bits per pixel. That's roughly fifty million bits for one frame. Multiply by thirty frames per second and you get about one point five gigabits per second, just for the raw picture.
+
+Ryan: Wow. That's one and a half thousand megabits every second, from one video. A two-hour film would be well over a terabyte.
+
+Sonia: Yes, that's why we compress. Which is exactly the next episode.
+
+Ryan: Spoilers, then. Okay, let's do the recap.
+
+Sonia: Time for the acronym recap.
+
+Ryan: Pixel: picture element, the smallest coloured dot in an image.
+
+Sonia: Resolution: the width and height in pixels, like ten eighty p.
+
+Ryan: Aspect ratio: the shape of the picture, usually sixteen to nine.
+
+Sonia: F P S, frames per second: how many still pictures play each second.
+
+Ryan: Progressive: complete frames, one after another.
+
+Sonia: Interlaced: alternating half-pictures, odd lines first, then even.
+
+Ryan: R G B, red, green, blue: three light values that mix into any colour.
+
+Sonia: Y C b C r: luma for brightness, plus chroma for colour.
+
+Ryan: Luma: the brightness, the black and white part of the picture.
+
+Sonia: Chroma: the colour differences, blue and red.
+
+Ryan: Chroma subsampling: storing colour at a lower resolution than brightness.
+
+Sonia: Four two zero: colour shared across two by two blocks, the popular format for DVDs and calls.
+
+Ryan: Bit depth: how many bits each colour value gets, eight or ten.
+
+Sonia: Bitrate: bits per second, measured in kilobits or megabits.
+
+Ryan: G O P, group of pictures: frames a codec treats together, for later.
+
+Sonia: A V C, Advanced Video Coding: the formal name behind H dot two six four.
+
+Ryan: Next time: Why Compress? Codecs, Containers and Quality.
+
+Sonia: Thanks for listening, and keep an eye on those pixels.

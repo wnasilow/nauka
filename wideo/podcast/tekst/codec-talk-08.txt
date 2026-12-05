@@ -1,0 +1,172 @@
+Codec Talk – kodowanie audio i wideo – episode 8: Sound, Streaming and Settings
+Companion to: "Raw (Digital Audio) Meat" and "Containers" from the Digital Media Primer, "Digital Show and Tell", "24/192 Music Downloads Are Very Silly Indeed", the Opus overview, "Online streaming" from Moreira, "How Video Works" by Mux, and the FFmpeg H.264 and AAC encoding guides
+
+Ryan: Hello and welcome back to Codec Talk. I'm Ryan, this is episode eight and the last in the series, and my co-host, as always, is Sonia.
+
+Sonia: Hi everyone! Last time we walked through The Codec Family Tree, so you already know who is related to whom. Today is sound, streaming, and settings, the places where all those relatives finally meet real life.
+
+Ryan: I've been looking forward to this one. My ears have opinions.
+
+Sonia: They always do. This episode goes with some reading: the Digital Media Primer chapters on raw digital audio and on containers, "Digital Show and Tell", the article about twenty-four bit, one ninety-two kilohertz downloads, the Opus overview, the online streaming chapter from Moreira, the How Video Works article from Mux, and the F F mpeg guides for H dot two six four and A A C encoding. Think of this as a friendly map, not a replacement for the books.
+
+Ryan: A map for the books. Good, I'll bring a highlighter.
+
+Sonia: Let's start with sound. A computer can't hold a smooth wave, so it takes snapshots. That's sampling: measuring the air pressure at regular intervals and writing each measurement down as a number.
+
+Ryan: So it's a flipbook, but for noise.
+
+Sonia: I'll steal that. The number of snapshots per second is the sample rate. Compact discs use forty-four point one kilohertz, and most video and studio work uses forty-eight kilohertz.
+
+Ryan: Why forty-four point one? It's oddly specific.
+
+Sonia: It comes from Nyquist. Harry Nyquist's rule says you need to sample at twice the highest frequency you want to keep. Human hearing tops out around twenty kilohertz, so forty kilohertz is the minimum, and forty-four point one leaves room for filters. Sample too slowly and high notes fold back as a fake low buzz. That's aliasing, which is why filters cut the top before sampling.
+
+Ryan: So a too-slow recording turns a cymbal into a sad lawnmower.
+
+Sonia: Roughly, yes.
+
+Ryan: And bit depth? Is that how big each snapshot is?
+
+Sonia: Yes. Bit depth is how precisely each snapshot is written. Sixteen bits gives about sixty-five thousand levels, and twenty-four bits gives over sixteen million. Rounding each level leaves a tiny error, which can sound grainy on a very quiet fade. Dither fixes that by adding a whisper of deliberate random noise, so the error becomes soft hiss instead of crackle. Fading a song to silence at sixteen bits without dither leaves a buzzy tail.
+
+Ryan: Adding noise on purpose to make things sound better. That's either genius or a plumber's fix.
+
+Sonia: Honestly, both.
+
+Ryan: Now the raw stuff. The book calls it P C M.
+
+Sonia: Pulse code modulation, P C M. It's the simplest form of digital audio: a plain list of sample numbers with no compression at all. A WAV file, the Waveform Audio File Format, is usually a small header wrapped around PCM. One minute of compact-disc-quality stereo is about ten megabytes.
+
+Ryan: Ten megabytes a minute. So those twenty-four bit, one ninety-two kilohertz downloads must be enormous. Are they better?
+
+Sonia: Here I get a little grumpy. Blind listening tests struggle to find a difference above forty-eight kilohertz, and sixteen bits already covers more loudness range than any living room needs. The "Very Silly Indeed" article makes the point well. A one ninety-two kilohertz file mostly stores ultrasound nobody can hear, and it can even cause trouble in playback gear. Bigger, not better.
+
+Ryan: So paying extra is like buying a bigger fridge to store air.
+
+Sonia: Exactly. Keep high-resolution masters for editing headroom, but for listening, forty-four point one or forty-eight kilohertz at sixteen bits is plenty.
+
+Ryan: Okay, but how do lossy formats decide what to throw away? My ears can't tell what's missing.
+
+Sonia: That's the clever part. They use psychoacoustics, the study of how we perceive sound. The big idea is masking: a loud sound hides quieter sounds close to it in pitch or time. A crashing cymbal makes a faint flute note just before it inaudible, so the encoder simply doesn't spend bits on that note.
+
+Ryan: So the encoder is a good editor who knows what nobody will notice.
+
+Sonia: Yes, and that's the trick behind M P three. Its full name is MPEG-1 Audio Layer three, from the Moving Picture Experts Group, the same family we met before. It was the first lossy music format to go everywhere, and it's still around.
+
+Ryan: And A A C is the successor?
+
+Sonia: Advanced Audio Coding, usually written A A C. It gives better quality at the same bitrate, and most streaming services and video sites use it. It has two common flavours. A A C L C, low complexity, is the everyday version. H E A A C, High Efficiency A A C, adds a trick called spectral band replication, so it sounds decent at very low bitrates. At about sixty-four kilobits per second, H E A A C usually beats M P three clearly.
+
+Ryan: What about Opus? It sounds like a fancy pen.
+
+Sonia: Ha! Opus is built for talking and for low delay. It's the audio inside WebRTC, the Web Real-Time Communication system in your browser. Take a video call on wobbly Wi-Fi: Opus keeps the delay tiny and degrades gracefully instead of freezing. It handles music well too, so one codec covers almost everything.
+
+Ryan: Now the box. People say "it's an M P four file." So the codec is inside the box?
+
+Sonia: Yes, that's the key idea. A codec is the recipe for compressing audio or video. A container is the box that holds the streams, the timing, and the labels. M P four is the everyday container, and most phones and websites use it. Matroska, which shows up as M K V, is an open, flexible box for almost anything, so you'll find it for rips with several subtitle tracks. T S, transport stream, is the rugged one, built to survive dropped packets, so you meet it in live television and satellite.
+
+Ryan: And faststart? That sounds like a drink.
+
+Sonia: Ha! Faststart moves the index of an M P four file to the front, so a player knows where everything is before the download finishes. A video uploaded with faststart starts almost at once on a web page instead of making viewers wait. F F mpeg can do it with one option.
+
+Ryan: Okay, streaming. How does a video not stall every time Wi-Fi sneezes?
+
+Sonia: There are two main approaches. Progressive download grabs one file from start to finish, like filling a bucket through a hose. If the flow drops, you wait. Adaptive bitrate is smarter: the video is cut into short segments, each encoded at several qualities. The player measures your speed and picks the quality for the next segment.
+
+Ryan: So the bucket changes size with the water pressure.
+
+Sonia: Good one. Those qualities form the bitrate ladder: maybe a ten eighty p rung, a seven twenty p rung, a four eighty p rung, and a tiny one for the train tunnel. Each segment should start on a G O P, group of pictures, boundary, so the player can switch cleanly.
+
+Ryan: And the names? I keep seeing H L S everywhere.
+
+Sonia: H L S, HTTP Live Streaming, came from Apple. HTTP is the Hypertext Transfer Protocol, the normal delivery method for web pages, and HLS is built on playlists ending in dot m three u eight. The playlist lists the segments for each quality, and the player fetches them in order. Your phone downloads a master playlist, then a variant playlist for the quality it picked.
+
+Ryan: And DASH?
+
+Sonia: DASH, Dynamic Adaptive Streaming over HTTP, is the open standard that does the same job with a manifest file. Two families, same idea. Many services package one video for both.
+
+Ryan: Now the settings. C B R shows up in every encoder menu.
+
+Sonia: C B R, constant bitrate, aims for the same number of bits every second. It's handy for live streams where the pipe is fixed. V B R, variable bitrate, spends more on busy scenes and less on calm ones. A talking head gets few bits, a car chase gets many, and quality stays steadier.
+
+Ryan: And C R F?
+
+Sonia: C R F, constant rate factor, is the quality-first dial in x two six four, the most common H dot two six four encoder. You pick a number, and the encoder aims for steady visual quality rather than a fixed bitrate. The default is twenty-three. Lower is better and bigger, and eighteen often looks nearly perfect.
+
+Ryan: So it's not a speed limit. It's how careful the driver is.
+
+Sonia: I love that. Then there's two-pass, where the encoder reads the video once to plan its bits, then encodes for real. And presets, like slow or fast, trade encoding time for compression. A slow preset often makes a file noticeably smaller at the same quality, but it takes much longer.
+
+Ryan: All of these live in F F mpeg, right?
+
+Sonia: Yes. F F mpeg is the Swiss Army knife of media tools. Most of the H dot two six four and A A C guides are just F F mpeg commands with different options. One command can turn a phone video into an H dot two six four and A A C file in an M P four box, with faststart switched on.
+
+Ryan: That's a lot of letters. I think I need a nap and a snack.
+
+Sonia: Time for the acronym recap.
+
+Ryan: Sampling: regular snapshots of sound.
+
+Sonia: Sample rate: snapshots per second.
+
+Ryan: Nyquist: sample at twice the top frequency.
+
+Sonia: Bit depth: precision of each snapshot.
+
+Ryan: Dither: deliberate noise that hides rounding errors.
+
+Sonia: P C M, pulse code modulation: raw, uncompressed audio.
+
+Ryan: WAV: a wrapper, usually around PCM.
+
+Sonia: Psychoacoustics: the science of how we hear.
+
+Ryan: Masking: loud sounds hide quiet neighbours.
+
+Sonia: M P three, MPEG-1 Audio Layer three: classic lossy music.
+
+Ryan: A A C, Advanced Audio Coding: the successor.
+
+Sonia: H E A A C, High Efficiency A A C: low-bitrate AAC.
+
+Ryan: Opus: low-delay audio for calls.
+
+Sonia: Container: the box holding the streams.
+
+Ryan: M P four: the everyday container.
+
+Sonia: M K V, Matroska: open and flexible.
+
+Ryan: T S, transport stream: rugged, for live television.
+
+Sonia: Faststart: index moved first, quicker playback.
+
+Ryan: Progressive download: one file, start to finish.
+
+Sonia: Adaptive bitrate: quality switches per segment.
+
+Ryan: H L S, HTTP Live Streaming: playlist-based, from Apple.
+
+Sonia: DASH, Dynamic Adaptive Streaming over HTTP: the open cousin.
+
+Ryan: Segment: a short chunk of video.
+
+Sonia: Bitrate ladder: the stack of qualities.
+
+Ryan: G O P, group of pictures: a clean starting point for segments.
+
+Sonia: C B R, constant bitrate: same bits every second.
+
+Ryan: V B R, variable bitrate: more bits for busy scenes.
+
+Sonia: C R F, constant rate factor: a quality dial, lower is better.
+
+Ryan: Two-pass: read twice, then plan the bits.
+
+Sonia: Presets: speed versus compression trade-off.
+
+Ryan: F F mpeg: the command-line tool behind all of it.
+
+Ryan: That's the end of the series: eight episodes on codecs, containers, and streams. Thanks for listening, and go read those chapters.
+
+Sonia: Thanks for listening, keep your bitrates sensible, and happy encoding!

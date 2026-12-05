@@ -1,0 +1,54 @@
+Codec Talk – kodowanie audio i wideo – episode 5: Entropy Coding: Squeezing the Bits
+Companion to: "5th step, entropy coding" from Moreira's Hands-On Introduction; section 3.5 and the CAVLC and CABAC part of chapter 7 of Richardson
+
+Ryan: Hey everyone, welcome back to Codec Talk, episode five. I'm Ryan, and with me as always is Sonia, who actually knows this stuff.
+Sonia: Thanks, Ryan. Hi everyone. Last time we looked at blocks, transforms and quantization. We chopped the picture into little squares, turned them into wave patterns, and rounded the numbers until most of them became zero.
+Ryan: Right, and those zeros were the good news. So this episode is about the last step: how do you write that pile of numbers down as compactly as possible?
+Sonia: Exactly. This is entropy coding, the step that squeezes the bits. If you're reading along, this episode goes with the fifth step of Moreira's hands-on introduction, the entropy coding one. On the Richardson side, read section three point five, and then the CAVLC and CABAC parts of chapter seven. Don't worry about every detail. I'll give you the vocabulary and the intuition so those pages feel less like a wall.
+Ryan: Okay, let's start with the big word. Entropy sounds like something from physics class.
+Sonia: It was borrowed from physics, but the idea is simple. Entropy measures how surprising a message is, on average. Think about the weather. If I tell you it will be sunny in summer, you learn almost nothing. If I tell you it will snow in July, you suddenly have a lot of information.
+Ryan: So predictable things carry less information.
+Sonia: Yes. Entropy is the average information per symbol, and it tells you the smallest number of bits you could possibly get away with on average. No clever coder can beat that limit. Entropy coding tries to get as close to it as it can.
+Ryan: Fine, but how do you actually use that idea?
+Sonia: The first trick is variable length codes. Frequent symbols get short codes, rare symbols get long ones. Morse code is the classic example. The letter E is a single dot, while the letter Q is dash dash dot dash. Ryan, what's the most common letter in English?
+Ryan: E, obviously. Every Wordle player knows that.
+Sonia: Good, that's the whole idea. The famous method for building such codes is Huffman coding. You take the least likely symbols, pair them up, and keep combining until you have a tree. The more common a symbol is, the shorter its path from the top.
+Ryan: Can you give me a real example, not just a tree?
+Sonia: Sure. In the book, values from minus two to two appear with certain probabilities. The zero value is the most common, so it gets a one-bit code. The other values get three bits each. So the sequence one, zero, minus two comes out as seven bits in total.
+Ryan: Neat. What's the catch?
+Sonia: A Huffman code always uses whole bits. A symbol that deserves a third of a bit still costs you one full bit. That's why standards often ship with ready-made tables, and why there are smarter options.
+Ryan: Okay, now the zeros again. After the zigzag reading, I'm guessing we end up with a long tail of them.
+Sonia: Right. The nonzero numbers gather at the front, and the zeros pile up at the end. So instead of writing every zero, you write runs. That's run-length encoding. You count how many zeros come before each value, then write the value. Take sixteen, zero, zero, minus three, five, six, zero, zero, zero, zero, minus seven. You write that as five pairs: zero then sixteen, two then minus three, zero then five, zero then six, and four then minus seven.
+Ryan: So you count the zeros instead of spelling them all out. Eleven numbers become five pairs.
+Sonia: Exactly. It's the same trick you'd use when you say "twenty-seven zeros" instead of reading them aloud one by one.
+Ryan: I've also heard of Exp-Golomb. What's that one for?
+Sonia: Exp-Golomb is short for exponential Golomb codes. H dot two six four uses them for headers and settings, the bits that describe the stream rather than the pixels. The neat part is that they need no table at all. A code starts with some zeros, then a one, then a few information bits. Zero is written as just one. One is zero one zero. Three is zero zero one zero zero.
+Ryan: So the decoder can read them on the fly, without looking anything up.
+Sonia: Yes. Small numbers get short codes, and it's easy to generate them. That's perfect for values that aren't in a fixed table.
+Ryan: Now the big ones. You said H dot two six four is also called A V C. Is CAVLC a relative?
+Sonia: It's spelled C A V L C, and it stands for context-adaptive variable length coding. Let me unpack the middle word. Context-adaptive means the coding table changes depending on the neighbours. If the blocks around this one were full of nonzero values, this block probably is too, so the coder picks a table that suits that situation.
+Ryan: So it's looking over the fence to see what the neighbours are doing.
+Sonia: Ha, yes. It also counts the nonzero values and the trailing ones, the little plus or minus one values at the end of the list. In the book, a block with five nonzero values fits into just twenty-four bits. CAVLC is what the Baseline profile uses. That's the simple one, aimed at video calls and phones.
+Ryan: What's the other big one you keep hinting at?
+Sonia: CABAC, context-adaptive binary arithmetic coding. You say it as one word, cabac. It's the heavier-duty option. Before we get there, we need arithmetic coding.
+Ryan: Okay, hit me.
+Sonia: Huffman gives each symbol its own code. Arithmetic coding does something different. It takes the whole message and squeezes it into one long number between zero and one. You start with the full range. Each symbol narrows that range in proportion to how likely it is. At the end, any number inside the final small slice identifies the entire message. In the book's example, a short sequence of four values fits between zero point three nine two eight and zero point three nine six. So zero point three nine four is enough, which takes about nine bits.
+Ryan: So there's no rounding up to whole bits.
+Sonia: Right. A rare symbol can cost a fraction of a bit, and the leftover space is never wasted.
+Ryan: Now the learning part. Is that context adaptivity?
+Sonia: It is. Context adaptivity means the probabilities learn as you go. The coder starts with a guess, a bit like a barista who learns your order after a few visits. Every time a symbol shows up in a certain situation, the coder updates its estimate. So the same symbol can cost different amounts depending on what's around it.
+Ryan: So the barista knows you want oat milk after the third visit.
+Sonia: Exactly. CABAC turns each value into a series of yes or no questions, which are the binary decisions. Then it codes each answer arithmetically, using the probabilities it has learned. The result is about ten percent smaller files than CAVLC. The price is speed, because it needs more computing. That's why the Main profile, used for TV and DVDs, uses CABAC, while simpler devices often stick with CAVLC.
+Ryan: So it's a trade-off between size and speed, like choosing between a zip file and a quick copy.
+Sonia: That's a good way to put it. Now, time for the acronym recap.
+Ryan: Okay, let's go. Entropy: the average surprise in a message, and the floor on how many bits you need.
+Sonia: V L C, variable length codes: frequent symbols get short codes.
+Ryan: Huffman coding: a tree built from the least likely symbols, giving whole-bit codes.
+Sonia: Run-length encoding: count the zeros in a row instead of writing each one.
+Ryan: Exp-Golomb, exponential Golomb: a table-free code for headers and settings.
+Sonia: C A V L C, context-adaptive variable length coding: the table depends on neighbouring blocks, used in Baseline.
+Ryan: Arithmetic coding: a whole message squeezed into one fraction between zero and one.
+Sonia: Context adaptivity: probabilities that learn as you go.
+Ryan: CABAC, context-adaptive binary arithmetic coding: about ten percent smaller, but slower.
+Sonia: Next time on Codec Talk, we open the box with H dot two six four: N A L units, slices and profiles.
+Ryan: Thanks for listening, and go read that chapter. See you in episode six!
