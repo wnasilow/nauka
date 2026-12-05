@@ -1,0 +1,172 @@
+Codec Talk po polsku – 8: Dźwięk, streaming i ustawienia
+Do lektury: "Raw (Digital Audio) Meat" and "Containers" from the Digital Media Primer, "Digital Show and Tell", "24/192 Music Downloads Are Very Silly Indeed", the Opus overview, "Online streaming" from Moreira, "How Video Works" by Mux, and the FFmpeg H.264 and AAC encoding guides
+
+Ryan: Cześć i witajcie w kolejnym odcinku Codec Talk po polsku! Tu Ryan. To odcinek ósmy i ostatni w serii, a moją współprowadzącą, jak zawsze, jest Sonia.
+
+Sonia: Cześć wszystkim! W poprzednim odcinku przeszliśmy przez The Codec Family Tree, więc już wiecie, kto jest z kim spokrewniony. Dzisiaj zajmiemy się dźwiękiem, strumieniowaniem i ustawieniami, czyli miejscami, gdzie ci wszyscy krewni w końcu spotykają się w prawdziwym życiu.
+
+Ryan: Nie mogę się doczekać tego odcinka. Moje uszy mają własne zdanie.
+
+Sonia: Zawsze mają. Do tego odcinka warto coś doczytać: rozdziały o raw digital audio i o containers z książki Digital Media Primer, artykuł Digital Show and Tell, tekst o plikach dwadzieścia cztery bity, sto dziewięćdziesiąt dwa kiloherce, przegląd kodeka Opus, rozdział o online streaming od Moreiry, artykuł How Video Works od Muxa oraz poradniki F F mpeg o kodowaniu H two six four i A A C. Traktujcie to jako przyjazną mapę, a nie zamiennik dla książek.
+
+Ryan: Mapa do książek. Dobrze, wezmę zakreślacz.
+
+Sonia: Zacznijmy od dźwięku. Komputer nie umie zapisać gładkiej fali, więc robi migawki. To właśnie próbkowanie: mierzymy ciśnienie powietrza w regularnych odstępach i zapisujemy każdy pomiar jako liczbę.
+
+Ryan: Czyli to jak książka z obrazkami, tylko dla hałasu.
+
+Sonia: Ukradnę to sobie. Liczba migawek na sekundę to sample rate, czyli częstotliwość próbkowania. Płyty C D używają czterdziestu czterech przecinek jeden kiloherca, a większość pracy przy wideo i w studiu działa na czterdziestu ośmiu kilohercach.
+
+Ryan: Czemu akurat czterdzieści cztery przecinek jeden? To dziwnie konkretna liczba.
+
+Sonia: Wszystko przez Nyquista. Zasada Harry'ego Nyquista mówi, że trzeba próbkować z częstotliwością dwukrotnie wyższą niż najwyższa częstotliwość, którą chcesz zachować. Ludzki słuch sięga mniej więcej dwudziestu kiloherców, więc minimum to czterdzieści kiloherców, a czterdzieści cztery przecinek jeden zostawia miejsce na filtry. Jeśli próbkujesz za wolno, wysokie dźwięki wracają jako fałszywy, niski brzęczyk. To aliasing, dlatego filtry przycinają górę pasma przed próbkowaniem.
+
+Ryan: Czyli za wolne nagranie zamienia talerz w smutną kosiarkę.
+
+Sonia: Mniej więcej, tak.
+
+Ryan: A bit depth? To ile miejsca zajmuje każda migawka?
+
+Sonia: Nie do końca. Bit depth mówi, jak dokładnie zapisujemy każdą migawkę. Szesnaście bitów daje około sześćdziesięciu pięciu tysięcy poziomów, a dwadzieścia cztery bity — ponad szesnaście milionów. Zaokrąglanie każdego poziomu zostawia mały błąd, który na bardzo cichym wyciszaniu potrafi brzmieć ziarnisto. Dither to naprawia: dodaje szept celowego, losowego szumu, więc błąd zamienia się w miękki szum zamiast trzasków. Wyciszanie piosenki do ciszy przy szesnastu bitach bez dither zostawia brzęczący ogon.
+
+Ryan: Dodawanie szumu celowo, żeby brzmiało lepiej. To albo geniusz, albo fuszerka hydraulika w wersji audio.
+
+Sonia: Szczerze? Jedno i drugie.
+
+Ryan: Dobra, surowe rzeczy. Książka nazywa to P C M.
+
+Sonia: Pulse code modulation, w skrócie P C M. To najprostsza forma cyfrowego dźwięku: zwykła lista liczb próbek, bez żadnej kompresji. Plik WAV, czyli Waveform Audio File Format, to zazwyczaj mały nagłówek owinięty wokół P C M. Minuta stereo w jakości płyty C D zajmuje około dziesięciu megabajtów.
+
+Ryan: Dziesięć megabajtów na minutę. Czyli te pliki dwadzieścia cztery bity, sto dziewięćdziesiąt dwa kiloherce muszą być ogromne. Są lepsze?
+
+Sonia: Tu trochę się irytuję. Testy odsłuchowe na ślepo mają problem ze znalezieniem różnicy powyżej czterdziestu ośmiu kiloherców, a szesnaście bitów już obejmuje większy zakres głośności, niż potrzebuje jakikolwiek salon. Artykuł Very Silly Indeed dobrze to pokazuje. Plik sto dziewięćdziesiąt dwa kiloherce głównie przechowuje ultradźwięki, których nikt nie słyszy, a potrafi nawet sprawiać kłopoty w sprzęcie odtwarzającym. Większe, a nie lepsze.
+
+Ryan: Czyli płacenie więcej to jak kupowanie większej lodówki do przechowywania powietrza.
+
+Sonia: Dokładnie. Wersje high-res zostaw do edycji, bo dają zapas na obróbkę. Do słuchania czterdzieści cztery przecinek jeden albo czterdzieści osiem kiloherców przy szesnastu bitach w zupełności wystarczy.
+
+Ryan: Dobra, ale skąd stratne formaty wiedzą, co wyrzucić? Moje uszy nie wyczują, czego brakuje.
+
+Sonia: To najsprytniejsza część. Korzystają z psychoacoustics, czyli badania tego, jak postrzegamy dźwięk. Główna idea to masking: głośny dźwięk zakrywa cichsze dźwięki bliskie w wysokości albo w czasie. Uderzenie w talerz zagłusza cichą nutę fletu tuż przed nim, więc koder po prostu nie wydaje bitów na tę nutę.
+
+Ryan: Czyli koder to dobry redaktor, który wie, czego nikt nie zauważy.
+
+Sonia: Tak, i na tym opiera się sztuczka M P three. Pełna nazwa to MPEG-1 Audio Layer three, od Moving Picture Experts Group, tej samej rodziny, którą poznaliśmy wcześniej. To był pierwszy stratny format muzyczny, który trafił wszędzie, i wciąż jest z nami.
+
+Ryan: A A A C to następca?
+
+Sonia: Advanced Audio Coding, zwykle pisane A A C. Daje lepszą jakość przy tym samym bitrate, a większość serwisów streamingowych i portali wideo z niego korzysta. Ma dwie popularne odmiany. A A C L C, czyli low complexity, to wersja codzienna. H E A A C, czyli High Efficiency A A C, dodaje sztuczkę zwaną spectral band replication, więc brzmi przyzwoicie przy bardzo niskim bitrate. Przy około sześćdziesięciu czterech kilobitach na sekundę H E A A C zwykle wyraźnie bije M P three.
+
+Ryan: A Opus? Brzmi jak drogi długopis.
+
+Sonia: Ha! Opus jest stworzony do rozmów i do małego opóźnienia. To dźwięk w WebRTC, czyli systemie Web Real-Time Communication w przeglądarce. Weź rozmowę wideo na kiepskim Wi-Fi: Opus trzyma opóźnienie małe i gaśnie łagodnie, zamiast zamrażać obraz. Radzi sobie też dobrze z muzyką, więc jeden kodek obejmuje prawie wszystko.
+
+Ryan: Teraz pudełko. Ludzie mówią: to plik M P four. Czyli kodek jest w środku pudełka?
+
+Sonia: Tak, to kluczowa idea. Codec to przepis na kompresję dźwięku lub wideo. Container to pudełko, które trzyma strumienie, czasowanie i etykiety. M P four to codzienny container, z którego korzysta większość telefonów i stron. Matroska, widoczna jako M K V, to otwarte, elastyczne pudełko na prawie wszystko, więc spotkasz je przy zgrywaniu filmów z kilkoma ścieżkami napisów. T S, czyli transport stream, to wytrzymały typ, zbudowany tak, by przetrwać zgubione pakiety, więc znajdziesz go w telewizji na żywo i w satelitach.
+
+Ryan: A faststart? Brzmi jak napój.
+
+Sonia: Ha! Faststart przenosi indeks pliku M P four na początek, więc odtwarzacz wie, gdzie co jest, zanim pobieranie się skończy. Wideo wgrane z faststart rusza na stronie prawie od razu, zamiast kazać widzom czekać. F F mpeg zrobi to jedną opcją.
+
+Ryan: Dobra, streaming. Jak wideo nie zacina się za każdym razem, gdy Wi-Fi kichnie?
+
+Sonia: Są dwa główne podejścia. Progressive download ściąga jeden plik od początku do końca, jak napełnianie wiadra wężem. Jak strumień spadnie, czekasz. Adaptive bitrate jest sprytniejszy: wideo jest cięte na krótkie segmenty, każdy zakodowany w kilku jakościach. Odtwarzacz mierzy twoją prędkość i wybiera jakość kolejnego segmentu.
+
+Ryan: Czyli wiadro zmienia rozmiar w zależności od ciśnienia wody.
+
+Sonia: Dobre! Te jakości tworzą bitrate ladder: może szczebel ten eighty p, szczebel seven twenty p, szczebel four eighty p i malutki na tunel w pociągu. Każdy segment powinien zaczynać się na granicy G O P, czyli group of pictures, żeby odtwarzacz mógł czysto przełączać jakość.
+
+Ryan: A nazwy? Ciągle widzę H L S.
+
+Sonia: H L S, czyli HTTP Live Streaming, pochodzi od Apple. H T T P, czyli Hypertext Transfer Protocol, to zwykły sposób dostarczania stron, a H L S opiera się na playlistach z rozszerzeniem kropka m three u eight. Playlista wymienia segmenty dla każdej jakości, a odtwarzacz pobiera je po kolei. Twój telefon ściąga główną playlistę, a potem playlistę wariantu dla wybranej jakości.
+
+Ryan: A DASH?
+
+Sonia: DASH, czyli Dynamic Adaptive Streaming over HTTP, to otwarty standard, który robi to samo, ale z plikiem manifest. Dwie rodziny, ta sama idea. Wiele serwisów pakuje jedno wideo pod oba.
+
+Ryan: Teraz ustawienia. C B R pojawia się w każdym menu.
+
+Sonia: C B R, czyli constant bitrate, celuje w tyle samo bitów na sekundę. Przydaje się w transmisjach na żywo, gdzie łącze jest stałe. V B R, czyli variable bitrate, wydaje więcej na zajęte sceny, a mniej na spokojne. Gadająca głowa dostaje mało bitów, pościg samochodów dostaje dużo, i jakość trzyma się równiej.
+
+Ryan: A C R F?
+
+Sonia: C R F, czyli constant rate factor, to pokrętło jakości w x two six four, najpopularniejszym koderze H two six four. Wybierasz liczbę, a koder dąży do równej jakości obrazu, a nie do stałego bitrate. Domyślna wartość to dwadzieścia trzy. Im niżej, tym lepiej i tym większy plik, a osiemnaście często wygląda prawie idealnie.
+
+Ryan: Czyli to nie limit prędkości. To jak ostrożny kierowca.
+
+Sonia: Uwielbiam to. Jest też two-pass, gdzie koder czyta wideo raz, żeby zaplanować bity, a potem koduje naprawdę. I są presets, takie jak slow albo fast, które wymieniają czas kodowania na kompresję. Wolny preset często robi plik zauważalnie mniejszym przy tej samej jakości, ale trwa to dużo dłużej.
+
+Ryan: To wszystko siedzi w F F mpeg, prawda?
+
+Sonia: Tak. F F mpeg to szwajcarski scyzoryk narzędzi do multimediów. Większość poradników o H two six four i A A C to po prostu polecenia F F mpeg z różnymi opcjami. Jedno polecenie zamieni wideo z telefonu w plik H two six four i A A C w pudełku M P four, z włączonym faststart.
+
+Ryan: Dużo liter. Chyba potrzebuję drzemki i przekąski.
+
+Sonia: Czas na powtórkę skrótów.
+
+Ryan: sampling: regularne migawki dźwięku.
+
+Sonia: sample rate: liczba migawek na sekundę.
+
+Ryan: Nyquist: próbkuj z dwukrotnością najwyższej częstotliwości.
+
+Sonia: bit depth: precyzja każdej migawki.
+
+Ryan: dither: celowy szum, który ukrywa błędy zaokrągleń.
+
+Sonia: P C M, pulse code modulation: surowy, nieskompresowany dźwięk.
+
+Ryan: WAV: opakowanie, zwykle wokół P C M.
+
+Sonia: psychoacoustics: nauka o tym, jak słyszymy.
+
+Ryan: masking: głośne dźwięki zasłaniają ciche sąsiednie.
+
+Sonia: M P three, MPEG-1 Audio Layer three: klasyczny stratny format muzyczny.
+
+Ryan: A A C, Advanced Audio Coding: następca.
+
+Sonia: H E A A C, High Efficiency A A C: A A C przy niskim bitrate.
+
+Ryan: Opus: dźwięk o małym opóźnieniu do rozmów.
+
+Sonia: container: pudełko trzymające strumienie.
+
+Ryan: M P four: codzienny container.
+
+Sonia: M K V, Matroska: otwarte i elastyczne.
+
+Ryan: T S, transport stream: wytrzymały, do telewizji na żywo.
+
+Sonia: faststart: indeks na początku, szybsze odtwarzanie.
+
+Ryan: progressive download: jeden plik, od początku do końca.
+
+Sonia: adaptive bitrate: jakość zmienia się w zależności od segmentu.
+
+Ryan: H L S, HTTP Live Streaming: oparty na playlistach, od Apple.
+
+Sonia: DASH, Dynamic Adaptive Streaming over HTTP: otwarty kuzyn.
+
+Ryan: segment: krótki fragment wideo.
+
+Sonia: bitrate ladder: stos jakości.
+
+Ryan: G O P, group of pictures: czyste miejsce startu segmentów.
+
+Sonia: C B R, constant bitrate: te same bity co sekundę.
+
+Ryan: V B R, variable bitrate: więcej bitów na zajęte sceny.
+
+Sonia: C R F, constant rate factor: pokrętło jakości, im niżej, tym lepiej.
+
+Ryan: two-pass: czytaj dwa razy, potem planuj bity.
+
+Sonia: presets: kompromis między szybkością a kompresją.
+
+Ryan: F F mpeg: narzędzie linii poleceń za tym wszystkim.
+
+Ryan: To koniec serii: osiem odcinków o kodekach, kontenerach i strumieniach. Dzięki za słuchanie i idźcie przeczytać te rozdziały.
+
+Sonia: Dzięki za słuchanie, trzymajcie bitrate w rozsądnych granicach i miłego kodowania!

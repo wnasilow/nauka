@@ -1,0 +1,58 @@
+C++ Talk po polsku – 6: Templates, concepts i lambdy
+Do lektury: chapters 7 and 8 of A Tour of C++ (Templates, Concepts and Generic Programming) and chapter 12 of Professional C++ (Writing Generic Code with Templates)
+
+Ryan: Cześć i witajcie w C plus plus Talk po polsku, odcinek szósty z ośmiu. Jestem Ryan i zadaję pytania, o które wy baliście się zapytać.
+Sonia: A ja jestem Sonia i na nie odpowiadam. Ostatnio omawialiśmy pamięć i smart pointers, na przykład unique pointer, który jest właścicielem zasobu i sam po sobie sprząta, gdy wychodzi poza zakres.
+Ryan: Dokładnie, a ja w końcu przestałem przeciekać pamięć w swoich projektach pobocznych. Dzisiejszy temat to templates, concepts i lambdas, co brzmi jak menu w eleganckiej restauracji.
+Sonia: Nie jest to daleko od prawdy. Ten odcinek idzie równolegle z rozdziałami siódmym i ósmym z książki A Tour of C plus plus oraz z rozdziałem dwunastym z Professional C plus plus. Czytajcie je razem z nami, a nie zamiast nas. Chcemy dać wam intuicję i słownictwo, żeby strony książki wydały się przyjaźniejsze.
+Ryan: Zacznijmy od templates. Czym jest template, po ludzku?
+Sonia: Wyobraź sobie template jako przepis z pustym miejscem na składnik. Piszesz przepis raz, a w pustym miejscu może być dowolny typ. W kodzie piszesz słowo template, potem typename T, a potem zwykłą funkcję. Funkcja max napisana w ten sposób działa dla liczb całkowitych, dla double i dla stringów, a wszystko z jednego kawałka kodu.
+Ryan: Czyli piszę przepis raz, a kompilator gotuje.
+Sonia: Dokładnie. To jest function template. Class template robi to samo dla całych klas, na przykład standardowy vector, który może przechowywać liczby, stringi albo cokolwiek innego.
+Ryan: Kiedy następuje gotowanie? Czy mój program zwalnia?
+Sonia: Gotowanie odbywa się w czasie kompilacji, kiedy program jest budowany, a nie wtedy, gdy działa. Nazywa się to instantiation. Jeśli wywołasz max dla liczb całkowitych i dla double, kompilator wygeneruje dwie osobne wersje. W czasie działania nie dzieje się nic dodatkowego.
+Ryan: Czyli to foremka do ciastek. Ten sam kształt, a za każdym razem inne ciasto.
+Sonia: Uwielbiam to. Główna idea za tym wszystkim to generic programming, czyli pisanie algorytmów i kontenerów raz, tak żeby działały dla wielu typów. Standardowa biblioteka szablonów, czyli S T L, jest zbudowana dokładnie w ten sposób.
+Ryan: Czy nadal muszę za każdym razem wypisywać typ, kiedy tworzę wektor?
+Sonia: Już nie. C T A D, czyli class template argument deduction, pojawiło się w C plus plus siedemnaście. Na przykład możesz napisać standard pair z argumentami jeden i dwa przecinek pięć, a kompilator sam ustali, że typy to int i double.
+Ryan: To jak kelner, który już wie, co zamówiłeś.
+Sonia: Ha, ładnie. Szablony mają jednak wadę. Ich błędy kiedyś były ogromne.
+Ryan: Te komunikaty o błędach wyglądają jak powieść napisana przez robota. Strony i strony, a prawdziwy problem jest gdzieś w środku.
+Sonia: Właśnie. Przed C plus plus dwadzieścia narzekanie pojawiało się głęboko wewnątrz szablonu. Concepts to naprawiają. Concept to nazwana reguła o typie, na przykład Number, czyli typ, który obsługuje dodawanie i porównania. Klauzula requires mówi, jakiego concept potrzebuje szablon. Przekażesz string do funkcji, która wymaga Number, a błąd wskaże dokładnie twoje wywołanie, w jednym zdaniu.
+Ryan: Czyli to bouncer, który sprawdza listę gości, zanim impreza się zacznie.
+Sonia: Idealnie. Dostajesz czytelniejsze komunikaty, a twój kod mówi wprost, czego oczekuje.
+Ryan: A przed concepts, jak ludzie ograniczali szablony?
+Sonia: Trikiem o nazwie S F I N A E, którą można wymawiać sfinae. Oznacza ona substitution failure is not an error. Gdy kompilator próbuje wersji szablonu i podstawienie się nie udaje, po cichu odrzuca tę wersję zamiast się zatrzymać. Na przykład ludzie używali enable if, żeby funkcja była dostępna tylko dla typów całkowitych. Działa, ale jest trudna do czytania, dlatego concepts to dziś nowoczesny sposób.
+Ryan: Czyli stara metoda to ukrywanie klamki i liczenie na to, że nikt nie zauważy.
+Sonia: Trochę tak. Dalej mamy variadic templates, czyli szablony przyjmujące dowolną liczbę argumentów. Funkcja print może przyjąć jedną wartość albo pięć wartości różnych typów, dzięki elipsie w deklaracji.
+Ryan: Pięć wartości różnych typów w jednej funkcji? Brzmi jak magiczna torba na zakupy.
+Sonia: Dobra analogia. Potem przychodzi fold expression, które stosuje jeden operator do wszystkich tych argumentów w jednej linijce. Na przykład fold może zsumować wszystkie przekazane argumenty bez ręcznej pętli.
+Ryan: Fajnie. Teraz lambdy. Ale najpierw: czym jest function object?
+Sonia: Function object, często nazywany functor, to klasa, którą możesz wywołać jak funkcję, bo definiuje operator wywołania. Weźmy klasę Multiplier, która przechowuje współczynnik trzy. Tworzysz obiekt, wywołujesz go z liczbą, a zwraca ta liczbę razy trzy.
+Ryan: Czyli to funkcja z pamięcią.
+Sonia: Dokładnie, może przechowywać stan. Lambda to skrót do tego. Lambda to mała, bezimienna funkcja, którą piszesz dokładnie tam, gdzie jest potrzebna. Na przykład możesz posortować nazwy według długości, przekazując lambdę, która porównuje dwa stringi.
+Ryan: Dobra, ale co oznaczają te kwadratowe nawiasy na początku?
+Sonia: To capture list, która mówi, co lambda może zobaczyć z zewnątrz. Capture by value kopiuje zmienną w tym momencie. Capture by reference, oznaczone ampersand, patrzy na oryginał. Na przykład jeśli zmienna count ma wartość jeden i złapiesz ją przez wartość, a potem zmienisz count na pięć, lambda nadal widzi jeden. Przechwycenie przez referencję zobaczy pięć.
+Ryan: Czyli przechwycenie przez wartość to zdjęcie, a przez referencję to transmisja na żywo.
+Sonia: Ukradnę to sobie. Ostatnia rzecz: parametry auto. Od C plus plus czternaście lambda może przyjąć parametr auto, przez co staje się generyczna. Na przykład lambda z parametrem auto, która zwraca wynik pomnożony przez dwa, działa dla liczb całkowitych i dla double.
+Ryan: Czyli jedna lambda obsługuje oba przypadki i nie muszę pisać jej dwa razy.
+Sonia: Dokładnie. Pora na podsumowanie skrótów.
+Ryan: Template. Przepis z pustym miejscem na typ, wypełniany w czasie kompilacji.
+Sonia: Function template, szablon dla pojedynczej funkcji, na przykład max.
+Ryan: Class template, szablon dla całych klas, na przykład standardowy vector.
+Sonia: Instantiation, czyli kompilator generuje wersję dla każdego użytego typu.
+Ryan: Generic programming, czyli pisanie kodu raz, tak żeby działał dla wielu typów.
+Sonia: C T A D, czyli class template argument deduction, pozwala kompilatorowi samodzielnie wyznaczyć typy.
+Ryan: Concepts, nazwane reguły opisujące, co typ musi obsługiwać.
+Sonia: Requires clause, linijka, która mówi, jakiego concept potrzebuje szablon.
+Ryan: S F I N A E, czyli substitution failure is not an error, wymawiane sfinae. To stary sposób ograniczania szablonów.
+Sonia: Variadic template, szablon przyjmujący dowolną liczbę argumentów.
+Ryan: Fold expression, jeden operator zastosowany do wszystkich argumentów w jednej linijce.
+Sonia: Function object, klasa, którą wywołujesz jak funkcję, bo ma operator wywołania.
+Ryan: Lambda, mała, bezimienna funkcja napisana dokładnie tam, gdzie jest potrzebna.
+Sonia: Capture by value, kopia zrobiona w tym momencie.
+Ryan: Capture by reference, żywy podgląd oryginalnej zmiennej.
+Sonia: Auto parameter, wejście lambdy, którego typ kompilator wylicza sam.
+Ryan: S T L, czyli Standard Template Library, wbudowany zbiór generycznych przepisów.
+Sonia: Następnym razem odcinek siódmy: The Standard Library: Strings, I O, Containers, Algorithms and Ranges.
+Ryan: Przynieście kawę i do zobaczenia!

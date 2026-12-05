@@ -1,0 +1,122 @@
+Codec Talk po polsku – 4: Bloki, transformata i kwantyzacja
+Do lektury: "A generic codec", steps 1 to 4 (partitioning, predictions, transform, quantization) from Moreira's Hands-On Introduction; section 3.4 and chapter 7 (transform and coding) of Richardson
+
+Ryan: Cześć i witajcie w Codec Talk po polsku, odcinek czwarty. Jestem Ryan, a jak zawsze towarzyszy mi Sonia, nasza domowa ekspertka od codec. Ostatnio omówiliśmy klatki I frame, P frame i B frame, czyli to, jak wideo przewiduje ruch na podstawie innych klatek. I frame są samodzielne, P frame są przewidywane na podstawie wcześniejszych klatek, a B frame patrzą w obie strony. Dziś zajrzymy do środka jednej, pojedynczej klatki i zobaczymy, co tam się dzieje.
+
+Sonia: Cześć wszystkim, miło być z wami. Jeśli macie otwartą lekturę, ten odcinek pasuje do rozdziału „A generic codec” z książki Moreira's Hands-On Introduction, kroków od pierwszego do czwartego: partitioning, predictions, transform i quantization. Pasuje też do punktu trzeciego-czwartego w książce Richardsona i do rozdziału siódmego. Nie będziecie potrzebować wszystkich szczegółów. Trzymamy się intuicji i słownictwa, a to powinno ułatwić czytanie tych rozdziałów.
+
+Ryan: Czyli bez ciężkiej matematyki. Zacznijmy od kroku pierwszego, picture partitioning. Co to właściwie znaczy?
+
+Sonia: Picture partitioning to pocięcie obrazu na mniejsze bloki, zanim zrobimy cokolwiek sprytnego. Wyobraź sobie układanie płytek w kuchni. Nikt nie kładzie jednej wielkiej płyty na całą podłogę. Pracuje się kwadratowymi płytkami, jedną po drugiej, i każda dostaje swoje traktowanie.
+
+Ryan: Czyli klatka to w sumie duża podłoga z płytek. Jak duże są te płytki?
+
+Sonia: W H two six four, znanym też jako MPEG cztery, część dziesiąta, albo A V C, czyli advanced video coding, podstawową płytką jest macroblock, szesnaście na szesnaście pixels. Każdy obejmuje szesnaście na szesnaście wartości jasności, plus mniejsze kawałki kolorów, które w popularnym formacie four two zero mają ćwiartkę tego rozmiaru. Klatka w formacie ten eighty p to siatka makrobloków, około stu dwudziestu w poziomie.
+
+Ryan: Szesnaście na szesnaście. Czyli makroblok to pizza pocięta na równe kawałki, wszystkie tego samego rozmiaru, żeby łatwo je było obsłużyć.
+
+Sonia: Pizza się broni, pozwolę sobie na to. W H two six four kawałki zawsze mają ten sam rozmiar, co upraszcza decoder. Nowszy standard jest bardziej elastyczny.
+
+Ryan: Czyli ten nowszy standard to High Efficiency Video Coding, czyli H E V C, tak? Słyszałem, że używa większych bloków.
+
+Sonia: Tak. Jego podstawową jednostką jest C T U, czyli coding tree unit, które może mieć aż sześćdziesiąt cztery na sześćdziesiąt cztery. Sprytna część to quadtree splitting. Zaczynasz od całego C T U i decydujesz, czy podzielić je na cztery równe ćwiartki. Jeśli ćwiartka dalej jest zajęta, dzielisz ją ponownie, i znowu, aż do małych bloków tam, gdzie to ma znaczenie. Gładkie niebo zostaje duże, a twarz pełna drobnych szczegółów zostaje pocięta drobno.
+
+Ryan: Czyli jak składanie kartki na ćwiartki i cięcie tylko tam, gdzie obraz jest zagmatwany. Albo jak zbliżenie na brudne miejsca zdjęcia.
+
+Sonia: Dokładnie. Quad to cztery, a każdy podział daje cztery potomne bloki. Każdy blok w drzewie to albo ostateczny leaf, albo dalej się dzieli. Encoder wybiera układ, który kosztuje najmniej bitów przy potrzebnej jakości.
+
+Ryan: Krok drugi, czyli predictions, omawialiśmy ostatnio, więc przeskoczmy do kroku trzeciego, transform. Brzmi groźnie.
+
+Sonia: Brzmi strasznie, ale idea jest przyjazna. Transform to D C T, czyli discrete cosine transform. Bierze blok pikseli i przepisuje go na częstotliwości. Wyobraź sobie muzyczny equalizer. Piosenka to jeden dźwięk, ale korektor pokazuje osobno poziomy basów, średnich i wysokich. D C T robi to samo dla bloku obrazu. Powolne, gładkie zmiany trafiają do niskich częstotliwości, a ostre detale do wysokich.
+
+Ryan: Czyli zwykły blok byłby bardzo łatwy do opisania.
+
+Sonia: Tak. Całkowicie szary blok cztery na cztery zamienia się w jedną sensowną liczbę. Blok w paski zamienia się w garstkę liczb opisujących ten wzór. Większość energii ląduje w kilku wartościach i to jest cała sztuczka.
+
+Ryan: Te wartości mają swoją nazwę, prawda? Coefficients?
+
+Sonia: Tak. Każdy coefficient mówi, jak mocno jeden konkretny wzór występuje w bloku. Dwa z nich mają specjalne nazwy. Pierwszy to współczynnik D C, skrót od direct current, pojęcia zapożyczonego z elektroniki. To w zasadzie średnia jasność bloku. Reszta to współczynniki A C, od alternating current, i one niosą detale. Na przykład w bloku w paski liczba D C mówi, jak jasny jest blok w całości, a liczby A C opisują, jak te paski falują.
+
+Ryan: A standard używa samego D C T?
+
+Sonia: Prawie. Prawdziwa D C T używa niechlujnych liczb dziesiętnych, a różne dekodery mogłyby je zaokrąglać inaczej, więc błędy z czasem by się rozjechały. Dlatego H two six four używa integer transform, czyli przybliżenia zbudowanego tylko z liczb całkowitych i prostych przesunięć bitowych. Działa na blokach cztery na cztery, a w profilach High także na blokach osiem na osiem. Ponieważ arytmetyka jest dokładna, każdy dekoder dostaje tę samą odpowiedź.
+
+Ryan: Czyli kuzyn D C T, zbudowany na liczbach całkowitych, żeby nikt nie odjechał.
+
+Sonia: Ładnie ujęte. Teraz kluczowy krok, czyli quantization. To jedyne miejsce, w którym naprawdę coś wyrzucamy.
+
+Ryan: Czyli tu obraz się pogarsza?
+
+Sonia: Tak. Quantization to dzielenie każdego współczynnika przez rozmiar kroku, a potem zaokrąglenie. Pomyśl o zaokrąglaniu cen do pełnych dziesiątek. Gubisz dokładne grosze, ale liczba jest prostsza i tańsza w zapisie. Dekoder mnoży z powrotem, a grosze przepadły na zawsze.
+
+Ryan: Pokaż mi liczby, jestem programistą, potrzebuję liczb.
+
+Sonia: Dobrze. Załóżmy, że rozmiar kroku to dwanaście. Dwadzieścia pięć podzielone przez dwanaście to około dwa, więc po zaokrągleniu i pomnożeniu z powrotem dostajesz dwadzieścia cztery. Pięć podzielone przez dwanaście zaokrągla się do zera, więc ta wartość znika całkowicie. Po quantization większość bloku to zera, a zera są dokładnie tym, co lubią kolejne kroki.
+
+Ryan: Czyli oszczędności biorą się tam, gdzie zera się piętrzą.
+
+Sonia: Dokładnie. Duży krok, więcej zer, mniejszy plik, rozmazany obraz. Mały krok, wierniejszy obraz, większy plik. To napięcie jest sercem każdego kodeka.
+
+Ryan: A kto wybiera rozmiar kroku?
+
+Sonia: Encoder, używając Q P, czyli quantization parameter. W H two six four przyjmuje wartości od zera do pięćdziesięciu jeden. Sztuczka polega na tym, że każdy przyrost o sześć mniej więcej podwaja krok. Czyli przejście z Q P dwanaście do Q P osiemnaście zmienia krok z około dwóch i pół do około pięciu. Q P trzydzieści daje krok około dwudziestu. Myśl o Q P jak o pokrętle gruboziarnistości: wyższa wartość to grubsza siatka, mniejszy plik i bardziej chropowaty obraz.
+
+Ryan: Pokrętło gruboziarnistości siatki. Jasne.
+
+Sonia: Po quantization mamy blok pełen zer z kilkoma liczbami. Następnie zigzag scan. Czytasz współczynniki, zaczynając od lewego górnego rogu, gdzie leży wartość D C, i idziesz po przekątnej, zygzakiem, w stronę prawego dolnego rogu. Niezerowe liczby skupiają się na początku, więc zera piętrzą się na końcu. Długi ogon zer łatwo zapisać.
+
+Ryan: Czyli to jak czytanie ścieżki węża po siatce, a ogon kończy się niczym.
+
+Sonia: Ha, to mi się podoba. Ten uporządkowany spis to właśnie to, co będziemy ściskać w następnym odcinku.
+
+Ryan: A teraz zła wiadomość, którą na pewno widziałem w streamowanym wideo. Kwadratowe łaty, widoczna siatka. Skąd to się bierze?
+
+Sonia: To są blocking artifacts. Każdy blok przechodzi quantization osobno, więc błędy zaokrągleń na krawędziach do siebie nie pasują. Dwa sąsiednie bloki kończą się lekko różne, a oko wyłapuje szew, jak mozaikę z fugą, która jest za ciemna.
+
+Ryan: Czyli lekarstwem jest wygładzanie szwów?
+
+Sonia: Tak, przez deblocking filter. Nazywa się też in-loop filter, bo działa wewnątrz pętli kodowania. Encoder i decoder oba go uruchamiają, a wygładzona klatka staje się referencją dla kolejnych klatek. Jest jednak ostrożny. Nie rozmywa prawdziwych krawędzi, jak kontur ramienia na ciemnej ścianie, bo te krawędzie mają być ostre.
+
+Ryan: Czyli to jak szlifierka, która usuwa szwy z patchworkowej kołdry, ale zostawia prawdziwe linie ściegu w spokoju.
+
+Sonia: To biorę. Nudne szwy znikają, prawdziwe linie zostają.
+
+Ryan: Dobra, to cały odcinek. Coś jeszcze?
+
+Sonia: Czas na powtórkę skrótów.
+
+Ryan: Picture partitioning. Pocięcie klatki na bloki, zanim zaczniemy prawdziwą pracę.
+
+Sonia: Macroblock. Szesnaście na szesnaście pixels w H two six four.
+
+Ryan: C T U, czyli coding tree unit. Blok do sześćdziesiąt cztery na sześćdziesiąt cztery w H E V C.
+
+Sonia: Quadtree splitting. Każdy blok dzieli się na cztery ćwiartki, tylko tam, gdzie trzeba.
+
+Ryan: D C T, czyli discrete cosine transform. Zamienia piksele na częstotliwości.
+
+Sonia: Integer transform. Wersja na liczbach całkowitych, używana w H two six four.
+
+Ryan: Coefficient. Liczba pokazująca, jak mocny jest jeden wzór w bloku.
+
+Sonia: D C, czyli direct current. Średnia jasność bloku.
+
+Ryan: A C, czyli alternating current. Współczynniki, które niosą detale.
+
+Sonia: Quantization. Dzielenie przez krok i zaokrąglanie. Tu następuje strata.
+
+Ryan: Q P, czyli quantization parameter. Od zera do pięćdziesięciu jeden w H two six four, a przyrost o sześć mniej więcej podwaja krok.
+
+Sonia: Zigzag scan. Czyta współczynniki po przekątnej, żeby zera zebrały się na końcu.
+
+Ryan: Blocking artifacts. Widoczne szwy siatki z kwantyzacji blok po bloku.
+
+Sonia: Deblocking filter. In-loop filter, który wygładza te szwy.
+
+Ryan: H E V C, czyli High Efficiency Video Coding. Nowszy standard z większymi blokami.
+
+Sonia: A V C, czyli advanced video coding. Inna nazwa H two six four.
+
+Ryan: To tyle na odcinek czwarty. Następnym razem zajmiemy się Entropy Coding: Squeezing the Bits.
+
+Sonia: Do usłyszenia, a przynoście pytania. Razem ściśniemy te bity.

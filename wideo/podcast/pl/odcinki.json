@@ -1,0 +1,74 @@
+[
+{
+"n": 1,
+"tytul": "Piksele, klatki i kolor",
+"rozdz": "\"A Digital Media Primer for Geeks\" (Video Vegetables) and \"Basic terminology\" plus \"Colors, Luminance and our eyes\" from Leandro Moreira's Hands-On Introduction in the Codecs for Programmers reading path; chapter 2 of Richardson's H.264 book (Video formats and quality)",
+"plik": "odc/codec-talk-pl-01.mp3",
+"tekst": "tekst/codec-talk-pl-01.txt",
+"sek": 1054,
+"bajty": 8432642
+},
+{
+"n": 2,
+"tytul": "Po co kompresja? Kodeki, kontenery i jakość",
+"rozdz": "\"Redundancy removal\" and \"How does a video codec work? What? Why? How?\" from Leandro Moreira's Hands-On Introduction; chapters 1 and 2 (section 2.6, Quality) of Richardson's H.264 book",
+"plik": "odc/codec-talk-pl-02.mp3",
+"tekst": "tekst/codec-talk-pl-02.txt",
+"sek": 962,
+"bajty": 7695957
+},
+{
+"n": 3,
+"tytul": "Klatki I, P i B: przewidywanie ruchu",
+"rozdz": "\"Frame types\", \"Temporal redundancy\" and \"Spatial redundancy\" from Moreira's Hands-On Introduction, plus \"H.264 Is Magic\" by Sid Bala; chapter 3 (prediction model) and chapter 6 (H.264 prediction) of Richardson",
+"plik": "odc/codec-talk-pl-03.mp3",
+"tekst": "tekst/codec-talk-pl-03.txt",
+"sek": 956,
+"bajty": 7652365
+},
+{
+"n": 4,
+"tytul": "Bloki, transformata i kwantyzacja",
+"rozdz": "\"A generic codec\", steps 1 to 4 (partitioning, predictions, transform, quantization) from Moreira's Hands-On Introduction; section 3.4 and chapter 7 (transform and coding) of Richardson",
+"plik": "odc/codec-talk-pl-04.mp3",
+"tekst": "tekst/codec-talk-pl-04.txt",
+"sek": 966,
+"bajty": 7724748
+},
+{
+"n": 5,
+"tytul": "Kodowanie entropijne: wyciskanie bitów",
+"rozdz": "\"5th step, entropy coding\" from Moreira's Hands-On Introduction; section 3.5 and the CAVLC and CABAC part of chapter 7 of Richardson",
+"plik": "odc/codec-talk-pl-05.mp3",
+"tekst": "tekst/codec-talk-pl-05.txt",
+"sek": 770,
+"bajty": 6163979
+},
+{
+"n": 6,
+"tytul": "Wnętrze H.264: NAL, slice'y i profile",
+"rozdz": "\"6th step, bitstream format\" from Moreira's Hands-On Introduction; chapters 4 and 5 (What is H.264, H.264 syntax) and chapter 8 (transport) of Richardson",
+"plik": "odc/codec-talk-pl-06.mp3",
+"tekst": "tekst/codec-talk-pl-06.txt",
+"sek": 1117,
+"bajty": 8935893
+},
+{
+"n": 7,
+"tytul": "Drzewo genealogiczne kodeków",
+"rozdz": "\"History\" and \"How does H.265 achieve a better compression ratio than H.264?\" from Moreira's Hands-On Introduction; chapters 1, 9 and 10 (performance, extensions) of Richardson",
+"plik": "odc/codec-talk-pl-07.mp3",
+"tekst": "tekst/codec-talk-pl-07.txt",
+"sek": 1067,
+"bajty": 8535550
+},
+{
+"n": 8,
+"tytul": "Dźwięk, streaming i ustawienia",
+"rozdz": "\"Raw (Digital Audio) Meat\" and \"Containers\" from the Digital Media Primer, \"Digital Show and Tell\", \"24/192 Music Downloads Are Very Silly Indeed\", the Opus overview, \"Online streaming\" from Moreira, \"How Video Works\" by Mux, and the FFmpeg H.264 and AAC encoding guides",
+"plik": "odc/codec-talk-pl-08.mp3",
+"tekst": "tekst/codec-talk-pl-08.txt",
+"sek": 1202,
+"bajty": 9615366
+}
+]
