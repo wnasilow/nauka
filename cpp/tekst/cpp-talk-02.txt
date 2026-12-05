@@ -1,0 +1,124 @@
+C++ Talk – nowoczesne C++ – episode 2: Modularity and Error Handling
+Companion to: chapters 3 and 4 of A Tour of C++ (Modularity, Error Handling) and chapter 11 of Professional C++ (Modules, Header Files, and Miscellaneous Topics)
+
+Ryan: Hello and welcome back to C plus plus Talk. I'm Ryan, the one who asks the questions everyone else is too polite to ask.
+
+Sonia: And I'm Sonia, and I'm happy to be here. This is episode two of eight. Last time we talked about types, values and U B, undefined behaviour, the part where the compiler shrugs and anything can happen.
+
+Ryan: That still gives me nightmares. So what's on the menu today?
+
+Sonia: Two big themes. Modularity, which is how you split a program into pieces that fit together, and error handling, which is what you do when something goes wrong. Today's reading goes with chapters three and four of A Tour of C plus plus, and chapter eleven of Professional C plus plus. The Tour is short and quick, and Professional is the longer reference. Read them alongside this episode, not instead of it.
+
+Ryan: So we're the appetiser and the books are the main course.
+
+Sonia: Good way to put it. Let's start with two words that sound alike but mean different things: declaration and definition.
+
+Ryan: They really do sound alike. Which is which?
+
+Sonia: A declaration says that a thing exists and tells you its type. Think of a sign on a door: there is a room here, it's called add, and it takes two integers and gives back an integer. A definition actually builds the room. It's the function body, the real code that does the adding.
+
+Ryan: So the sign is the promise, and the building is the delivery.
+
+Sonia: Lovely. You can declare something many times, but you should define it exactly once. That's where the rule comes in, and we'll get there.
+
+Ryan: Okay, where do declarations usually live?
+
+Sonia: In header files. A header is a bit like a table of contents for a chunk of code. Its name often ends in dot h, and it lists what your code offers to the outside world. That list is a kind of A P I, application programming interface, which just means the set of things other code is allowed to use.
+
+Ryan: So how does another file read this table of contents?
+
+Sonia: With hash include, followed by the header name. That's a preprocessor command. The preprocessor is a little helper that runs before the real compiler, and all it really does is paste the header's text into your file. Nothing clever. Just copy and paste.
+
+Ryan: Copy and paste sounds dangerous.
+
+Sonia: It can be! Which brings us to the O D R, short for one definition rule. It says every function and object must have exactly one definition in the whole program. Here's a common trap. Say you put a full function body in a header, and two source files both include that header. Now you have two copies of the same function, and the linker, the step that glues everything together, complains loudly.
+
+Ryan: So headers should hold the signs, not the buildings.
+
+Sonia: Mostly, yes. There are exceptions the books explain, like short inline functions and small templates, but that's the healthy habit. Keep the headers light.
+
+Ryan: Okay, what about namespaces? They sound like a filing cabinet.
+
+Sonia: That's a fair picture. Think of them as surnames for your names. You might have two people called Anna, but Anna Smith and Anna Jones are clearly different people. Say you have a namespace called geometry with an area function, and another called graphics with its own area function. You write geometry, double colon, area, and the two never clash.
+
+Ryan: That's handy. Now the newer stuff. I keep hearing about modules.
+
+Sonia: Modules arrived in C plus plus twenty. Instead of pasting text with hash include, you write import. A module says what it exports, meaning what outsiders are allowed to see, and everything else stays private. So a geometry module exports area, and another file says import geometry and gets only that.
+
+Ryan: Why bother? Hash include has worked fine for decades.
+
+Sonia: Two reasons. First, cleaner boundaries. A helper macro defined in one header can't accidentally leak into the code of a file that never asked for it. Second, build speed. With headers, the compiler re-reads the same text again and again for every source file. Modules are processed once and reused, so big projects can build much faster, sometimes seconds instead of minutes.
+
+Ryan: Seconds instead of minutes, I'll take that over a cup of coffee any day. And C plus plus twenty three?
+
+Sonia: C plus plus twenty three gave us import standard. One line, and you get the whole standard library, instead of a long list of hash includes at the top of every file.
+
+Ryan: Import standard. That sounds like a magic spell.
+
+Sonia: Less magic, more convenience. Now, error handling. The classic tool is the exception. You throw an error when something goes wrong, and somewhere higher up you catch it. A try block marks the code you want to watch. Say you open a settings file that doesn't exist. You throw an error from inside the try block, and the catch block says, right, print a friendly message and carry on.
+
+Ryan: So throw is like pulling a fire alarm, and catch is the person who hears it.
+
+Sonia: I love that. And the alarm travels up through the calls until someone catches it. If nobody does, the program stops. That's why exceptions are for truly unexpected problems, not for everyday things like a user typing a wrong word.
+
+Ryan: What about noexcept? That one looks like a dare.
+
+Sonia: It's a promise. You're telling the compiler this function will never throw. It can then optimize a little more, and if it throws anyway, the program stops immediately. Think of a sign on a shop that says no alarms here. It's great for small, simple functions, like a getter that just returns a number.
+
+Ryan: Now invariants. That sounds like a fancy word for a parking ticket.
+
+Sonia: Ha, not quite. An invariant is a rule that must always be true about an object. A bank account's balance is never negative, for example. Good code keeps its invariants even when things go wrong. The tricky bit is that an exception can jump out halfway through an operation and leave the object broken, so you have to be careful.
+
+Ryan: How do you check that a rule really holds?
+
+Sonia: Two tools. Static assert runs at compile time. If you say static assert that a type is at least four bytes big, and it isn't, the build fails before the program ever runs. Plain assert runs while the program is running. It checks things like assert that an index is less than the size of the list. The catch is that plain assert can be switched off in release builds, so don't rely on it for anything users might trigger.
+
+Ryan: So static is checking before the show, and assert is checking during the show.
+
+Sonia: That's it. Sometimes you don't throw at all. Older code returns an error code, a number that says what went wrong. It works, but it's very easy to forget to check the number.
+
+Ryan: Forgetting things is basically my superpower. What's the modern way?
+
+Sonia: Two options. Standard optional can hold a value or nothing. Say you look up a user by name, and that user might not exist. You return an optional user. Empty means not found, which is clearer than a magic number. Then C plus plus twenty three adds standard expected, which holds either a value or an error. Say you parse a number from some text. You get back either the number, or an error explaining that the text wasn't a number.
+
+Ryan: So optional is here's a thing, or nothing, and expected is here's a thing, or here's why not.
+
+Sonia: Perfect summary. Okay, time for the acronym recap.
+
+Ryan: Declaration: a promise that something exists, with its type.
+
+Sonia: Definition: the actual building, the real code.
+
+Ryan: Header file: the table of contents that other files read.
+
+Sonia: Hash include: pastes a header's text into your file.
+
+Ryan: O D R, one definition rule: every thing defined exactly once.
+
+Sonia: Namespace: a surname for your names, so they don't clash.
+
+Ryan: Module: a self-contained piece of code with clear exports.
+
+Sonia: Import: brings in a module's exports, no pasting needed.
+
+Ryan: Import standard: the whole standard library in one line.
+
+Sonia: Throw, try and catch: raise an error, watch for it, handle it.
+
+Ryan: noexcept: a promise that a function never throws.
+
+Sonia: Invariant: a rule that must always hold.
+
+Ryan: Static assert: checks at compile time. Assert: checks while running.
+
+Sonia: Error code: a number that says what went wrong.
+
+Ryan: Standard optional: a value or nothing.
+
+Sonia: Standard expected: a value or an error.
+
+Ryan: And U B, undefined behaviour, is the reason all this care matters.
+
+Sonia: Next time we're diving into classes, inheritance and polymorphism.
+
+Ryan: Brace yourselves, there are more words starting with poly than you'd expect. See you in episode three!

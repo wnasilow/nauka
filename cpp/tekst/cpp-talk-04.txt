@@ -1,0 +1,69 @@
+C++ Talk – nowoczesne C++ – episode 4: Essential Operations: Copy, Move and RAII
+Companion to: chapter 6 of A Tour of C++ (Essential Operations) and chapter 9 of Professional C++ (Mastering Classes and Objects)
+
+Ryan: Hello and welcome back to C plus plus Talk. I'm Ryan, and this is episode four of eight. With me, as always, is Sonia, who is very patient with me when I break things.
+Sonia: Hi Ryan, and hi to everyone listening. Last time we covered classes, inheritance and polymorphism, the way objects can share a family tree and still behave differently.
+Ryan: Right, the cat that meows and the dog that barks. Today is about what happens behind the scenes when objects are born, copied, moved and cleaned up.
+Sonia: Exactly. This episode goes with chapter six of A Tour of C plus plus, on essential operations, and chapter nine of Professional C plus plus, on classes and objects. Read those alongside this one. We'll skip the deep details and focus on intuition and vocabulary.
+Ryan: So this is the map before the trip. Let's start at the very beginning and the very end of an object's life.
+Sonia: Sure. A constructor runs when an object is created, and it sets things up. A destructor runs when the object dies, and it tidies up. The destructor's name starts with a tilde, which you say out loud as tilde.
+Ryan: Tilde. Fine. But why would I need to tidy up? Doesn't C plus plus clear memory by itself?
+Sonia: Memory is only one kind of resource. A resource can be an open file, a network connection, or a lock. That's where a powerful idea comes in, called R A I I, which stands for resource acquisition is initialization.
+Ryan: That's a mouthful. Give me something from everyday life.
+Sonia: Think of a hotel key card. You collect it at check-in, which is like the constructor. It stops working when you check out, which is like the destructor. So the rule is: grab the resource in the constructor, release it in the destructor. The lifetime of the object manages the resource for you.
+Ryan: So a file opens when the object is created and closes when the object goes out of scope?
+Sonia: Exactly. Or take a lock on a mutex, which is a tool for keeping threads from tripping over each other. A lock guard locks in its constructor and unlocks in its destructor. Even if an error throws you out of the function halfway through, the destructor still runs.
+Ryan: So I never have to remember to unlock. That's great, because I forget everything.
+Sonia: That's the whole charm. The compiler remembers for you.
+Ryan: Okay, now copying. If I make a second object from an existing one, what happens?
+Sonia: That's the copy constructor. It builds a brand new object from an existing one. Copy assignment is the similar idea, but for an object that already exists, when you overwrite it with another one.
+Ryan: Why would that be tricky? Copying sounds easy.
+Sonia: Picture a notebook with a pointer to a sheet of notes stored somewhere else. A simple copy gives you two notebooks pointing at the same sheet. Scribble in one, and the other changes too. A proper copy constructor makes a fresh sheet with the same notes. That's called a deep copy.
+Ryan: So the copy needs its own sheet of paper, not just a sticky note saying where the first one is.
+Sonia: Perfect. Now, copying a huge object is slow. Imagine a list with a million numbers.
+Ryan: Ouch. My photocopier would cry.
+Sonia: That's why move exists. A move constructor and move assignment take the guts of an object that's about to be thrown away, and hand over its internal pointers. Nothing gets duplicated. You just pass over the keys.
+Ryan: So it's like handing over a takeaway box instead of photocopying the whole menu.
+Sonia: I like that. To know when moving is safe, you need two words. An lvalue is something with a name that sticks around, like a variable sitting on your desk. An rvalue is a temporary, something that's about to vanish, like the result of a function call nobody has stored yet.
+Ryan: So a named variable is an lvalue, and a temporary is an rvalue. Easy. And what's this double ampersand I keep seeing?
+Sonia: That's an rvalue reference. You write it with a double ampersand, and it binds to temporaries. That tells the compiler it's safe to steal from them, because nobody else will miss them.
+Ryan: And then there's standard move. The name makes me think it actually moves something.
+Sonia: That's the famous surprise. Standard move doesn't move anything at all. It's just a cast, a label that says you're allowed to treat this object as an rvalue. The real moving happens later, inside the move constructor or move assignment. So it's really a permission slip.
+Ryan: So it's a sign on a door saying staff only, but the door isn't locked.
+Sonia: Ha, yes, exactly like that. Now, the rules of thumb. The rule of zero says: if your class only holds well-behaved members, like a standard string or a unique pointer, write none of these special functions. Let the compiler do the work.
+Ryan: The easiest rule. What about the others?
+Sonia: The rule of three says: if you write a destructor, a copy constructor, or a copy assignment, you probably need all three. The rule of five adds the move constructor and move assignment, so five in total.
+Ryan: Three, five, zero. Sounds like a lottery draw. How do I say I want the compiler to generate something, or that I never want it to happen?
+Sonia: Use default and delete. You write default after the declaration to ask for the standard version. You write delete to forbid it. For example, you'd delete copying of a file handle, because two objects shouldn't both own the same open file.
+Ryan: That makes sense. Now, returning objects from functions. Doesn't that copy them every time?
+Sonia: Usually not. Compilers apply R V O, which stands for return value optimization. The returned object gets built directly where the caller wants it. That skipping of the copy is called copy elision. Since C plus plus seventeen, it's guaranteed in the common cases, so returning by value is perfectly fine.
+Ryan: So the compiler is being lazy, in the best possible way.
+Sonia: Very lazy, and very helpful.
+Ryan: Now operator overloading. Can I make plus work on my own types?
+Sonia: Yes. Say you have a money class. You can define plus so that adding two money objects reads naturally. You're giving operators a meaning for your class. Just keep it intuitive, so nobody is surprised.
+Ryan: Like making one vector add to another.
+Sonia: Exactly. And C plus plus twenty brings the spaceship operator, which is three-way comparison. One function tells you whether a value is less than, equal to, or greater than another. If you default it, the compiler writes all the comparison operators from that single definition.
+Ryan: The spaceship operator is my favourite name in the whole language.
+Sonia: It's pretty fun. Time for the acronym recap.
+Ryan: Constructor. Runs when an object is created, and sets it up.
+Sonia: Destructor. Runs when an object dies, and cleans up.
+Ryan: R A I I. Resource acquisition is initialization. Ties a resource's life to an object's life.
+Sonia: Copy constructor. Builds a new object from an existing one.
+Ryan: Copy assignment. Overwrites an existing object with a copy.
+Sonia: Move constructor. Builds a new object by taking over another's guts.
+Ryan: Move assignment. Does the same job for an object that already exists.
+Sonia: Lvalue. Something with a name that sticks around.
+Ryan: Rvalue. A temporary that's about to vanish.
+Sonia: Rvalue reference. Written with a double ampersand, it binds to temporaries so they can be stolen.
+Ryan: Standard move. Just a cast, a permission slip to move.
+Sonia: Rule of zero. Write none of the special functions, and let the compiler handle them.
+Ryan: Rule of three. If you write one of the big three, write all three.
+Sonia: Rule of five. The big three, plus move constructor and move assignment.
+Ryan: Default and delete. Ask for the standard version, or forbid it outright.
+Sonia: R V O. Return value optimization. The returned object is built in place.
+Ryan: Copy elision. The compiler skips copies entirely.
+Sonia: Operator overloading. Giving plus and friends a meaning for your own type.
+Ryan: Spaceship operator. Three-way comparison in one function, from C plus plus twenty.
+Sonia: That's the essentials. Next time, we tackle memory and smart pointers.
+Ryan: Thanks, Sonia, and thanks to everyone listening. Next episode is Memory and Smart Pointers, so bring your coffee.
+Sonia: Keep practising those constructors, and see you next time.

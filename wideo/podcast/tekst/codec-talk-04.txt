@@ -1,0 +1,122 @@
+Codec Talk – kodowanie audio i wideo – episode 4: Blocks, Transforms and Quantization
+Companion to: "A generic codec", steps 1 to 4 (partitioning, predictions, transform, quantization) from Moreira's Hands-On Introduction; section 3.4 and chapter 7 (transform and coding) of Richardson
+
+Ryan: Hello and welcome back to Codec Talk, episode four. I'm Ryan, and I'm joined as always by Sonia, our resident codec expert. Last time we looked at I frames, P frames and B frames, the way a video predicts motion from other frames. I frames are the self-contained ones, P frames are predicted from earlier frames, and B frames look both ways. Today we zoom in and ask what happens inside one single frame.
+
+Sonia: Hi everyone, lovely to be here. If you have the reading open, this episode goes with the chapter called "A generic codec" in Moreira's Hands-On Introduction, steps one to four: partitioning, predictions, transform and quantization. It also goes with section three point four and chapter seven of Richardson's book. You won't need every detail. We'll stick to intuition and vocabulary, and that should make those chapters much easier to read.
+
+Ryan: So no heavy math, then. Let's start with step one, partitioning. What does that actually mean?
+
+Sonia: Picture partitioning means chopping the picture into smaller blocks before doing anything clever. Think of tiling a kitchen floor. Nobody lays one giant tile across the whole room. You work with square tiles, one at a time, and each tile gets its own treatment.
+
+Ryan: So a frame is basically a big tiled floor. How big are the tiles?
+
+Sonia: In H dot two six four, also known as MPEG four part ten or A V C, advanced video coding, the basic tile is the macroblock, sixteen by sixteen pixels. Each one covers sixteen by sixteen brightness values, plus smaller patches of color, which are a quarter of the size in the common four two zero format. A ten eighty p frame is a grid of macroblocks, about a hundred and twenty of them across.
+
+Ryan: Sixteen by sixteen. So a macroblock is like a pizza cut into equal slices, all the same size so they're easy to handle.
+
+Sonia: Pizza works, I'll allow it. In H dot two six four the slices are always the same size, which keeps the decoder simple. The newer standard is more flexible.
+
+Ryan: The newer standard being H E V C, High Efficiency Video Coding, right? I heard it uses bigger blocks.
+
+Sonia: It does. Its basic unit is the C T U, coding tree unit, which can be as big as sixty-four by sixty-four. The clever part is quadtree splitting. You start with the whole C T U and decide whether to split it into four equal quarters. If a quarter is still busy, you split that one again, and again, down to small blocks where it matters. Smooth blue sky stays big, while a face full of fine detail gets chopped up finely.
+
+Ryan: So it's like folding a paper into quarters and only cutting where the picture gets busy. Or zooming in on the messy parts of a photo.
+
+Sonia: Exactly. Quad means four, and every split makes four children. Each block in the tree is either a final leaf or splits further. The encoder picks the layout that costs the fewest bits for the quality it needs.
+
+Ryan: Step two was predictions, which we covered last time, so let's jump to step three, the transform. That word sounds intimidating.
+
+Sonia: It sounds scary, but the idea is friendly. The transform is D C T, the discrete cosine transform. It takes a block of pixels and rewrites it as frequencies. Picture a music equalizer. A song is one sound, but the equalizer shows the bass, middle and treble levels separately. The D C T does the same for an image block. Slow, smooth changes go into the low frequencies, and sharp detail goes into the high ones.
+
+Ryan: So a plain block would be really easy to describe.
+
+Sonia: Yes. A completely grey four by four block turns into one meaningful number. A block of stripes turns into a handful of numbers describing that stripe pattern. Most of the energy lands in just a few values, and that's the whole trick.
+
+Ryan: Those values have a name, right? Coefficients?
+
+Sonia: Yes. Each coefficient says how strongly one particular pattern shows up in the block. Two of them get special names. The first is the D C coefficient, D C standing for direct current, a term borrowed from electronics. It's basically the average brightness of the block. The rest are the A C coefficients, A C for alternating current, and they carry the detail. For example, in a block of stripes, the D C number says how bright the block is overall, and the A C numbers describe how the stripes wiggle.
+
+Ryan: And the standard uses the D C T itself?
+
+Sonia: Almost. The real D C T uses messy decimal numbers, and different decoders could round them differently, so the errors would drift apart over time. So H dot two six four uses an integer transform, an approximation built only from whole numbers and simple shifts. It works on four by four blocks, and on eight by eight blocks in the High profiles. Because the arithmetic is exact, every decoder gets the same answer.
+
+Ryan: So it's the D C T's cousin, built with whole numbers so nobody drifts off track.
+
+Sonia: Nicely put. Now the key step, quantization. This is the only place where information is actually thrown away.
+
+Ryan: Wait, so the picture gets worse here?
+
+Sonia: Yes. Quantization means dividing each coefficient by a step size, then rounding. Think of rounding prices to the nearest ten. You lose the exact cents, but the number is simpler and cheaper to write down. The decoder multiplies back, and the cents are gone for good.
+
+Ryan: Show me numbers, I'm a programmer, I need numbers.
+
+Sonia: Fine. Say the step size is twelve. Twenty-five divided by twelve is about two, so after rounding and multiplying back you get twenty-four. Five divided by twelve rounds to zero, so that value vanishes completely. After quantization, most of the block is zeros, and zeros are exactly what the next steps love.
+
+Ryan: So the savings happen where the zeros pile up.
+
+Sonia: Right. Big step, more zeros, smaller file, blurrier picture. Small step, more faithful picture, bigger file. That tension is the heart of every codec.
+
+Ryan: And who chooses the step size?
+
+Sonia: The encoder does, using Q P, quantization parameter. In H dot two six four it runs from zero to fifty-one. The neat trick is that every increase of six roughly doubles the step size. So going from Q P twelve to Q P eighteen takes the step from about two and a half to about five. Q P thirty gives a step around twenty. Think of Q P as a coarseness knob: higher means a coarser grid, a smaller file and a rougher picture.
+
+Ryan: A knob for how coarse the grid is. Got it.
+
+Sonia: After quantization, we have a block full of zeros with a few numbers. Next comes the zigzag scan. You read the coefficients starting at the top left corner, where the D C value lives, and walk diagonally in a zigzag toward the bottom right. The non-zero numbers cluster near the start, so zeros pile up at the end. A long tail of zeros is easy to store.
+
+Ryan: So it's like reading a snake's path through a grid, and the tail ends in nothing.
+
+Sonia: Ha, I like that. That tidy list is what gets squeezed next time.
+
+Ryan: Now the bad news, which I've definitely seen on streamed video. Square patches, a visible grid. What causes that?
+
+Sonia: Those are blocking artifacts. Every block is quantized on its own, so the rounding errors don't match up at the edges. Two neighbouring blocks end up slightly different, and your eye spots the seam, like a mosaic with grout that's too dark.
+
+Ryan: So the fix is smoothing the seams?
+
+Sonia: Yes, with the deblocking filter. It's also called an in-loop filter, because it sits inside the coding loop. The encoder and decoder both run it, and the smoothed frame becomes a reference for the next frames. It's careful, though. It doesn't blur real edges, like the outline of a shoulder against a dark wall, because those edges are meant to be sharp.
+
+Ryan: So it's like a sander that removes seams from a patchwork quilt but leaves the real stitching lines alone.
+
+Sonia: I'll happily take that. Dull seams gone, real lines kept.
+
+Ryan: Okay, that's the whole episode. Anything else?
+
+Sonia: Time for the acronym recap.
+
+Ryan: Picture partitioning. Chopping a frame into blocks before any real work.
+
+Sonia: Macroblock. Sixteen by sixteen pixels in H dot two six four.
+
+Ryan: C T U, coding tree unit. The block up to sixty-four by sixty-four in H E V C.
+
+Sonia: Quadtree splitting. Each block divides into four quarters, only where needed.
+
+Ryan: D C T, discrete cosine transform. Rewrites pixels as frequencies.
+
+Sonia: Integer transform. The whole-number version used in H dot two six four.
+
+Ryan: Coefficient. A number showing how strong one pattern is in a block.
+
+Sonia: D C, direct current. The average brightness of the block.
+
+Ryan: A C, alternating current. The coefficients that carry the detail.
+
+Sonia: Quantization. Dividing by a step and rounding. This is where loss happens.
+
+Ryan: Q P, quantization parameter. Zero to fifty-one in H dot two six four, and plus six roughly doubles the step.
+
+Sonia: Zigzag scan. Reads coefficients diagonally so zeros gather at the end.
+
+Ryan: Blocking artifacts. Visible grid seams from block by block quantization.
+
+Sonia: Deblocking filter. An in-loop filter that smooths those seams.
+
+Ryan: H E V C, High Efficiency Video Coding. The newer standard with bigger blocks.
+
+Sonia: A V C, advanced video coding. Another name for H dot two six four.
+
+Ryan: That's a wrap for episode four. Next time we dig into Entropy Coding: Squeezing the Bits.
+
+Sonia: See you then, and bring your questions. We'll squeeze those bits together.

@@ -1,0 +1,74 @@
+C++ Talk – nowoczesne C++ – episode 1: The Basics: Types, Values and Undefined Behaviour
+Companion to: chapters 1 and 2 of A Tour of C++ (The Basics, User-Defined Types) and chapter 1 of Professional C++ (A Crash Course in C++ and the Standard Library)
+
+Ryan: Hello, and welcome to C plus plus Talk, episode one of eight. I'm Ryan, the one who asks the questions everyone else is too polite to ask.
+Sonia: And I'm Sonia, the one who has been answering those questions for far too many years. Hello, everyone, and welcome.
+Ryan: Before we start, Sonia, who is this podcast actually for?
+Sonia: Anyone who has written a few lines of code, maybe in another language, and wants to understand C plus plus without drowning in it. This episode goes with the first two chapters of A Tour of C plus plus, The Basics and User Defined Types, and with chapter one of Professional C plus plus, which is a crash course in the language and the standard library. Think of us as the friend who sits next to you while you read. We don't replace the books, so read the chapters, then listen again.
+Ryan: Good, so bring the books. Let's start with the most basic question. When I write C plus plus code, what actually happens to it?
+Sonia: Your code is just text, and your processor can't run text directly. A compiler is a program that reads your source files and turns them into machine code, the instructions the processor understands. That translation step is called compiling.
+Ryan: So the compiler is like a translator at a publishing house.
+Sonia: That's a good picture. Each source file, together with everything it pulls in through includes, is called a translation unit. Think of it as one chapter being translated on its own. The compiler handles each chapter separately and produces an object file for each one.
+Ryan: And then someone has to bind all the chapters into one book.
+Sonia: That's linking. The linker takes all those object files, joins them together, and resolves the references between them, so a function defined in one chapter can be called from another. Compiling checks each piece, and linking makes the pieces work as a whole.
+Ryan: So if I get an error at link time, it means the chapter exists in the draft, but it never made it into the final binding.
+Sonia: Exactly that. You've got it.
+Ryan: Next thing I keep hearing is that C plus plus is statically typed. What does that mean in plain English?
+Sonia: Every variable has a type, and the compiler knows that type before the program ever runs. Static means checked ahead of time, at compile time. Imagine a kitchen where every jar is labelled flour or sugar before anyone opens it. If a recipe asks for sugar and you reach for the flour jar, the kitchen complains before the cake goes in the oven.
+Ryan: So fewer nasty surprises when the program is actually running.
+Sonia: Far fewer. Now, the fundamental types, which are the built in building blocks. The first is int, for whole numbers. An int holding the number of apples in a basket is the obvious case, with the value five.
+Ryan: Okay, and whole numbers are easy. What about fractions?
+Sonia: That's double, for decimal numbers, with much more precision than the smaller floating point type. For example, a double holding the price of a coffee, which is three point five pounds, or whatever your currency is.
+Ryan: Fine. And bool?
+Sonia: bool holds only true or false. A good example is a bool called shop open, set to true when the doors are unlocked. The last one is char, which holds a single character, such as the letter A.
+Ryan: So a char is one letter, and a bunch of them makes text.
+Sonia: Roughly. Text as a whole is richer than that, and the standard library handles it for you. We'll get there.
+Ryan: Typing all those type names feels tedious. Is there a shortcut?
+Sonia: Yes, auto. You write the word auto, and the compiler works out the type from what's on the right side. That's called type deduction. For example, auto total equals price times count, and if price is a double, total becomes a double automatically. It's like ordering your usual at a café. The barista already knows what you mean.
+Ryan: Okay, but I've seen curly braces everywhere in modern code. What's that about?
+Sonia: That's brace initialization. You can give a value to a variable with braces instead of the plain equals sign, and braces are stricter. The big benefit is narrowing protection. Narrowing means squeezing a value into a type that can't hold it, like putting three point seven into an int. If you write int age in curly braces and give it three point seven, the compiler refuses. The braces are saying: I don't want you silently losing the point seven.
+Ryan: So it's like pouring a litre of juice into a small glass, and the kitchen stops you before the spill.
+Sonia: Perfect. Braces are the polite but firm kind of strictness.
+Ryan: Now const. I think I know this one. It means constant, right? It can't change once it's set?
+Sonia: Right. const means read only after it's been set. It's a promise you make to the reader and to the compiler. constexpr is different. It means the value can be worked out at compile time, so it can be used wherever the language needs a fixed number, such as the size of an array. For example, constexpr int rooms equals ten times two. Think of const as a sign that says do not touch, and constexpr as a recipe the kitchen prepares before the guests arrive.
+Ryan: And consteval?
+Sonia: That came in C plus plus twenty. A consteval function must be evaluated at compile time. If you call it at run time, the program won't compile. Say you have a consteval function that squares a number. If you call it with three in your source code, the answer is computed during compilation. If you try to call it with a number the user types while the program runs, that's an error. It's the factory only recipe, not something you can cook at home.
+Ryan: Right, let's talk about references and pointers, because they sound the same to me.
+Sonia: They're related, but they're different. A reference is another name for an existing object, like a nickname for a friend. If you declare a reference called alias to a variable called score, then changing alias changes score, because they're the same thing. A pointer is different. It stores the address of an object, a bit like a piece of paper with a street address written on it. The paper can be blank, or the house can be gone.
+Ryan: So a pointer might point at nothing at all.
+Sonia: Which is where nullptr comes in. C plus plus eleven introduced nullptr as the proper way to say this pointer goes nowhere. Before that, people used zero or a macro called null, which caused confusion. For example, you set a pointer to nullptr, and then you check it before you use it. That check saves a lot of grief.
+Ryan: Good. Now, types you define yourself. I see struct and class everywhere.
+Sonia: Both of them group related data together. A struct is the simpler one, and its members are public by default. A class makes its members private by default, which is where you start hiding the details. For example, you might have a point type with a horizontal position and a vertical position. Either one works for that, and the difference is mostly a matter of intent and convention.
+Ryan: And enum class?
+Sonia: An enum class, short for enumeration class, is a scoped list of named options. Think of traffic light colours: red, amber and green. Scoped means the names stay inside the type, so red from the traffic light doesn't clash with red from a paint colour list somewhere else in your code. You write traffic light, then red, to refer to it.
+Ryan: Okay, last big one, and it's the scary one. You mentioned U B in the notes. Undefined behaviour, right?
+Sonia: Yes. U B, short for undefined behaviour. It means the language standard doesn't say what happens, so anything can happen. For example, say you have an array of five numbers, and your code reads the sixth element. That memory might hold garbage, or the program might crash. Worse, it might look perfectly fine today and then break next week after a compiler upgrade.
+Ryan: So the program can do whatever it likes?
+Sonia: Pretty much. Compilers are allowed to assume undefined behaviour never happens, and they optimise based on that assumption, which makes the resulting bugs very strange. It's dangerous because the error can be far away from its cause, and it can hide during testing. Think of it as stepping in the dark, expecting one more stair that isn't there. You can't predict where you'll land.
+Ryan: Right, so the rule is simple. Never let it happen.
+Sonia: Exactly. Keep your indexes in range, and when something looks odd, suspect U B first.
+Ryan: Let's finish with where all this comes from. C plus plus has a history, right?
+Sonia: It does, and it's managed by a standards committee. The language is standardized by ISO, the International Organization for Standardization, and a new version arrives every few years. C plus plus eleven was the big modernization. It gave us auto, nullptr, braces, and lambdas, which are small anonymous functions. C plus plus fourteen was a polish release. C plus plus seventeen added useful library types, and C plus plus twenty brought large features such as concepts, ranges, and modules. C plus plus twenty three added smaller improvements, including an easier way to print text.
+Ryan: So if I see a tutorial using a feature I don't know, I can check which version introduced it.
+Sonia: That's the habit to build. Also, the standard library, often called the S T L, is part of the standard too. It gives you vectors, strings, maps and many algorithms, so you don't have to reinvent them. Professional C plus plus covers it well in chapter one.
+Ryan: Alright. Sonia, time for the acronym recap?
+Sonia: Time for the acronym recap.
+Ryan: Compiler. Turns your source code into machine code.
+Sonia: Linking. Joins object files into one working program.
+Ryan: Translation unit. One source file plus everything it includes.
+Sonia: Static typing. Types are checked before the program runs.
+Ryan: Fundamental types. The built in basics: int, double, bool and char.
+Sonia: Type deduction. The compiler works out the type, usually through auto.
+Ryan: Narrowing. Squeezing a value into a type that can't hold it, which braces refuse.
+Sonia: const. Read only once it's set.
+Ryan: constexpr. Computed at compile time, so it can be used as a fixed number.
+Sonia: consteval. Must be computed at compile time, or it won't compile.
+Ryan: Reference. Another name for an existing object.
+Sonia: Pointer. Holds the address of an object, and might point at nothing.
+Ryan: nullptr. The proper null pointer, pointing at nowhere.
+Sonia: enum class. A scoped list of named options.
+Ryan: U B, undefined behaviour. The standard doesn't say what happens, so anything can.
+Sonia: S T L, standard template library. The standard library's toolkit of containers and algorithms.
+Ryan: ISO, International Organization for Standardization. The body that publishes the C plus plus standard.
+Sonia: Next episode, we talk about Modularity and Error Handling.
+Ryan: Thanks for listening, everyone. See you next time.

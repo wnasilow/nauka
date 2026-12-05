@@ -1,0 +1,72 @@
+Codec Talk – kodowanie audio i wideo – episode 6: Inside H.264: NAL Units, Slices and Profiles
+Companion to: "6th step, bitstream format" from Moreira's Hands-On Introduction; chapters 4 and 5 (What is H.264, H.264 syntax) and chapter 8 (transport) of Richardson
+
+Ryan: Hello and welcome to Codec Talk, the show where we take video apart so you don't have to. I'm Ryan, and this is episode six of eight. Sonia is back with me, and I'm very glad about that.
+Sonia: Thanks, Ryan, and hello to everyone listening. Last episode was entropy coding, squeezing the bits. We saw how common patterns get short codes and rare ones get long codes, a bit like shorthand for the words you type every day.
+Ryan: Yes, and I'm still proud of my shorthand for "on my way." Today we're opening the box those squeezed bits get packed into. Our main subject is H dot two six four.
+Sonia: Which is also called A V C, Advanced Video Coding, or MPEG-4 Part ten. It was approved by the International Telecommunication Union, I T U T, and published by the International Organization for Standardization, ISO, and the International Electrotechnical Commission, I E C, in two thousand and three. A joint video team from both groups wrote it.
+Ryan: So it's a family reunion of standards bodies, and the document ended up with four names.
+Sonia: Ha, exactly. If you're reading along, this episode goes with step six of Moreira's Hands-On Introduction, the one on the bitstream format. It pairs with chapters four and five of Richardson, which cover what H dot two six four is and its syntax, and with chapter eight, which covers transport.
+Ryan: Good. I'll try to keep the big picture and let the books handle the bit-level details. Where do we start?
+Sonia: With a split. The standard has two halves. The V C L, video coding layer, is where the picture work happens: predictions, transforms, all the stuff from earlier episodes. The N A L, network abstraction layer, is the packaging.
+Ryan: So V C L is the letter and N A L is the envelope?
+Sonia: Very good. An envelope with a label on it. That means the same video can go into a file on your laptop, over a phone network, or down a cable, and the picture part doesn't need to care how it's delivered.
+Ryan: So what does one envelope look like?
+Sonia: An N A L unit starts with a single header byte. That byte says what kind of content it carries and how important it is. Losing a reference picture hurts a lot. Losing a note about the aspect ratio hardly matters.
+Ryan: So it's a sticker that says fragile or not fragile.
+Sonia: Nicely put. Now here's a problem. If you save the video as a plain stream of bytes, the decoder has to know where one envelope ends and the next begins. That's where start codes come in. In the byte stream format, described in Annex B of the standard, each N A L unit is preceded by a three-byte start code: zero, zero, one. It's like the silent gap between songs on a cassette.
+Ryan: But what if the music itself contains something that sounds like a gap?
+Sonia: Clever question. The encoder inserts an extra byte whenever the payload contains that zero, zero pattern, so the start code never appears by accident. It's called emulation prevention, and it's a fun bit of plumbing.
+Ryan: Plumbing is my favourite word on this show.
+Sonia: Then here's the other option. In M P four files, the N A L units aren't separated by start codes. Each one gets a length number in front of it, in a format called A V C C. The decoder just reads how many bytes come next. Same content, different labelling. Annex B for streams, A V C C for files.
+Ryan: So if I open an M P four file in a hex editor, I won't see zero, zero, one.
+Sonia: You'd see lengths instead. Now, the parameter sets. There are two kinds: the S P S, sequence parameter set, and the P P S, picture parameter set.
+Ryan: They sound like the cover page of a cookbook and the card for each recipe.
+Sonia: I like that. The S P S holds settings for the whole video: profile, level, frame size, and how many reference pictures are allowed. The P P S holds settings that can vary, such as which entropy coder is used, CABAC, context adaptive binary arithmetic coding, or CAVLC, context adaptive variable length coding. Each slice points to a P P S, and that points to an S P S. You send the shared stuff once, not with every frame.
+Ryan: Like not writing your full address on every postcard you send to the same person.
+Sonia: Exactly. And a parameter set sits unused until something activates it. You can send several P P Ss and switch between them.
+Ryan: Now slices. I've seen the word a lot but never knew why we need them.
+Sonia: A picture is cut into slices, and each slice is a run of macroblocks. A macroblock is a sixteen by sixteen block of brightness pixels. So a slice is a horizontal strip, or a chunk of one.
+Ryan: Like a long slice of toast, cut into pieces.
+Sonia: I'll allow it. Each slice has its own header and can be decoded almost independently of the others. That's the main reason slices help with errors. If the packet carrying one slice gets lost on the internet, only that strip of the picture is damaged. The rest still shows, and the next I picture cleans things up.
+Ryan: So a dropped slice is like a torn piece of tape on a wall, not the whole wall falling down.
+Sonia: Lovely. Then there are slice types. I slices use only intra prediction, which means they look at neighbouring pixels in the same picture. P slices can also borrow from one earlier reference picture. B slices can use two references at once, from the past, the future, or both.
+Ryan: So I is the loner, P remembers yesterday, and B checks yesterday and tomorrow?
+Sonia: That's a very good summary. And B slices aren't allowed in every profile, which brings us to profiles.
+Ryan: Profiles are like phone plans, right?
+Sonia: Or trim levels on a car. A profile is a set of tools that a decoder has to support. Baseline is for video calls and small devices: I and P slices, CAVLC, and no B slices. Main adds B slices and CABAC, and it's what television and disc players were built around. High adds bigger transforms, eight by eight, and custom quantization, for high-definition video.
+Ryan: So if my phone only supports Baseline, it can't play a High profile movie?
+Sonia: It can't play it properly, correct. Profiles are about which tools you use. Levels are about how big and how fast.
+Ryan: So levels are the road signs. Speed limit and lane width.
+Sonia: Good analogy. A level caps the picture size, how many macroblocks per second you process, the buffer size, and the maximum bitrate. Level four point one is a common choice for ten eighty p video. The profile and level both sit in the S P S, so a decoder can check quickly whether it can handle the file.
+Ryan: So my laptop reads the S P S and says, sorry, that's too big for me.
+Sonia: Or says yes and plays it smoothly. Now, access units. An access unit is all the N A L units that together produce one decoded picture: the parameter sets if they're sent, the slices, and any extra notes. Think of it as one frame's worth of mail, bundled together.
+Ryan: Let me guess: the extra notes are the S E I messages.
+Sonia: You're learning. S E I, supplemental enhancement information, is extra data that's helpful but not needed to decode the picture. Things like timing hints for broadcasts, or caption data. A decoder can ignore it and still show the picture.
+Ryan: And I D R? I saw that somewhere.
+Sonia: I D R, instantaneous decoder refresh. It's an I picture that tells the decoder to forget everything before it. It's a safe restart point, so every stream starts with one, and it's where you can jump in when seeking.
+Ryan: And how do these N A L units actually travel?
+Sonia: In several ways. Over R T P, real-time transport protocol, which rides on U D P, user datagram protocol, each N A L unit usually goes into its own packet. For broadcast you might use an M P E G two transport stream, and for files there's the M P four container. Same content, different wrapper. Chapter eight walks through this, and it matters a lot for video calls, because B slices add a little delay.
+Ryan: Okay, I think I have the picture now. Anything I should watch out for in the books?
+Sonia: Watch the difference between H dot two six four as a name and as a standard number, and between profile and level. Those trip everyone up.
+Ryan: Noted. Sonia, is it time for the acronym recap?
+Sonia: Time for the acronym recap. Ryan, go.
+Ryan: H dot two six four. Advanced Video Coding, also known as A V C and MPEG-4 Part ten. The standard from two thousand and three.
+Sonia: V C L. Video coding layer. The picture work itself.
+Ryan: N A L. Network abstraction layer. The packaging around each piece.
+Sonia: N A L unit. One envelope with a one-byte header.
+Ryan: Start code. Zero, zero, one. The separator in Annex B byte streams.
+Sonia: A V C C. Length-prefixed packaging, used inside M P four files.
+Ryan: S P S. Sequence parameter set. Settings for the whole video.
+Sonia: P P S. Picture parameter set. Settings that can change from picture to picture.
+Ryan: Slice. A strip of macroblocks, so one lost packet breaks only one strip.
+Sonia: I slice, P slice, B slice. Intra only, one reference, or two references.
+Ryan: Access unit. All the N A L units that make one decoded picture.
+Sonia: Profile. Baseline, Main, High. The set of tools a decoder must support.
+Ryan: Level. Like four point one for ten eighty p. Limits on size, speed and bitrate.
+Sonia: S E I. Supplemental enhancement information. Helpful extras that a decoder can skip.
+Ryan: I D R. Instantaneous decoder refresh. An I picture that resets the decoder.
+Sonia: R T P. Real-time transport protocol. How packets travel over the internet in real time.
+Ryan: MPEG. Moving Picture Experts Group, behind MPEG-2 and MPEG-4, and the reason all of this has so many numbers.
+Sonia: That's the recap. Next time we zoom out and meet The Codec Family Tree.
+Ryan: Thanks for listening, and see you in episode seven. If you're reading Richardson's chapter five with a cup of tea, enjoy it.

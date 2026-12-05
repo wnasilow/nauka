@@ -1,0 +1,138 @@
+Codec Talk – kodowanie audio i wideo – episode 3: I, P and B Frames: Predicting Motion
+Companion to: "Frame types", "Temporal redundancy" and "Spatial redundancy" from Moreira's Hands-On Introduction, plus "H.264 Is Magic" by Sid Bala; chapter 3 (prediction model) and chapter 6 (H.264 prediction) of Richardson
+
+Ryan: Hello and welcome to Codec Talk, the podcast for anyone who has ever wondered how a two hour film fits on a phone. I'm Ryan, this is episode three, and with me, as always, is Sonia.
+
+Sonia: Hi Ryan, and hi everyone. Last time we asked why we compress at all, and we split the world into codecs and containers. The codec does the squeezing, and the container is the box holding the video, audio and subtitles.
+
+Ryan: So the codec is the zip trick and the container is the folder. Today is the clever part: predicting motion.
+
+Sonia: If you're reading along, this episode goes with Moreira's Hands-On Introduction, the chapters on frame types, temporal redundancy and spatial redundancy. Then Sid Bala's article, H dot two six four Is Magic, gives a friendly tour. For the heavier reading, Iain Richardson's book on the H dot two six four standard has chapter three on the prediction model and chapter six on H dot two six four prediction. We won't go deep. We'll give you the vocabulary so those pages look less like alien text.
+
+Ryan: So the books are the homework and we're the warm-up. Why does video need prediction at all?
+
+Sonia: Picture someone talking in front of a bookshelf. From frame to frame, almost nothing changes. Sending every frame in full would be like mailing the same photo thirty times a second. So the encoder says, this frame looks like the last one, just shifted a bit. That repetition across time is temporal redundancy.
+
+Ryan: And spatial redundancy is the same trick inside one picture?
+
+Sonia: Yes. A blue sky is mostly the same blue next to itself. That gives us two kinds of prediction. Intra prediction, where intra means inside, predicts from neighbouring pixels in the same picture. Inter prediction, where inter means between, predicts from other pictures.
+
+Ryan: Let's name the frame types, since that's the title. Start with the easy one.
+
+Sonia: I stands for intra-coded. An I frame is a standalone picture, compressed using only itself, like a complete still photo. The decoder can show it without knowing anything else. The very first frame of any video is always one, because there's nothing before it to compare with.
+
+Ryan: So it's the expensive one.
+
+Sonia: It's the biggest, since it carries the whole picture. Its compression is much like a still image format such as JPEG, short for Joint Photographic Experts Group, the everyday format for photos.
+
+Ryan: Next, P frames. Predicted?
+
+Sonia: Predicted from the past. A P frame looks back at an earlier reference frame and says, most of me is already there, just tell me what moved. Example: a red ball rolls left to right across three frames. The P frame doesn't resend the ball. It says, take the ball from the previous frame and move it twelve pixels right.
+
+Ryan: So it sends a note instead of a photo.
+
+Sonia: Good way to put it. Then B frames. B is for bi-directional, so the frame looks both ways: at a past frame and a future one.
+
+Ryan: The future? That sounds like a time paradox.
+
+Sonia: That's where decode order comes in. The encoder can send frames out of display order. Say you want to watch frames one, two, three, four. The encoder might send one, then four, then two, then three. Frame four is a P frame predicting from frame one. Frame two, a B frame, can use both one and four.
+
+Ryan: So decode order isn't display order.
+
+Sonia: Right. Decode order is the order the bits arrive and get processed. Display order is the order you watch. The decoder holds the future frame in memory and shows the in-between frames when their turn comes. Example: someone walks out from behind a door. The past frame hides them, the future frame shows them, so the B frame borrows that part from the future.
+
+Ryan: So B frames are the clever, small ones?
+
+Sonia: Usually the smallest, yes. But they add delay and memory, because the decoder must wait for the future. That's why a live video call uses few or no B frames. You can't buffer a conversation.
+
+Ryan: Now I keep seeing G O P. Is that a band?
+
+Sonia: Ha, good band name. G O P stands for group of pictures: a chunk of video that starts with an I frame and runs until the next one. Inside you might see I, B, B, P, B, B, P. The GOP length is how many frames sit in that chunk. A GOP length of fifty at twenty-five frames per second means a standalone picture every two seconds.
+
+Ryan: Why do we care how long it is?
+
+Sonia: Seeking. Drag the slider to minute forty and the decoder needs a starting point it can decode without anything earlier. Those are keyframes, and an I frame can be one. The strict kind is an I D R frame, which stands for Instantaneous Decoder Refresh. It tells the decoder to forget everything it remembers, because nothing before this point is needed. That makes it a safe place to jump.
+
+Ryan: So a long GOP saves space but makes seeking slow.
+
+Sonia: Exactly. Long GOPs mean fewer expensive I frames and smaller files, but jumping into the middle may mean working back to the last one. Short GOPs seek snappily and cost more bits.
+
+Ryan: You keep mentioning reference frames. Is every frame one?
+
+Sonia: No. A reference frame is one that other frames are allowed to predict from. I and P frames are often references. B frames often aren't, so they can be discarded after showing. Think of a reference as a recipe card other cooks copy from.
+
+Ryan: How does the encoder find the matching part?
+
+Sonia: That's motion estimation. The encoder takes a block, say sixteen by sixteen pixels, and searches nearby in the reference frame for the best match, the smallest difference. It's spot the difference, except the computer checks hundreds of spots.
+
+Ryan: The decoder can't do all that searching, can it?
+
+Sonia: No need. It does motion compensation: it copies the matched block from the reference, shifted by the offset the encoder sent. Estimation is the searching, done by the encoder. Compensation is the copying, done by the decoder.
+
+Ryan: And that offset is the motion vector?
+
+Sonia: Yes, a little arrow. A vector of four pixels right and one pixel up means the block came from there in the reference. Real motion rarely lands on whole pixels, so H dot two six four allows quarter-pixel precision. The encoder estimates values between pixels, so a block can shift by a quarter of a pixel. Better match, smaller leftover.
+
+Ryan: Leftover. Like the last slice of cake nobody wants?
+
+Sonia: Ha, close. The technical word is residual. Subtract the prediction from the real block, and the difference left over is the residual. If the prediction was good, the residual is mostly near zero, which is cheap to store.
+
+Ryan: If there's no past frame, how does a block predict itself?
+
+Sonia: With intra prediction modes. The block is predicted from its neighbours, the pixels just above it and to its left, which the decoder already has. In H dot two six four, a four by four block has nine possible modes. One copies the row above straight down. Example: if the pixels above are bright sky, the encoder picks the mode that continues the sky, and the leftover is tiny.
+
+Ryan: So intra prediction is motion compensation's cousin who never leaves the house.
+
+Sonia: Nice. Same pattern in both: predict, subtract, store what's left.
+
+Ryan: Where did these ideas come from?
+
+Sonia: Mostly from the Moving Picture Experts Group, MPEG, whose earlier standards built this recipe. H dot two six four, also known as A V C, Advanced Video Coding, refined every step with more choices. So Richardson's chapter six is an upgrade of the same ideas.
+
+Ryan: Okay, I think I'm ready. Sonia, is it time for the recap?
+
+Sonia: Time for the acronym recap. Go.
+
+Ryan: Intra prediction. Predicting a block from its neighbours in the same picture.
+
+Sonia: Inter prediction. Predicting from other pictures in the video.
+
+Ryan: I frame, intra-coded frame. A standalone picture, needing no other frames.
+
+Sonia: P frame, predicted frame. Built from the past, sent as a note of what moved.
+
+Ryan: B frame, bi-directional frame. Built from past and future frames.
+
+Sonia: G O P, group of pictures. A chunk that starts with an I frame.
+
+Ryan: GOP length. How many frames sit in one group.
+
+Sonia: Keyframe. A point you can start decoding from, so seeking works.
+
+Ryan: I D R, Instantaneous Decoder Refresh. A keyframe that clears the decoder's memory.
+
+Sonia: Decode order. The order bits arrive and get processed.
+
+Ryan: Display order. The order you watch frames on screen.
+
+Sonia: Reference frame. A frame other frames may predict from.
+
+Ryan: Motion estimation. The encoder searching for the best matching block.
+
+Sonia: Motion compensation. The decoder copying that matched block.
+
+Ryan: Motion vector. The arrow giving the offset of the match.
+
+Sonia: Quarter-pixel precision. Motion measured in quarter-pixel steps.
+
+Ryan: Residual. The difference left over after prediction.
+
+Sonia: Intra prediction modes. Nine ways to predict a four by four block from its edges.
+
+Ryan: MPEG, Moving Picture Experts Group. The family of earlier standards.
+
+Sonia: A V C, Advanced Video Coding. Another name for H dot two six four.
+
+Ryan: That's episode three. Go read those chapters, and bring your questions.
+
+Sonia: Next time: Blocks, Transforms and Quantization. Bring a calculator.

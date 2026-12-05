@@ -1,0 +1,58 @@
+C++ Talk – nowoczesne C++ – episode 6: Templates, Concepts and Lambdas
+Companion to: chapters 7 and 8 of A Tour of C++ (Templates, Concepts and Generic Programming) and chapter 12 of Professional C++ (Writing Generic Code with Templates)
+
+Ryan: Hello and welcome to C plus plus Talk, episode six of eight. I'm Ryan, and I'm here to ask the questions you were too polite to ask.
+Sonia: And I'm Sonia, here to answer them. Last time we covered memory and smart pointers, like the unique pointer, which owns a resource and cleans up after itself when it goes out of scope.
+Ryan: Right, and I finally stopped leaking memory in my side projects. Today's theme is templates, concepts and lambdas, which sounds like a menu at a fancy restaurant.
+Sonia: That's not far off. This episode goes with chapters seven and eight of A Tour of C plus plus, and with chapter twelve of Professional C plus plus. Read those alongside us, not instead of them. We're here to give you the intuition and the vocabulary, so the book pages feel friendlier.
+Ryan: Let's start with templates. What is a template, in plain English?
+Sonia: Think of a template as a recipe with a blank space for the ingredient. You write the recipe once, and the blank can be any type. In code, you write the word template, then typename T, then an ordinary function. A max function built this way works for integers, doubles and strings, all from one piece of code.
+Ryan: So I write the recipe once and the compiler does the cooking.
+Sonia: Exactly. That's a function template. A class template does the same for whole classes, like the standard vector, which can hold integers, strings or anything else.
+Ryan: When does the cooking happen? Does my program slow down?
+Sonia: The cooking happens at compile time, while your program is being built, not while it runs. This is called instantiation. If you call max with integers and with doubles, the compiler stamps out two separate versions. Nothing extra happens at runtime.
+Ryan: So it's a cookie cutter. Same shape, different dough each time.
+Sonia: I love that. The big idea behind all this is generic programming, writing algorithms and containers once so they work for many types. The Standard Template Library, S T L, is built exactly that way.
+Ryan: Do I still have to spell out the type every time I make a vector?
+Sonia: Not anymore. C T A D, class template argument deduction, arrived in C plus plus seventeen. For example, you can write standard pair followed by one and two point five, and the compiler works out on its own that the types are int and double.
+Ryan: That's like a waiter who already knows what you ordered.
+Sonia: Ha, nice. Now, templates have a downside. Their errors used to be enormous.
+Ryan: Those error messages look like a novel written by a robot. Pages of it, and the real problem is buried in the middle.
+Sonia: Right. Before C plus plus twenty, the complaint showed up deep inside the template. Concepts fix that. A concept is a named rule about a type, like Number, meaning the type supports addition and comparison. A requires clause says which concept a template needs. Pass a string to a function that requires Number, and the error points right at your call, in one sentence.
+Ryan: So it's a bouncer checking the guest list before the party starts.
+Sonia: Perfect. You get clearer messages, and your code says what it expects.
+Ryan: And before concepts, how did people limit templates?
+Sonia: With a trick called S F I N A E, which can be pronounced sfinae. It stands for substitution failure is not an error. When the compiler tries a template version and the substitution breaks, it quietly throws that version away instead of stopping. For example, people used enable if to keep a function only for integer types. It works, but it's hard to read, which is why concepts are the modern way.
+Ryan: So the old way was like hiding the door handle and hoping nobody notices.
+Sonia: Ha, a bit. Next, variadic templates, which take any number of arguments. A print function can accept one value, or five values of mixed types, using an ellipsis in its declaration.
+Ryan: Five values of mixed types, all in one function? That sounds like a magic shopping bag.
+Sonia: Good analogy. Then comes the fold expression, which applies one operator across all those arguments in a single line. For example, a fold can add up every argument you pass in, with no manual loop.
+Ryan: Nice. Now lambdas. But first, what's a function object?
+Sonia: A function object, often called a functor, is a class you can call like a function, because it defines the call operator. Say you have a Multiplier class that stores a factor of three. You create one and call it with a number, and it returns that number times three.
+Ryan: So it's a function with a memory.
+Sonia: Exactly, it can hold state. Lambdas are a shortcut for that. A lambda is a small unnamed function you write right where you need it. For example, you can sort names by length by passing a lambda that compares two strings.
+Ryan: Okay, but what are those square brackets at the start?
+Sonia: That's the capture list, which says what the lambda can see from outside. Capture by value copies the variable at that moment. Capture by reference, marked with an ampersand, looks at the original. For example, if count is one and you capture it by value, then change count to five, the lambda still sees one. Capture by reference sees five.
+Ryan: So by value is a photograph, and by reference is a live video feed.
+Sonia: I'm stealing that. Last one: auto parameters. Since C plus plus fourteen, a lambda can take an auto parameter, which makes it generic. For example, a lambda that takes an auto parameter and returns it times two works for integers and for doubles.
+Ryan: So one lambda handles both, and I don't have to write it twice.
+Sonia: Exactly. Time for the acronym recap.
+Ryan: Template. A recipe with a blank type slot, filled in at compile time.
+Sonia: Function template, a template for a single function, like max.
+Ryan: Class template, a template for whole classes, like standard vector.
+Sonia: Instantiation, the compiler stamping out a version for each type used.
+Ryan: Generic programming, writing code once so it works for many types.
+Sonia: C T A D, class template argument deduction, lets the compiler work out the types for you.
+Ryan: Concepts, named rules about what a type must support.
+Sonia: Requires clause, the line that says which concept a template needs.
+Ryan: S F I N A E, substitution failure is not an error, pronounced sfinae. It's the old way of restricting templates.
+Sonia: Variadic template, a template that takes any number of arguments.
+Ryan: Fold expression, one operator applied across all the arguments in one line.
+Sonia: Function object, a class you call like a function, because it has a call operator.
+Ryan: Lambda, a small unnamed function written right where you need it.
+Sonia: Capture by value, a copy made at that moment.
+Ryan: Capture by reference, a live view of the original variable.
+Sonia: Auto parameter, a lambda input whose type the compiler works out.
+Ryan: S T L, Standard Template Library, the built-in collection of generic recipes.
+Sonia: Next time, episode seven: The Standard Library: Strings, I O, Containers, Algorithms and Ranges.
+Ryan: Bring a coffee, and see you then.
