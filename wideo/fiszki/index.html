@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pl">
+<head><link rel="manifest" href="../../manifest.webmanifest"><meta name="theme-color" content="#c4122f"><link rel="apple-touch-icon" href="../../ikona-192.png"><link rel="icon" href="../../ikona-192.png"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../../sw.js',{scope:'../../'})</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Fiszki wideo</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fiszki wideo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#f3f4f2; --panel:#fff; --ink:#1b1f22; --muted:#5d666c; --line:#d9ddda;
+  --accent:#c4122f; --accent-ink:#fff; --accent-soft:#fbe7ea; --en:#0b3d91; --en-soft:#e6ecf8; --ok:#1f7a3f;
+  --font-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141719; --panel:#1d2124; --ink:#e8eae8; --muted:#9aa3a8; --line:#30363a;
+  --accent:#ff5468; --accent-ink:#1a0005; --accent-soft:#3a1a20; --en:#8db4ff; --en-soft:#1a2540; --ok:#3fae66; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141719; --panel:#1d2124; --ink:#e8eae8; --muted:#9aa3a8; --line:#30363a;
+  --accent:#ff5468; --accent-ink:#1a0005; --accent-soft:#3a1a20; --en:#8db4ff; --en-soft:#1a2540; --ok:#3fae66; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-body);padding:env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+.wrap{max-width:640px;margin:0 auto}
+h1,h2{font-family:var(--font-display);font-weight:700;line-height:1.1;margin:0}
+h1{font-size:2rem} h2{font-size:1.4rem;margin:18px 0 8px}
+header{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:20px 0 10px}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+a{color:var(--accent)}
+nav.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px}
+nav.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px;font:600 1rem var(--font-body);color:var(--muted);cursor:pointer}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,button.btn{font:600 .95rem var(--font-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:44px;max-width:100%}
+button.btn{cursor:pointer}
+button.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.card{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:18px;min-height:280px;display:flex;flex-direction:column;padding:14px 18px;cursor:pointer;user-select:none}
+.card.tyl{background:var(--en-soft)}
+.card .meta{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--muted)}
+.card .side{font:700 .8rem var(--font-body);letter-spacing:.06em;padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.card .tresc{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:16px 0;overflow-wrap:anywhere}
+.card .duzy{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,8vw,2.6rem);line-height:1.1}
+.card .full{color:var(--en);font-weight:600;font-size:1.15rem;margin-top:6px}
+.card .exp{font-size:1.08rem;line-height:1.45;margin-top:12px}
+.card .pl{color:var(--muted);margin-top:10px}
+.card .odc{font-size:.85rem;color:var(--muted);margin-top:10px}
+.card .hint{text-align:center;font-size:.8rem;color:var(--muted)}
+.ocena{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.ocena .big{min-height:60px;font-size:1.15rem;border-radius:14px}
+#pokazOdp{grid-column:1/-1}
+.ocena .nie{border-color:var(--accent);color:var(--accent)}
+.ocena .tak{background:var(--ok);border-color:var(--ok);color:#fff}
+.nawig{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.list b{font-weight:700} ul.list small{display:block;color:var(--muted);font-size:.85rem}
+ul.list button{background:none;border:0;font-size:1.1rem;cursor:pointer;color:var(--ink);min-width:44px;min-height:44px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+audio{width:100%;margin-top:6px}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="muted small"><a href="../" style="color:inherit">← Kurs H.264 i streaming</a> · <a href="../podcast/" style="color:inherit">Codec Talk</a></div><h1>Fiszki wideo</h1></div>
+  <div class="muted small" id="licznik"></div>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="fiszki" aria-selected="true">Fiszki</button>
+  <button role="tab" data-tab="lista" aria-selected="false">Lista</button>
+  <button role="tab" data-tab="sluchaj" aria-selected="false">Słuchaj i pliki</button>
+</nav>
+
+<section id="fiszki">
+  <div class="row">
+    <select id="temat" aria-label="Temat"></select>
+    <select id="tryb" aria-label="Tryb"><option value="srs">Powtórki dnia</option><option value="wszystkie">Przeglądaj wszystkie</option></select>
+    <button class="btn" id="kier" title="Kierunek">Termin → opis</button>
+    <button class="btn" id="dzwiek" aria-pressed="false">🔊</button>
+  </div>
+  <div class="small muted" id="stanDnia" style="margin-top:8px"></div>
+  <div class="card" id="karta" tabindex="0" aria-live="polite">
+    <div class="meta"><span class="side" id="strona"></span><span id="pozycja"></span></div>
+    <div class="tresc" id="tresc"></div>
+    <div class="hint">Dotknij, aby odwrócić · 1 = jeszcze nie, 2 = umiem</div>
+  </div>
+  <div class="ocena">
+    <button class="btn big" id="pokazOdp">Pokaż odpowiedź</button>
+    <button class="btn big nie" id="nie" hidden>✗ Jeszcze nie</button>
+    <button class="btn big tak" id="tak" hidden>✓ Umiem</button>
+  </div>
+  <div class="bar"><i id="pasek"></i></div>
+  <div class="nawig" style="margin-top:12px">
+    <button class="btn" id="wstecz" aria-label="Poprzednia">⏮</button>
+    <button class="btn" id="powtorz" aria-label="Odtwórz">🔊 Odtwórz</button>
+    <button class="btn" id="dalej" aria-label="Następna">⏭</button>
+  </div>
+  <div class="row small muted" style="margin-top:12px">
+    <label>Nowych kart dziennie <select id="nowe"><option>5</option><option>10</option><option selected>15</option><option>25</option><option>40</option></select></label>
+    <button class="btn" id="wiecej">+10 nowych dziś</button>
+  </div>
+</section>
+
+<section id="lista" hidden>
+  <div class="row" style="margin-bottom:8px"><span class="small" id="lStat"></span><button class="btn" id="reset">Zacznij od nowa</button></div>
+  <p class="small muted">Przy każdej karcie: przegródka (0 = nowa lub do powtórki, wyżej = rzadziej) i data następnej powtórki. <span id="syncInfo"></span></p>
+  <ul class="list" id="listaUl"></ul>
+</section>
+
+<section id="sluchaj" hidden>
+  <div class="box">
+    <h2 style="margin-top:0">Powtórka do słuchania</h2>
+    <p class="small">Dla każdej karty: termin (Ryan), 3 sekundy na przypomnienie, objaśnienie (Ava). Jeden plik na temat.</p>
+    <div id="drille"></div>
+  </div>
+  <div class="box">
+    <h2 style="margin-top:0">Pliki</h2>
+    <p><a href="Fiszki_wideo.pdf">PDF</a> (do druku, karty w tabeli) · <a href="Fiszki_wideo.epub">EPUB</a> na czytnik. Te same pliki są na Dysku w folderze „Podcast kodeki/fiszki”.</p>
+    <p class="small muted">Źródło kart: podsumowania odcinków <a href="../podcast/">Codec Talk</a> i streszczenie książki Richardsona o H.264.</p>
+  </div>
+</section>
+</div>
+
+<audio id="au" preload="auto"></audio>
+<script>
+const API='https://nieciecz.taile0bd49.ts.net:8443/sync/',SERWIS='wideo_fiszki';
+let KLUCZ=null;try{const m=location.hash.match(/sync=([\w-]+)/);if(m){localStorage.setItem('nauka_sync_klucz',m[1]);history.replaceState(null,'',location.pathname)}KLUCZ=localStorage.getItem('nauka_sync_klucz')}catch(e){}
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('wfz_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('wfz_'+k,JSON.stringify(v))}catch(e){}}};
+const dz=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
+const DZIS=dz(new Date());
+const dodajDni=n=>dz(Date.now()+n*864e5);
+const INT=[0,1,3,7,14,30,60,120,240];
+const au=$('#au');
+let TEMATY=[],KARTY=[],talia=[],i=0,odwr=false,tWysl=null;
+const U={temat:store.get('temat','all'),tryb:store.get('tryb','srs'),kier:store.get('kier','tf'),dzwiek:store.get('dzwiek',true),nowe:store.get('nowe','15')};
+// stan SRS: C={id:{b:przegródka,d:data powtórki,t:ms zmiany}}, N={data:ile nowych}
+let C=store.get('c',{}),N=store.get('n',{});
+const jestNowa=k=>!C[k.id]||C[k.id].r;const doPowt=k=>!jestNowa(k)&&C[k.id].d<=DZIS;
+const tematNazwa=id=>(TEMATY.find(t=>t.id===id)||{}).n||'';
+
+function zbudujTalie(){
+  const wTemacie=KARTY.filter(k=>U.temat==='all'||k.t===U.temat);
+  if(U.tryb==='wszystkie'){talia=wTemacie.slice();i=Math.min(store.get('poz_'+U.temat,0),Math.max(0,talia.length-1))}
+  else{
+    const due=wTemacie.filter(doPowt).sort((a,b)=>C[a.id].d<C[b.id].d?-1:1);
+    const limit=Math.max(0,parseInt(U.nowe)+store.get('extra_'+DZIS,0)-(N[DZIS]||0));
+    const nowe=wTemacie.filter(jestNowa).slice(0,limit);
+    talia=[];const a=due.slice(),b=nowe.slice();
+    while(a.length||b.length){for(let k=0;k<3&&a.length;k++)talia.push(a.shift());if(b.length)talia.push(b.shift())}
+    i=0;
+  }
+  odwr=false;pokaz();
+}
+function stanDnia(){
+  const w=KARTY.filter(k=>U.temat==='all'||k.t===U.temat);
+  const due=w.filter(doPowt).length,nowe=w.filter(jestNowa).length,opan=w.filter(k=>!jestNowa(k)&&C[k.id].b>=3).length;
+  $('#stanDnia').textContent='Do powtórki dziś: '+due+' · nowe: '+nowe+' · dobrze znane: '+opan+' z '+w.length;
+}
+function przod(){return U.kier==='tf'?'t':'o'}
+function strona(){return odwr?(przod()==='t'?'o':'t'):przod()}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function pokaz(){
+  const k=talia[i],tr=$('#tresc');tr.innerHTML='';stanDnia();
+  if(!k){$('#pokazOdp').hidden=true;$('#nie').hidden=$('#tak').hidden=true;
+    tr.appendChild(el('div','exp',KARTY.length?(U.tryb==='srs'?'Na dziś koniec. Wróć jutro albo dobierz nowe karty niżej.':'Brak kart w tym temacie.'):'Brak fiszek'));
+    $('#pozycja').textContent='';$('#strona').textContent='';$('#pasek').style.width='100%';return}
+  $('#pokazOdp').hidden=odwr;$('#nie').hidden=$('#tak').hidden=!odwr||U.tryb!=='srs';
+  const s=strona();$('#karta').classList.toggle('tyl',odwr);
+  $('#strona').textContent=s==='t'?'TERMIN':'OPIS';
+  if(s==='t'){tr.appendChild(el('div','duzy',k.term));if(odwr&&k.full)tr.appendChild(el('div','full',k.full))}
+  else{if(k.full&&odwr)tr.appendChild(el('div','full',k.full));tr.appendChild(el('div','exp',k.exp));tr.appendChild(el('div','pl','🇵🇱 '+k.pl));
+    if(odwr)tr.appendChild(el('div','odc','Codec Talk, odc. '+k.e+' · '+tematNazwa(k.t)))}
+  if(odwr&&s==='o'&&przod()==='t'){/* termin na przodzie: pokaż go też na odwrocie */tr.insertBefore(el('div','duzy',k.term),tr.firstChild)}
+  $('#pozycja').textContent=(i+1)+' / '+talia.length+(!jestNowa(k)?' · przegr. '+C[k.id].b:' · nowa');
+  $('#pasek').style.width=((i+1)/talia.length*100)+'%';
+  if(U.tryb==='wszystkie')store.set('poz_'+U.temat,i);
+}
+function graj(src){if(!U.dzwiek)return;au.src=src;au.play().catch(()=>{})}
+function grajStrone(){const k=talia[i];if(k)graj('a/'+k.id+'_'+(strona()==='t'?'f':'b')+'.mp3')}
+function odwroc(){odwr=!odwr;pokaz();grajStrone()}
+function ruch(d){au.pause();if(!talia.length)return;i=(i+d+talia.length)%talia.length;odwr=false;pokaz();grajStrone()}
+function ocen(umiem){
+  const k=talia[i];if(!k||U.tryb!=='srs')return;au.pause();
+  const nowa=jestNowa(k);if(nowa)N[DZIS]=(N[DZIS]||0)+1;
+  const b=umiem?Math.min((nowa?0:C[k.id].b)+1,INT.length-1):0;
+  C[k.id]={b,d:umiem?dodajDni(INT[b]):DZIS,t:Date.now()};
+  zapisz();
+  talia.splice(i,1);
+  if(!umiem){talia.splice(Math.min(i+4,talia.length),0,k)} // wraca za kilka kart
+  if(i>=talia.length)i=0;odwr=false;pokaz();grajStrone();rysujListe();
+}
+function zapisz(){store.set('c',C);store.set('n',N);wyslij()}
+// ---------- synchronizacja (klucz nauka_sync_klucz, nowszy wpis wygrywa) ----------
+function scal(a,b){const r={};for(const x of [a,b])for(const id in x||{}){const e=x[id];if(e&&(!r[id]||e.t>r[id].t))r[id]=e}return r}
+function scalN(a,b){const r=Object.assign({},a);for(const d in b||{})r[d]=Math.max(r[d]||0,b[d]);return r}
+const URL_SYNC=KLUCZ?API+KLUCZ+'/'+SERWIS:'';
+function wyslij(){if(!URL_SYNC)return;clearTimeout(tWysl);tWysl=setTimeout(async()=>{try{const r=await fetch(URL_SYNC,{cache:'no-store'});const j=r.ok?await r.json():{};const v=(j&&j.v)||{};C=scal(C,v.c);N=scalN(N,v.n);store.set('c',C);store.set('n',N);
+  const w=await fetch(URL_SYNC,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:{c:C,n:N}})});$('#syncInfo').textContent=w.ok?'Zsynchronizowano.':'Brak połączenia z serwerem.'}catch(e){$('#syncInfo').textContent='Brak połączenia z serwerem.'}},800)}
+async function pobierz(){if(!URL_SYNC){$('#syncInfo').textContent='Zapis tylko w tej przeglądarce (synchronizacja: otwórz raz adres z #sync=<klucz>).';return}
+  try{const r=await fetch(URL_SYNC,{cache:'no-store'});if(!r.ok)throw 0;const v=(await r.json()).v||{};const C2=scal(C,v.c),N2=scalN(N,v.n);
+  const zm=JSON.stringify(C2)!==JSON.stringify(C);C=C2;N=N2;store.set('c',C);store.set('n',N);
+  if(JSON.stringify(scal(v.c||{},C))!==JSON.stringify(v.c||{}))wyslij();if(zm){zbudujTalie();rysujListe()}$('#syncInfo').textContent='Zsynchronizowano.'}catch(e){$('#syncInfo').textContent='Brak połączenia z serwerem.'}}
+function rysujListe(){
+  const ul=$('#listaUl');ul.innerHTML='';const w=KARTY.filter(k=>U.temat==='all'||k.t===U.temat);
+  $('#lStat').textContent=tematNazwa(U.temat)||'Wszystkie tematy';
+  w.forEach(k=>{const li=document.createElement('li');const d=document.createElement('div');
+    d.appendChild(el('b',null,k.term));if(k.full)d.appendChild(document.createTextNode(' · '+k.full));
+    d.appendChild(el('small',null,k.exp));d.appendChild(el('small',null,'🇵🇱 '+k.pl+' · odc. '+k.e+(!jestNowa(k)?' · przegr. '+C[k.id].b+', powtórka '+C[k.id].d:' · nowa')));
+    const b=el('button',null,'🔊');b.setAttribute('aria-label','Odtwórz');b.onclick=()=>{au.src='a/'+k.id+'_f.mp3';au.onended=()=>{au.onended=null;au.src='a/'+k.id+'_b.mp3';au.play().catch(()=>{})};au.play().catch(()=>{})};
+    li.appendChild(d);li.appendChild(b);ul.appendChild(li)});
+}
+let resetKlik=0;
+$('#reset').onclick=()=>{if(Date.now()-resetKlik>4000){resetKlik=Date.now();$('#reset').textContent='Na pewno? Kliknij jeszcze raz';return}
+  const t=Date.now();for(const id in C)C[id]={b:0,d:DZIS,t,r:1};/* r: znów nowa (zapis wygrywa przy synchronizacji) */N={};zapisz();$('#reset').textContent='Wyzerowano';zbudujTalie();rysujListe()};
+// ---------- sterowanie ----------
+$('#karta').onclick=$('#pokazOdp').onclick=odwroc;
+$('#karta').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();odwroc()}};
+$('#tak').onclick=()=>ocen(true);$('#nie').onclick=()=>ocen(false);
+$('#dalej').onclick=()=>ruch(1);$('#wstecz').onclick=()=>ruch(-1);
+$('#powtorz').onclick=()=>{if(!U.dzwiek){U.dzwiek=true;store.set('dzwiek',true);pokazDzwiek()}grajStrone()};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(odwr&&e.key==='1')ocen(false);if(odwr&&e.key==='2')ocen(true);if(e.key==='ArrowRight')ruch(1);if(e.key==='ArrowLeft')ruch(-1)});
+function pokazDzwiek(){$('#dzwiek').textContent=U.dzwiek?'🔊':'🔇';$('#dzwiek').setAttribute('aria-pressed',!U.dzwiek)}
+$('#dzwiek').onclick=()=>{U.dzwiek=!U.dzwiek;store.set('dzwiek',U.dzwiek);if(!U.dzwiek)au.pause();pokazDzwiek()};
+function pokazKier(){$('#kier').textContent=U.kier==='tf'?'Termin → opis':'Opis → termin'}
+$('#kier').onclick=()=>{U.kier=U.kier==='tf'?'ft':'tf';store.set('kier',U.kier);pokazKier();odwr=false;pokaz()};
+$('#temat').onchange=e=>{U.temat=e.target.value;store.set('temat',U.temat);zbudujTalie();rysujListe()};
+$('#tryb').onchange=e=>{U.tryb=e.target.value;store.set('tryb',U.tryb);zbudujTalie()};
+$('#nowe').onchange=e=>{U.nowe=e.target.value;store.set('nowe',U.nowe);zbudujTalie()};
+$('#wiecej').onclick=()=>{store.set('extra_'+DZIS,store.get('extra_'+DZIS,0)+10);U.tryb='srs';$('#tryb').value='srs';zbudujTalie()};
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  for(const s of ['fiszki','lista','sluchaj'])$('#'+s).hidden=s!==b.dataset.tab;
+});
+(async()=>{
+  pokazKier();pokazDzwiek();$('#tryb').value=U.tryb;$('#nowe').value=U.nowe;
+  try{const d=await (await fetch('karty.json',{cache:'no-cache'})).json();TEMATY=d.tematy;KARTY=d.karty}catch(e){}
+  $('#licznik').textContent=KARTY.length+' fiszek';
+  $('#temat').innerHTML='<option value="all">Wszystkie tematy ('+KARTY.length+')</option>'+TEMATY.map((t,n)=>'<option value="'+t.id+'">'+(n+1)+'. '+t.n+' ('+KARTY.filter(k=>k.t===t.id).length+')</option>').join('');
+  if(U.temat!=='all'&&!TEMATY.some(t=>t.id===U.temat))U.temat='all';
+  $('#temat').value=U.temat;
+  $('#drille').innerHTML='';TEMATY.forEach((t,n)=>{const d=el('div',null);d.style.marginTop='10px';d.appendChild(el('b',null,(n+1)+'. '+t.n));
+    const a=document.createElement('audio');a.controls=true;a.preload='none';a.src='drill/fiszki-wideo-'+String(n+1).padStart(2,'0')+'-'+t.id+'.mp3';d.appendChild(a);$('#drille').appendChild(d)});
+  zbudujTalie();rysujListe();pobierz();
+})();
+</script>
+</body>
+</html>
