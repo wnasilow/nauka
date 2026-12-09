@@ -1,0 +1,1558 @@
+{
+"tematy": [
+{
+"id": "basics",
+"n": "Podstawy",
+"ex": "lasagna",
+"m": false
+},
+{
+"id": "numbers",
+"n": "Liczby",
+"ex": "freelancer-rates; difference-of-squares, luhn",
+"m": false
+},
+{
+"id": "includes",
+"n": "Dyrektywa #include",
+"ex": "log-levels",
+"m": false
+},
+{
+"id": "strings",
+"n": "Napisy",
+"ex": "log-levels; raindrops, atbash-cipher",
+"m": false
+},
+{
+"id": "namespaces",
+"n": "Przestrzenie nazw",
+"ex": "last-will",
+"m": false
+},
+{
+"id": "booleans",
+"n": "Wartości logiczne",
+"ex": "pacman-rules",
+"m": false
+},
+{
+"id": "comparisons",
+"n": "Porównania",
+"ex": "vehicle-purchase",
+"m": false
+},
+{
+"id": "if-statements",
+"n": "Instrukcje if",
+"ex": "vehicle-purchase; leap, raindrops",
+"m": false
+},
+{
+"id": "loops",
+"n": "Pętle",
+"ex": "interest-is-interesting; reverse-string, bob",
+"m": false
+},
+{
+"id": "vector-arrays",
+"n": "Wektory i tablice",
+"ex": "making-the-grade; sieve, high-scores",
+"m": false
+},
+{
+"id": "classes",
+"n": "Klasy",
+"ex": "ellens-alien-game; allergies",
+"m": false
+},
+{
+"id": "references",
+"n": "Referencje",
+"ex": "election-day",
+"m": false
+},
+{
+"id": "switch",
+"n": "Instrukcja switch",
+"ex": "troll-the-trolls",
+"m": false
+},
+{
+"id": "enums",
+"n": "Typy wyliczeniowe",
+"ex": "troll-the-trolls; kindergarten-garden",
+"m": false
+},
+{
+"id": "headers",
+"n": "Pliki nagłówkowe",
+"ex": "doctor-data",
+"m": false
+},
+{
+"id": "functions",
+"n": "Funkcje",
+"ex": "lasagna-master",
+"m": false
+},
+{
+"id": "pointers",
+"n": "Wskaźniki",
+"ex": "speedywagon; simple-linked-list",
+"m": false
+},
+{
+"id": "auto",
+"n": "auto",
+"ex": "power-of-troy; alphametics",
+"m": false
+},
+{
+"id": "smart-pointers",
+"n": "Inteligentne wskaźniki",
+"ex": "power-of-troy",
+"m": false
+},
+{
+"id": "literals",
+"n": "Literały",
+"ex": "alphametics",
+"m": false
+},
+{
+"id": "raii",
+"n": "RAII i semantyka przenoszenia",
+"ex": "C++ Talk odc. 4",
+"m": true
+},
+{
+"id": "szablony",
+"n": "Szablony, koncepty, lambdy",
+"ex": "C++ Talk odc. 6",
+"m": true
+},
+{
+"id": "biblioteka",
+"n": "Biblioteka standardowa i ranges",
+"ex": "C++ Talk odc. 7",
+"m": true
+},
+{
+"id": "narzedzia",
+"n": "Typy pomocnicze, błędy, współbieżność",
+"ex": "C++ Talk odc. 2 i 8",
+"m": true
+}
+],
+"karty": [
+{
+"id": "1c9f26237e",
+"t": "basics",
+"term": "Comments (// and /* */)",
+"exp": "Text after // up to the end of the line is ignored by the compiler. Text between /* and */ is ignored too and may span several lines.",
+"code": "// single-line comment\n/* multi-line\n   comment */",
+"pl": "komentarze jednowierszowe i blokowe"
+},
+{
+"id": "dea3a62d7c",
+"t": "basics",
+"term": "Variable declaration",
+"exp": "Declares a variable's type and name, and the type is fixed at compile time. Initialize upon declaration, because reading an uninitialized variable is undefined behavior.",
+"code": "int years{2026};\nint tomatoes = 80;",
+"pl": "deklaracja zmiennej z inicjalizacją"
+},
+{
+"id": "f2aafc9a7f",
+"t": "basics",
+"term": "Brace initialization {}",
+"exp": "List initialization with {} sets values directly and rejects narrowing conversions that could lose data. It is the safer modern choice.",
+"code": "int tomatoes{80};\nint potatoes = 40;",
+"pl": "inicjalizacja w nawiasach klamrowych"
+},
+{
+"id": "0948e5d46d",
+"t": "basics",
+"term": "Narrowing conversion",
+"exp": "A conversion that may lose value or precision, such as double to int. Brace initialization forbids it with a compile error, while = allows it, often with a warning.",
+"code": "int n{3.5}; // error: narrowing\nint m = 3.5; // allowed, becomes 3",
+"pl": "konwersja zawężająca"
+},
+{
+"id": "be6d3891ae",
+"t": "basics",
+"term": "Function definition",
+"exp": "Specifies the return type, name, parameter list and body of a function. A declaration only states the signature, while a definition provides the implementation.",
+"code": "int add(int a, int b) {\n    return a + b;\n}",
+"pl": "definicja funkcji"
+},
+{
+"id": "bcacb5df8f",
+"t": "basics",
+"term": "return statement",
+"exp": "Ends the function and passes a value back to the caller. It is required in non-void functions. The exception is main, which implicitly returns 0 if you omit the statement.",
+"code": "int square(int x) {\n    return x * x;\n}",
+"pl": "instrukcja powrotu z funkcji"
+},
+{
+"id": "1693d86c6b",
+"t": "basics",
+"term": "Arithmetic operators (+ - * / %)",
+"exp": "Binary operators for addition, subtraction, multiplication, division and remainder. Integer division truncates the fraction, and % gives the remainder.",
+"code": "int a = 7 / 2; // 3\nint b = 7 % 2; // 1\ndouble c = 7 / 2.0; // 3.5",
+"pl": "operatory arytmetyczne dodawania, dzielenia, reszty"
+},
+{
+"id": "6a3dadf923",
+"t": "basics",
+"term": "main() function",
+"exp": "The program's entry point, called by the runtime at startup. Every program needs exactly one. It returns int, where 0 signals success, and that return may be omitted.",
+"code": "int main() {\n    return 0;\n}",
+"pl": "funkcja główna programu, punkt wejścia"
+},
+{
+"id": "a147b89a92",
+"t": "numbers",
+"term": "int",
+"exp": "The basic signed integer type. The standard only guarantees at least 16 bits; mainstream platforms use 32 bits, giving roughly -2.1 billion to 2.1 billion. Prefer brace initialization.",
+"code": "int a{9'241};\nint b{-2};",
+"pl": "typ całkowity ze znakiem"
+},
+{
+"id": "346705b2d4",
+"t": "numbers",
+"term": "double",
+"exp": "The default floating-point type for decimal literals like 3.14. It is a binary floating-point type with about 15 to 17 significant decimal digits, so it is approximate, not exact.",
+"code": "double pi{3.14159};\nauto r = 2.0 * pi;",
+"pl": "typ zmiennoprzecinkowy podwójnej precyzji"
+},
+{
+"id": "0639c59e34",
+"t": "numbers",
+"term": "float vs double",
+"exp": "float is single-precision, typically 32 bits with about 6-7 significant digits; double is typically 64 bits with about 15-17. Default to double unless memory or interop requires float.",
+"code": "float f{0.1f};\ndouble d{0.1};",
+"pl": "pojedyncza a podwójna precyzja"
+},
+{
+"id": "954449c136",
+"t": "numbers",
+"term": "Integer division",
+"exp": "Dividing two integers produces an integer result: the fractional part is discarded, truncating toward zero. To get a fractional result, at least one operand must be floating-point.",
+"code": "auto q = 5 / 2;   // 2\nauto r = 5.0 / 2; // 2.5",
+"pl": "dzielenie całkowitoliczbowe"
+},
+{
+"id": "5be92e863e",
+"t": "numbers",
+"term": "Modulo %",
+"exp": "The % operator returns the remainder of integer division, and works only on integer types. Since C++11, the result takes the sign of the dividend, so -7 % 3 is -1.",
+"code": "auto r1 = 5 % 3;   // 2\nauto r2 = -7 % 3;  // -1",
+"pl": "reszta z dzielenia całkowitego"
+},
+{
+"id": "b97ab54807",
+"t": "numbers",
+"term": "Floating-point precision",
+"exp": "Many decimal fractions, like 0.1, cannot be stored exactly in binary, so arithmetic introduces tiny rounding errors. Compare floats with a tolerance, not ==.",
+"code": "#include <cmath>\nbool eq = std::abs((0.1 + 0.2) - 0.3) < 1e-9; // true\nbool raw = (0.1 + 0.2 == 0.3);     // false",
+"pl": "precyzja, błędy zaokrągleń"
+},
+{
+"id": "6f39fc38f4",
+"t": "numbers",
+"term": "static_cast",
+"exp": "An explicit conversion between related types, such as double to int, checked by the compiler. It is preferred over C-style casts because the compiler checks it and the intent is visible.",
+"code": "double pi{3.14};\nint n{static_cast<int>(pi)}; // 3, fraction dropped",
+"pl": "jawne rzutowanie typu"
+},
+{
+"id": "e68a824ae3",
+"t": "numbers",
+"term": "Implicit conversion",
+"exp": "The compiler converts a value to another type automatically, e.g., int to double in 5 * 2.0. Brace initialization forbids narrowing implicit conversions, catching lossy ones like double to int.",
+"code": "int n{3};\ndouble d = n * 1.5; // n is converted to double\nint bad{3.5};       // error: narrowing",
+"pl": "niejawna konwersja typów"
+},
+{
+"id": "c4e72c4750",
+"t": "numbers",
+"term": "std::size_t / unsigned",
+"exp": "std::size_t is an unsigned integer type used for sizes and indices; size() returns it. Unsigned arithmetic wraps modulo 2^N, and mixing signed with unsigned comparisons can give surprising results.",
+"code": "unsigned u{0};\nu = u - 1;         // wraps to the maximum unsigned value\nbool b = -1 < 0u; // false: -1 becomes a huge unsigned value",
+"pl": "typ bez znaku, rozmiary i indeksy"
+},
+{
+"id": "59daef3eac",
+"t": "numbers",
+"term": "Integer overflow",
+"exp": "Signed overflow is undefined behavior, so the compiler may assume it never happens and optimize accordingly. Unsigned overflow is well defined and wraps around modulo 2^N.",
+"code": "int big{2'147'483'647};\nint oops{big + 1}; // undefined behavior",
+"pl": "przepełnienie liczby całkowitej"
+},
+{
+"id": "03bca3a5aa",
+"t": "includes",
+"term": "#include <...>",
+"exp": "Preprocessor directive that inserts another file's content, searching system include directories without checking the local folder first. Used for standard and third-party headers.",
+"code": "#include <vector>\n#include <cmath>\n#include <string>",
+"pl": "dołączanie nagłówka systemowego"
+},
+{
+"id": "cb4623b251",
+"t": "includes",
+"term": "#include \"...\"",
+"exp": "Preprocessor directive that inserts a project header, searching the including file's own directory first. Used for headers you wrote yourself.",
+"code": "#include \"geometry.h\"\n#include <string>\nint area(int w, int h);",
+"pl": "dołączanie lokalnego nagłówka"
+},
+{
+"id": "c980ebef70",
+"t": "includes",
+"term": "Standard library headers (<string>, <vector>, <cmath>)",
+"exp": "Standard headers declare library components, all in namespace std. Include the header for each facility you use, such as <string> for std::string.",
+"code": "#include <string>\n#include <vector>\nstd::vector<std::string> v{\"a\", \"b\"};",
+"pl": "nagłówki biblioteki standardowej"
+},
+{
+"id": "29ebff8ac9",
+"t": "includes",
+"term": "Preprocessor",
+"exp": "Translation stage before compilation that processes lines beginning with #, such as includes, macros and conditionals, transforming the source text. It works on text, not C++ semantics.",
+"code": "#define DEBUG 1\n#ifdef DEBUG\nint x = 1;\n#endif",
+"pl": "preprocesor, dyrektywy przed kompilacją"
+},
+{
+"id": "e6b84054a9",
+"t": "strings",
+"term": "std::string",
+"exp": "A mutable class type from the string header that stores a sequence of characters and manages its own memory. You manipulate it by calling its member functions.",
+"code": "#include <string>\nstd::string name{\"Ada\"};",
+"pl": "klasa łańcucha znaków"
+},
+{
+"id": "ae9c789323",
+"t": "strings",
+"term": "String concatenation +",
+"exp": "The + operator joins strings into a new string object. At least one operand must already be a string object, because two plain string literals cannot be added.",
+"code": "std::string first{\"Ada\"}, last{\"Lovelace\"};\nstd::string full = first + \" \" + last; // \"Ada Lovelace\"",
+"pl": "konkatenacja napisów operatorem +"
+},
+{
+"id": "bdb47256a7",
+"t": "strings",
+"term": "std::string::find",
+"exp": "A member function that searches for a substring and returns the zero-based index of its first occurrence. If nothing matches, it returns npos.",
+"code": "std::string s{\"apple released a new app!\"};\nauto pos = s.find(\"!\"); // 24",
+"pl": "wyszukiwanie podciągu w napisie"
+},
+{
+"id": "c5d92151ae",
+"t": "strings",
+"term": "std::string::substr",
+"exp": "A member function that returns a new string copied from a start index, optionally limited to a given length. Without a length, it runs to the end of the string.",
+"code": "std::string m{\"haunted books\"};\nstd::string ghost = m.substr(8, 3); // \"boo\"",
+"pl": "zwraca fragment napisu"
+},
+{
+"id": "6737efcdde",
+"t": "strings",
+"term": "std::string::npos",
+"exp": "A special constant meaning 'no position', returned by find when nothing matches. Compare the result against it, never against zero or -1.",
+"code": "auto pos = s.find(\"xyz\");\nif (pos == std::string::npos) { /* not found */ }",
+"pl": "stała oznaczająca brak pozycji"
+},
+{
+"id": "9fd9ed0395",
+"t": "strings",
+"term": "size() / length()",
+"exp": "Both member functions return the number of characters in the string as an unsigned integer. They are identical; size is the name shared with other containers.",
+"code": "std::string s{\"hello\"};\nauto n = s.length(); // 5",
+"pl": "liczba znaków w napisie"
+},
+{
+"id": "44fdeee031",
+"t": "strings",
+"term": "std::to_string",
+"exp": "A free function that converts a number, such as an integer or a double, into a string. Doubles print with six decimal places, so 92.0 becomes 92.000000.",
+"code": "int num{92};\nstd::string msg = std::to_string(num) + \" items\"; // \"92 items\"",
+"pl": "konwersja liczby na napis"
+},
+{
+"id": "c1db24c491",
+"t": "strings",
+"term": "String comparison ==",
+"exp": "The == operator compares two strings character by character and yields true only when their contents are identical. Relational operators like < compare alphabetically.",
+"code": "std::string a{\"cat\"}, b{\"dog\"};\nbool same = a == \"cat\"; // true\nbool less = a < b; // true",
+"pl": "porównywanie napisów operatorem =="
+},
+{
+"id": "3358084038",
+"t": "strings",
+"term": "char vs std::string",
+"exp": "A char holds exactly one character and uses single quotes, while a string literal uses double quotes and may hold any number of characters. Confusing them causes compile errors.",
+"code": "char c{'A'};        // exactly one character\nstd::string s{\"A\"}; // text, any length",
+"pl": "pojedynczy znak kontra napis"
+},
+{
+"id": "1def4c08d7",
+"t": "strings",
+"term": "Escape sequences (\\n, \\t)",
+"exp": "Backslash sequences inside literals stand for special characters: \\n inserts a newline and \\t a horizontal tab. A real backslash is written as \\\\.",
+"code": "std::string s{\"line1\\nline2\\tend\"};",
+"pl": "sekwencje ucieczki w literałach"
+},
+{
+"id": "0e5e6dfcc2",
+"t": "namespaces",
+"term": "namespace",
+"exp": "Named scope that groups declarations such as functions, classes and variables, so identical names in different namespaces do not collide. Members are reached through the namespace name and the scope-resolution operator.",
+"code": "namespace geometry {\n    double area(double r) { return 3.14159 * r * r; }\n}\ndouble a{geometry::area(2.0)};",
+"pl": "przestrzeń nazw"
+},
+{
+"id": "7e6eb71ce0",
+"t": "namespaces",
+"term": "Scope resolution operator ::",
+"exp": "Binary operator that qualifies a name with the scope it belongs to, such as a namespace or class. With no left operand it refers to the global namespace.",
+"code": "int x{5};\nnamespace n { int x{7}; }\nint y{n::x + ::x};",
+"pl": "operator rozwiązywania zakresu"
+},
+{
+"id": "4c31a2af8a",
+"t": "namespaces",
+"term": "Nested namespaces (a::b)",
+"exp": "A namespace declared inside another one, forming a hierarchy that helps structure large codebases. The full name chains the outer and inner names with the scope-resolution operator.",
+"code": "namespace a::b { // C++17 syntax\n    int f() { return 1; }\n}\nint r{a::b::f()};",
+"pl": "zagnieżdżone przestrzenie nazw"
+},
+{
+"id": "c79e6b85c7",
+"t": "namespaces",
+"term": "using declaration",
+"exp": "Brings a single name from a namespace into the current scope, so it can be used without its qualifier. Unlike a using directive, it imports only that one name.",
+"code": "namespace m { int f() { return 2; } }\nusing m::f;\nint r{f()};",
+"pl": "deklaracja using dla pojedynczej nazwy"
+},
+{
+"id": "ff719e90c5",
+"t": "namespaces",
+"term": "using namespace std (why to avoid)",
+"exp": "A using-directive that dumps all of std into the global scope, risking name clashes with your code and other libraries. Harmful in headers; prefer qualified names or specific using-declarations.",
+"code": "using namespace std;\nvector<int> v{1, 2};   // works, but pollutes global scope\nstd::vector<int> w{3}; // preferred",
+"pl": "dyrektywa using: zaśmiecanie przestrzeni globalnej"
+},
+{
+"id": "1957797865",
+"t": "namespaces",
+"term": "Anonymous namespace",
+"exp": "An unnamed namespace whose contents are visible only inside the current translation unit, similar to static for internal linkage. It is the modern way to hide helper names from other files.",
+"code": "namespace {\n    int helper() { return 3; }\n}\nint r{helper()};",
+"pl": "anonimowa przestrzeń nazw"
+},
+{
+"id": "e1710e5d44",
+"t": "booleans",
+"term": "bool",
+"exp": "The boolean type with exactly two values, true and false. Numbers and pointers convert to bool in a logical context: nonzero and non-null become true, zero and nullptr become false.",
+"code": "bool ok = true;\nbool bad = false;\nbool fromInt = 42;  // true, any non-zero",
+"pl": "typ logiczny, wartości true i false"
+},
+{
+"id": "cc24a3f8a9",
+"t": "booleans",
+"term": "Logical AND &&",
+"exp": "Operator && yields true only when both operands are true. It binds more tightly than ||, so a || b && c groups as a || (b && c).",
+"code": "bool a = true && false;  // false\nbool b = (5 > 3) && (2 < 1);  // false\nbool c = true && !false;  // true",
+"pl": "koniunkcja logiczna"
+},
+{
+"id": "ff783dea1d",
+"t": "booleans",
+"term": "Logical OR ||",
+"exp": "Operator || yields true when at least one operand is true. It has lower precedence than &&, so a || b && c groups as a || (b && c).",
+"code": "bool a = false || true;  // true\nbool b = false || false;  // false\nbool c = true || false && false;  // true",
+"pl": "alternatywa logiczna"
+},
+{
+"id": "8981b9c570",
+"t": "booleans",
+"term": "Logical NOT !",
+"exp": "Operator ! inverts a boolean: it yields true for false and false for true. It is a unary operator with the highest precedence among the logical operators.",
+"code": "bool a = !true;  // false\nbool b = !(1 > 2);  // true\nbool c = !true && false;  // false",
+"pl": "negacja logiczna"
+},
+{
+"id": "db7757d022",
+"t": "booleans",
+"term": "Short-circuit evaluation",
+"exp": "The right operand of && or || is evaluated only when needed: && skips it if the left side is false, || skips it if the left side is true. Useful for guarding against errors.",
+"code": "int x = 0;\nbool safe = x != 0 && 10 / x > 1;  // false, no division\nbool ok = x == 0 || 10 / x > 1;  // true, no division",
+"pl": "ewaluacja skrócona (zwarcie)"
+},
+{
+"id": "d1f79f6c71",
+"t": "comparisons",
+"term": "Comparison operators (== != < > <= >=)",
+"exp": "The operators ==, !=, <, >, <= and >= compare two values and always yield a bool. Equality operators test sameness, while the others test ordering, for numbers and strings.",
+"code": "int a{3};\nbool x = a != 4; // true\nbool y = a >= 3; // true",
+"pl": "operatory porównania"
+},
+{
+"id": "8086a573eb",
+"t": "comparisons",
+"term": "Comparing strings",
+"exp": "Compare std::string objects directly: == checks content and < orders them lexicographically, like a dictionary. Comparing two plain string literals instead compares their addresses, which is a trap.",
+"code": "std::string a{\"abc\"};\nbool x = a == \"abc\"; // true\nbool y = a < \"abd\"; // true",
+"pl": "porównywanie napisów"
+},
+{
+"id": "7218e6257f",
+"t": "comparisons",
+"term": "Comparing floating-point numbers",
+"exp": "Floating-point results are approximate, so == on computed values is unreliable. Test whether the absolute difference is below a small tolerance, scaled to the magnitude of the numbers.",
+"code": "#include <cmath>\ndouble a = 0.1 + 0.2;\nbool x = a == 0.3; // false\nbool y = std::abs(a - 0.3) < 1e-9; // true",
+"pl": "porównywanie liczb zmiennoprzecinkowych"
+},
+{
+"id": "a4fc243e3b",
+"t": "if-statements",
+"term": "if / else if / else",
+"exp": "Runs the first branch whose condition is true. Later conditions are checked only if earlier ones fail, and the final else catches everything left.",
+"code": "if (n > 0) return 1;\nelse if (n < 0) return -1;\nelse return 0;",
+"pl": "łańcuch warunków if-else"
+},
+{
+"id": "f357ee0e2f",
+"t": "if-statements",
+"term": "Ternary operator ?:",
+"exp": "Conditional expression that chooses one of two values by a condition. Both results need a common type. Unlike if, it yields a value usable in initialization.",
+"code": "const int abs_n{n < 0 ? -n : n};\nauto s = count == 1 ? \"element\" : \"elements\";",
+"pl": "operator warunkowy (wyrażenie warunkowe)"
+},
+{
+"id": "815bc4f0ab",
+"t": "if-statements",
+"term": "if with initializer (C++17)",
+"exp": "Declares variables in the if statement's scope, initialized before the condition is evaluated. They stay alive through every branch, including else, and are destroyed after the whole chain.",
+"code": "if (auto it = m.find(k); it != m.end()) {\n    use(it->second);\n}",
+"pl": "inicjalizacja w instrukcji if"
+},
+{
+"id": "4a4c93e0fb",
+"t": "loops",
+"term": "while loop",
+"exp": "Repeats its body while the condition is true; the condition is checked before each pass, so the body may run zero times. Good when the iteration count is unknown beforehand.",
+"code": "int n{3};\nwhile (n > 0) {\n  --n;\n}",
+"pl": "pętla z warunkiem na początku"
+},
+{
+"id": "a4518a8891",
+"t": "loops",
+"term": "do-while loop",
+"exp": "Runs its body first and then checks the condition, so the body always executes at least once. Note the semicolon after the closing while condition.",
+"code": "int x{0};\ndo {\n  ++x;\n} while (x < 0); // body ran once, x is 1",
+"pl": "pętla z warunkiem na końcu"
+},
+{
+"id": "a4015adc2f",
+"t": "loops",
+"term": "for loop",
+"exp": "Packs initialization, condition and per-iteration step into one header, ideal for counted loops. Each of the three header parts may be left empty.",
+"code": "int sum{0};\nfor (int i{1}; i < 10; ++i) sum += i;",
+"pl": "pętla for z licznikiem"
+},
+{
+"id": "aec1fd2ce3",
+"t": "loops",
+"term": "Range-based for",
+"exp": "Iterates directly over each element of a range such as a vector or array, without manual indexing. Use auto& to modify elements and const auto& to avoid copies.",
+"code": "std::vector<int> v{1, 2, 3};\nfor (auto& x : v) {\n  x *= 2;\n}",
+"pl": "pętla po zakresie elementów"
+},
+{
+"id": "4b53037f55",
+"t": "loops",
+"term": "++i vs i++",
+"exp": "The prefix form increments first and yields the new value; the postfix form yields the old value and then increments. Prefer the prefix form, since the postfix may copy for class types.",
+"code": "int a{3};\nint b{++a}; // b is 4, a is 4\nint c{a++}; // c is 4, a is 5",
+"pl": "preinkrementacja vs postinkrementacja"
+},
+{
+"id": "e9228c7db3",
+"t": "loops",
+"term": "break",
+"exp": "Immediately exits the innermost enclosing loop or switch, transferring control to the statement after it. Only the nearest loop is affected, not outer loops.",
+"code": "for (int i{0}; ; ++i) {\n  if (i == 5) break;\n}",
+"pl": "przerwanie pętli lub switch"
+},
+{
+"id": "9732e19b7f",
+"t": "loops",
+"term": "continue",
+"exp": "Skips the rest of the current iteration and jumps to the next one, while the loop itself keeps running. In a for loop, the step expression still runs before the next check.",
+"code": "int sum{0};\nfor (int i{0}; i < 7; ++i) {\n  if (i % 2 == 1) continue;\n  sum += i; // sum is 12\n}",
+"pl": "pominięcie bieżącej iteracji"
+},
+{
+"id": "4a73aeaac6",
+"t": "vector-arrays",
+"term": "std::vector",
+"exp": "A resizable, contiguous container of one element type that stores its elements in a heap block and grows at runtime. Random access is as fast as a plain C array.",
+"code": "#include <vector>\nstd::vector<int> countdown {3, 2, 1};\ncountdown.push_back(0);",
+"pl": "kontener sekwencyjny o zmiennym rozmiarze"
+},
+{
+"id": "668beb022d",
+"t": "vector-arrays",
+"term": "std::array",
+"exp": "A fixed-size container whose length is part of its type, so the size is known at compile time. It stores its elements inline, with no heap allocation, and behaves like a regular value.",
+"code": "#include <array>\nstd::array<int, 3> a {1, 2, 3};\na.size(); // 3",
+"pl": "kontener o stałym rozmiarze"
+},
+{
+"id": "abe461ff33",
+"t": "vector-arrays",
+"term": "C-style array",
+"exp": "The built-in array inherited from C, declared with brackets. It has no bounds checking and decays to a pointer when passed to functions, losing its size; prefer the standard array wrapper.",
+"code": "int a[3] = {1, 2, 3};\nint* p = a; // a decays to a pointer to its first element",
+"pl": "tablica w stylu C"
+},
+{
+"id": "c369feef45",
+"t": "vector-arrays",
+"term": "push_back",
+"exp": "Adds an element to the end of a vector, copying or moving the argument in and growing storage if needed. Amortized cost is constant, so repeated calls in a loop stay efficient.",
+"code": "std::vector<int> v;\nv.push_back(42); // copies or moves the value in",
+"pl": "dodawanie na koniec wektora"
+},
+{
+"id": "138b0d672d",
+"t": "vector-arrays",
+"term": "emplace_back",
+"exp": "Constructs a new element directly at the end of a vector from the given arguments, skipping the temporary push_back would otherwise build. Useful when you have constructor arguments, not a ready object.",
+"code": "std::vector<std::string> v;\nv.emplace_back(3, 'x'); // string(3, 'x') is built in place",
+"pl": "konstrukcja elementu na miejscu"
+},
+{
+"id": "9c1287f689",
+"t": "vector-arrays",
+"term": "operator[] vs at()",
+"exp": "The bracket operator returns a reference to the element at an index without checking bounds, so an invalid index is undefined behavior. The at function checks the range and throws an out-of-range exception.",
+"code": "std::vector<int> v {1, 2, 3};\nv[1] = 5; // no check: UB if index >= size()\nv.at(7);  // throws out_of_range",
+"pl": "dostęp [] bez kontroli zakresu vs at()"
+},
+{
+"id": "4f079473aa",
+"t": "vector-arrays",
+"term": "size()",
+"exp": "Returns the number of elements currently stored in the container, as an unsigned integer type. Comparing it with a signed int can trigger warnings, so use matching types in loops.",
+"code": "std::vector<int> v {3, 2, 1};\nfor (std::size_t i = 0; i < v.size(); ++i) v[i] *= 2;",
+"pl": "liczba elementów, typ bez znaku"
+},
+{
+"id": "6467b77e05",
+"t": "vector-arrays",
+"term": "Capacity vs size / reserve()",
+"exp": "Size is the number of elements in use; capacity is how many elements fit before the vector must reallocate. reserve(n) guarantees room for n elements without changing size, avoiding repeated reallocations.",
+"code": "std::vector<int> v;\nv.reserve(100); // size() == 0, capacity() >= 100\nv.push_back(1); // no reallocation needed yet",
+"pl": "pojemność vs rozmiar; rezerwacja pamięci"
+},
+{
+"id": "b0ec142999",
+"t": "classes",
+"term": "class",
+"exp": "User-defined type that bundles data members and member functions, with members private by default. Declared with the class keyword and terminated by a semicolon.",
+"code": "class Wizard {\n  int damage{5};\n};",
+"pl": "typ zdefiniowany przez użytkownika"
+},
+{
+"id": "8d9bbd7ba9",
+"t": "classes",
+"term": "struct vs class",
+"exp": "Both keywords create the same kind of type with the same features. The only default difference: struct members are public, class members are private. Use struct for plain data aggregates.",
+"code": "struct Point { int x; int y; };\nclass Hidden { int x; };",
+"pl": "domyślny dostęp: publiczny vs prywatny"
+},
+{
+"id": "1f42d48e9a",
+"t": "classes",
+"term": "Member variable",
+"exp": "A variable declared inside a class that stores part of each object's state. Each object has its own copy, accessed with the dot operator. Give it a default value at declaration.",
+"code": "class Wizard {\n  std::string name{};\n  int damage{5};\n};",
+"pl": "zmienna składowa (pole klasy)"
+},
+{
+"id": "b886b8de46",
+"t": "classes",
+"term": "Member function",
+"exp": "A function declared inside a class that operates on that object's data. Called with the dot operator on an object, and can access its member variables directly.",
+"code": "class Wizard {\n  int cast_spell() { return damage; }\n  int damage{5};\n};",
+"pl": "funkcja składowa (metoda)"
+},
+{
+"id": "ed9e16dd75",
+"t": "classes",
+"term": "public / private",
+"exp": "Access specifiers controlling who may use class members. Public members are usable from anywhere; private members only from inside the class's own member functions. Classes default to private.",
+"code": "class W { public: int get() { return d; } private: int d{5}; };",
+"pl": "specyfikatory dostępu: publiczny/prywatny"
+},
+{
+"id": "5dfd394957",
+"t": "classes",
+"term": "Constructor",
+"exp": "Special member function with the class's name and no return type, run automatically when an object is created. Used to initialize members; a class can have several overloads.",
+"code": "Wizard(int hp) : hp_{hp} {}\nWizard el{100}; // calls the constructor",
+"pl": "konstruktor (inicjalizacja obiektu)"
+},
+{
+"id": "1d01dc3758",
+"t": "classes",
+"term": "Member initializer list",
+"exp": "Comma-separated list after the constructor's parameter list, after a colon, that initializes members directly before the constructor body runs. Preferred over assignment in the body, and required for const and reference members.",
+"code": "Wizard(std::string n, int d)\n  : name{n}, damage{d} {}",
+"pl": "lista inicjalizacyjna konstruktora"
+},
+{
+"id": "ac56f8f5f8",
+"t": "classes",
+"term": "Default constructor",
+"exp": "A constructor callable with no arguments, either user-declared or generated by the compiler if no constructors are declared. Members get their default member initializers or are default-initialized.",
+"code": "Wizard() = default;\nWizard w{}; // calls default constructor",
+"pl": "konstruktor domyślny (bez argumentów)"
+},
+{
+"id": "d1a641de2f",
+"t": "classes",
+"term": "this pointer",
+"exp": "Implicit pointer available inside non-static member functions, pointing to the object the function was called on. Written this->member, though it is usually optional.",
+"code": "class Wizard {\n  int damage{5};\n  void set(int d) { this->damage = d; }\n};",
+"pl": "wskaźnik na bieżący obiekt"
+},
+{
+"id": "b150f165dc",
+"t": "classes",
+"term": "Encapsulation",
+"exp": "Bundling data with the functions that operate on it, and hiding internal state behind a public interface. Keeps invariants enforced in one place so the object stays valid.",
+"code": "class W { int d{5}; public: void set(int v) { if (v >= 0) d = v; } };",
+"pl": "hermetyzacja (ukrywanie stanu)"
+},
+{
+"id": "975b2476fc",
+"t": "classes",
+"term": "const member function",
+"exp": "A member function promising not to modify the object's state; declared with const after the parameter list. Only const member functions can be called on const objects.",
+"code": "class Wizard {\n  int get_damage() const { return damage; }\n  int damage{5};\n};",
+"pl": "metoda stała, nie modyfikuje obiektu"
+},
+{
+"id": "499acf1afa",
+"t": "references",
+"term": "Reference (T&)",
+"exp": "An alias for an existing object: a second name bound to the same storage, so changes made through it affect the original. Declared with & after the type.",
+"code": "int balance{1000};\nint& budget{balance};\nbudget -= 301;\n// balance is now 699",
+"pl": "referencja (alias) do obiektu"
+},
+{
+"id": "1437c73eac",
+"t": "references",
+"term": "Pass by value",
+"exp": "The function receives its own copy of the argument, so changes inside it never reach the caller's variable. Costly for large types.",
+"code": "void greet(std::string name) {\n    name += \"!\";  // modifies the copy only\n}",
+"pl": "przekazywanie przez wartość (kopia)"
+},
+{
+"id": "422e97d95d",
+"t": "references",
+"term": "Pass by reference",
+"exp": "The parameter is a reference to the caller's object, so the function can modify that object directly. Declared with & in the parameter list.",
+"code": "void increase(int& level) {\n    level += 500;\n}",
+"pl": "przekazywanie przez referencję"
+},
+{
+"id": "f6f03a3ca2",
+"t": "references",
+"term": "Pass by const reference",
+"exp": "The function reads the caller's object without copying it and cannot modify it. Preferred for large read-only parameters such as std::string or std::vector.",
+"code": "void print(const std::string& s) {\n    std::cout << s;\n}",
+"pl": "przekazanie przez stałą referencję"
+},
+{
+"id": "7724aa6486",
+"t": "references",
+"term": "void return type",
+"exp": "Declares a function that returns no value. Used when the result is delivered through reference parameters or side effects instead.",
+"code": "void reset(int& counter) {\n    counter = 0;\n}",
+"pl": "typ zwracany void (brak wyniku)"
+},
+{
+"id": "f1590b350c",
+"t": "references",
+"term": "References cannot be reseated or null",
+"exp": "A reference must be bound to an object when declared and always refers to that same object. Assigning to it changes the referred value, not the binding.",
+"code": "int a{1};\nint b{2};\nint& r{a};\nr = b;  // a becomes 2; r still refers to a",
+"pl": "referencja nie może być przepięta ani pusta"
+},
+{
+"id": "e9f52cf052",
+"t": "switch",
+"term": "switch statement",
+"exp": "A statement that picks one branch by comparing an integer-like value against case labels. It is a shorter alternative to long if-else if chains.",
+"code": "switch (n) {\n    case 1: ++count; break;\n    default: ++other;\n}",
+"pl": "instrukcja switch (wielokrotny wybór)"
+},
+{
+"id": "9b23e739c4",
+"t": "switch",
+"term": "case label",
+"exp": "A label marking where execution starts when the switch value equals that constant. It must be a constant expression, and each value can appear only once.",
+"code": "switch (n) {\n    case 1:\n    case 2: ++x; break;\n}",
+"pl": "etykieta przypadku (case)"
+},
+{
+"id": "21636225fa",
+"t": "switch",
+"term": "default label",
+"exp": "The label that runs when no case label matches the switch value. It may appear anywhere, though it is usually placed last.",
+"code": "switch (n) {\n    case 1: x = 10; break;\n    default: x = 0;\n}",
+"pl": "etykieta domyślna (default)"
+},
+{
+"id": "c68586cf63",
+"t": "switch",
+"term": "Fall-through",
+"exp": "Execution continuing from one case into the next when a branch lacks break or return. It is often unintended, and compilers may warn about it.",
+"code": "switch (n) {\n    case 1: x = 5;  // falls through\n    case 2: x = 7; break;\n}",
+"pl": "przejście do kolejnej etykiety (fall-through)"
+},
+{
+"id": "431ce40732",
+"t": "switch",
+"term": "[[fallthrough]]",
+"exp": "A C++17 attribute that tells the compiler a missing break is intentional. It silences fall-through warnings and documents the intent for readers.",
+"code": "switch (n) {\n    case 1: x = 5;\n        [[fallthrough]];\n    case 2: x = 7; break;\n}",
+"pl": "atrybut celowego przejścia"
+},
+{
+"id": "5361cd05e6",
+"t": "enums",
+"term": "enum class (scoped enum)",
+"exp": "A scoped enumeration: its enumerators live in the enum's own scope and never clash with other names. They must be accessed through the enum name and the :: qualifier.",
+"code": "enum class Color { red, green };\nColor c{Color::red};",
+"pl": "zakresowe wyliczenie (enum class)"
+},
+{
+"id": "7d56415301",
+"t": "enums",
+"term": "Unscoped enum",
+"exp": "Classic enumeration whose enumerators leak into the enclosing scope, so names can't repeat. They implicitly convert to integers, allowing surprising comparisons between unrelated enums.",
+"code": "enum Citrus { lemons, oranges };\nenum IceCream { walnut, apples };\nbool eq{apples == oranges}; // true",
+"pl": "wyliczenie bez zakresu"
+},
+{
+"id": "1da6473348",
+"t": "enums",
+"term": "Underlying type of an enum",
+"exp": "The integer type that stores an enum's values, chosen by the compiler by default. You can fix it explicitly after a colon, which is useful for controlling size.",
+"code": "enum class Level : unsigned char { low, high };\nstatic_assert(sizeof(Level) == 1);",
+"pl": "typ bazowy wyliczenia"
+},
+{
+"id": "7f94209193",
+"t": "enums",
+"term": "Converting an enum to int",
+"exp": "Scoped enums need an explicit cast to become integers, while unscoped enums convert implicitly. In C++23, the to_underlying helper gives the underlying value clearly.",
+"code": "enum class Color : int { red = 2 };\nint v{static_cast<int>(Color::red)};\n// C++23: std::to_underlying(Color::red)",
+"pl": "konwersja wyliczenia na int"
+},
+{
+"id": "c25f0b89c0",
+"t": "headers",
+"term": "Header file (.h)",
+"exp": "A file that declares what a module offers, such as functions, classes and types, without their implementation. Other files include it to use these names. Usually ends in .h, though .hpp is also common.",
+"code": "// quick_math.h\n#pragma once\n\ndouble super_root(double x, int n);",
+"pl": "plik nagłówkowy (interfejs)"
+},
+{
+"id": "162724ed7e",
+"t": "headers",
+"term": "Source file (.cpp)",
+"exp": "A file holding the definitions, meaning the implementation of what the header declares. It begins by including its own header, so the compiler checks that both halves agree.",
+"code": "#include \"quick_math.h\"\n\ndouble quick_math::super_root(double x, int n) { return x; }",
+"pl": "plik źródłowy (implementacja)"
+},
+{
+"id": "2aa3c51498",
+"t": "headers",
+"term": "Declaration vs definition",
+"exp": "A declaration tells the compiler that a name exists and what type it has. A definition also provides the body or storage. A name may be declared many times but defined once.",
+"code": "extern int counter;  // declaration\nint counter = 0;     // definition",
+"pl": "deklaracja a definicja"
+},
+{
+"id": "1f7456bc66",
+"t": "headers",
+"term": "Include guard (#ifndef/#define/#endif)",
+"exp": "A preprocessor pattern that makes a header's contents take effect only once per compilation unit. The first inclusion defines a unique macro, so later inclusions skip the contents.",
+"code": "#ifndef MY_HEADER_H\n#define MY_HEADER_H\n// declarations here\n#endif",
+"pl": "strażnik dołączania nagłówka"
+},
+{
+"id": "cf26766af9",
+"t": "headers",
+"term": "#pragma once",
+"exp": "A widely supported compiler directive, though not part of the standard, that stops a header being included twice. It needs no macro name, so nothing can clash.",
+"code": "#pragma once\n\nclass Shape;",
+"pl": "dyrektywa #pragma once"
+},
+{
+"id": "e7f5a4ee2f",
+"t": "headers",
+"term": "Forward declaration",
+"exp": "A statement that announces a name, such as a class or function, before its full definition appears. It is enough for pointers, references and declarations, but not for using members or object sizes.",
+"code": "class Engine;\n\nvoid start(Engine* e);  // pointer is fine, type incomplete",
+"pl": "deklaracja wyprzedzająca"
+},
+{
+"id": "8999ddd133",
+"t": "headers",
+"term": "One Definition Rule (ODR)",
+"exp": "Within a program, each non-inline entity may have only one definition, though identical inline functions and templates may appear in several translation units. Violations often cause linker errors or silent misbehavior.",
+"code": "// util.h, included by a.cpp and b.cpp\nint counter = 0;  // linker error: multiple definitions",
+"pl": "reguła jednej definicji"
+},
+{
+"id": "221299e9a6",
+"t": "functions",
+"term": "Function overloading",
+"exp": "Several functions may share one name if their parameter lists differ in number or type, so they perform similar tasks. The return type is not part of the signature.",
+"code": "void play_sound(char note);\nvoid play_sound(int jianpu);\nvoid play_sound(std::string solfege, double duration);",
+"pl": "przeciążanie funkcji"
+},
+{
+"id": "2bc3f22312",
+"t": "functions",
+"term": "Default arguments",
+"exp": "A parameter can be given a default value in the declaration, so callers may omit trailing arguments. If one parameter has a default, all parameters to its right must have one too.",
+"code": "void log_msg(std::string msg, int level = 1);\nlog_msg(\"start\");        // level == 1\nlog_msg(\"oops\", 3);      // level == 3",
+"pl": "argumenty domyślne"
+},
+{
+"id": "8503b2e772",
+"t": "functions",
+"term": "const parameter",
+"exp": "Adding const to a parameter promises the function won't modify it. Taking a const reference avoids copying large objects while keeping them read-only.",
+"code": "std::size_t word_count(const std::string& text);\nauto n = word_count(\"hello world\"); // text cannot be changed inside",
+"pl": "referencja do stałej"
+},
+{
+"id": "7bca5957ec",
+"t": "functions",
+"term": "Function declaration (prototype)",
+"exp": "A declaration announces a function's name, return type and parameter list without its body. It lets you call the function before its definition, and separates interface from implementation.",
+"code": "double area(double r); // declaration (prototype)\nauto a = area(2.0);    // legal: definition may come later\n",
+"pl": "deklaracja funkcji (prototyp)"
+},
+{
+"id": "61b057d6f9",
+"t": "pointers",
+"term": "Pointer (T*)",
+"exp": "A variable that stores the address of an object of type T. Raw pointers are not initialized automatically, so always initialize them, for example to a null value.",
+"code": "int x{42};\nint* p{&x};",
+"pl": "wskaźnik do typu T"
+},
+{
+"id": "935c9950f9",
+"t": "pointers",
+"term": "Address-of operator &",
+"exp": "Prefix & applied to an object yields its memory address, which can be stored in a pointer of matching type. It applies to lvalues.",
+"code": "int n{7};\nint* p{&n}; // address of n",
+"pl": "operator pobrania adresu"
+},
+{
+"id": "e59c294c64",
+"t": "pointers",
+"term": "Dereference operator *",
+"exp": "Prefix * applied to a pointer accesses the object it points to, and can be used to read or assign it. Dereferencing nullptr or a dangling pointer is undefined behavior.",
+"code": "int n{7};\nint* p{&n};\n*p = 9; // n is now 9",
+"pl": "operator wyłuskania (dereferencji)"
+},
+{
+"id": "d73af2c832",
+"t": "pointers",
+"term": "nullptr",
+"exp": "A keyword of type std::nullptr_t representing a null pointer. It replaces the older 0 and NULL, and converts to any pointer type but not to integers.",
+"code": "int* p{nullptr};\nif (!p) { /* nothing to use */ }",
+"pl": "pusty wskaźnik (wartość zerowa)"
+},
+{
+"id": "c1296c99d2",
+"t": "pointers",
+"term": "Arrow operator ->",
+"exp": "Shorthand for (*ptr).member: it accesses a member of the object a pointer points to. It also works for user-defined pointer-like types that overload operator->, such as smart pointers.",
+"code": "struct Hero { int hp{}; };\nHero h{100};\nHero* p{&h};\np->hp -= 10; // same as (*p).hp",
+"pl": "operator dostępu do składowej przez wskaźnik"
+},
+{
+"id": "6c5f947449",
+"t": "pointers",
+"term": "Pointer arithmetic",
+"exp": "Adding or subtracting an integer moves a pointer by that many elements of its type, not bytes. It is valid only within one array (or one past its end); going outside is undefined behavior.",
+"code": "int a[]{10, 20, 30};\nint* p{a};\nint third{*(p + 2)}; // 30",
+"pl": "arytmetyka wskaźników"
+},
+{
+"id": "b0ca7d4204",
+"t": "pointers",
+"term": "Pointers vs references",
+"exp": "Pointers can be reassigned, can point to nothing (nullptr), and need explicit dereferencing. References must bind to an object at creation, can never be null, and cannot be reseated.",
+"code": "int a{1}, b{2};\nint* p{&a};\np = &b; // pointer reseated\nint& r{a}; // reference stays bound to a",
+"pl": "wskaźniki a referencje"
+},
+{
+"id": "982dfdb082",
+"t": "pointers",
+"term": "new and delete",
+"exp": "new allocates an object on the heap and returns a pointer to it; delete destroys it and frees the memory. Pair every new with one delete, and new[] with delete[].",
+"code": "int* p{new int{5}};\n// ... use *p ...\ndelete p;",
+"pl": "alokacja i zwalnianie sterty"
+},
+{
+"id": "b0b5252ddb",
+"t": "pointers",
+"term": "Dangling pointer",
+"exp": "A pointer still holding the address of an object that was destroyed or freed. Using it is undefined behavior; destruction does not reset it, so null it manually.",
+"code": "int* p{new int{1}};\ndelete p;\n// p still holds the old address",
+"pl": "wiszący wskaźnik"
+},
+{
+"id": "9f6c4b1fe3",
+"t": "pointers",
+"term": "Memory leak",
+"exp": "Heap memory that was allocated but never freed, usually because the last pointer to it was lost or delete was forgotten. The program keeps consuming memory; RAII and smart pointers prevent it.",
+"code": "void f() {\n    auto* p{new int{3}}; // never deleted\n}",
+"pl": "wyciek pamięci"
+},
+{
+"id": "914c93f684",
+"t": "auto",
+"term": "auto",
+"exp": "Tells the compiler to deduce a variable's type from its initializer. The type is still fixed at compile time, so the code remains statically typed.",
+"code": "auto count{3};   // int\nauto ratio{2.5}; // double",
+"pl": "dedukcja typu z inicjalizatora"
+},
+{
+"id": "b29f2079bb",
+"t": "auto",
+"term": "Type deduction with auto",
+"exp": "The deduced type follows the initializer. Plain auto drops top-level const and reference qualifiers, so the variable is a copy of the value.",
+"code": "int n{5};\nconst int& r{n};\nauto v{r}; // int: const and & dropped",
+"pl": "dedukcja typu przez auto (bez const i &)"
+},
+{
+"id": "7d8b929298",
+"t": "auto",
+"term": "auto& and const auto&",
+"exp": "auto& binds a reference to the original object, so changes affect it. const auto& gives read-only access without copying and can also bind to temporaries.",
+"code": "std::vector<int> v{1, 2};\nauto& first{v[0]};          // mutable reference\nfor (const auto& x : v) {}  // read-only, no copy",
+"pl": "referencja: auto& i const auto&"
+},
+{
+"id": "531172e6ab",
+"t": "auto",
+"term": "auto in range-based for",
+"exp": "In a range-based for loop, auto deduces each element's type. Use auto& to modify elements in place, and const auto& for read-only loops to avoid copies.",
+"code": "std::vector<int> nums{1, 2, 3};\nfor (auto& n : nums) n *= 2;        // modify in place\nfor (const auto& n : nums) {}       // read-only, no copy",
+"pl": "pętla for zakresowa z auto"
+},
+{
+"id": "1754783a2e",
+"t": "smart-pointers",
+"term": "Smart pointer",
+"exp": "Class template that wraps a raw pointer and releases the owned resource automatically, usually in its destructor. This prevents leaks and many dangling-pointer bugs, and it is the core RAII idea.",
+"code": "auto p = std::make_unique<int>(42);\n// p frees the int automatically when it leaves scope",
+"pl": "inteligentny wskaźnik, automatyczne zwalnianie pamięci"
+},
+{
+"id": "4e7332c55c",
+"t": "smart-pointers",
+"term": "std::unique_ptr",
+"exp": "Smart pointer with exclusive ownership: only one unique_ptr owns the object at a time. It cannot be copied, but it can be moved. The object is deleted when the owner is destroyed or reset.",
+"code": "auto p = std::make_unique<int>(1);\n// auto q = p; // error: unique_ptr is not copyable",
+"pl": "wyłączne posiadanie; unikalny wskaźnik"
+},
+{
+"id": "c16f2ff5bd",
+"t": "smart-pointers",
+"term": "std::make_unique",
+"exp": "Factory function that allocates and constructs an object and returns a unique_ptr to it (C++14). Prefer it over new: no naked new, it is exception-safe, and template arguments are deduced.",
+"code": "auto s = std::make_unique<std::string>(\"Excalibur\");\nauto v = std::make_unique<std::vector<int>>(10, 0);",
+"pl": "fabryka unique_ptr zamiast new"
+},
+{
+"id": "9e25ab2542",
+"t": "smart-pointers",
+"term": "std::move with unique_ptr",
+"exp": "std::move only casts to an rvalue; the unique_ptr move operations then transfer ownership, leaving the source null. Use it to pass or return exclusive ownership.",
+"code": "auto a = std::make_unique<int>(5);\nauto b = std::move(a); // b owns the int\n// a is now nullptr",
+"pl": "przeniesienie własności przez std::move"
+},
+{
+"id": "c441e78558",
+"t": "smart-pointers",
+"term": "std::shared_ptr",
+"exp": "Smart pointer with shared ownership: several shared_ptr objects co-own one resource. A control block counts the owners and deletes the object when the last one is released or reset.",
+"code": "auto a = std::make_shared<std::string>(\"protomolecule\");\nauto b = a; // use_count() == 2",
+"pl": "współdzielona własność; wskaźnik współdzielony"
+},
+{
+"id": "dcd76547c1",
+"t": "smart-pointers",
+"term": "std::make_shared",
+"exp": "Creates the object and its control block in one allocation, which is faster and more exception-safe than shared_ptr(new T). Prefer it whenever you need shared ownership.",
+"code": "auto p = std::make_shared<int>(7);\nauto q = p; // both point to the same int",
+"pl": "jedna alokacja obiektu i bloku kontrolnego"
+},
+{
+"id": "e3a4c13505",
+"t": "smart-pointers",
+"term": "Reference counting",
+"exp": "Memory management technique where each object tracks how many owners refer to it, and it is freed when the count drops to zero. shared_ptr uses such a counter in its control block.",
+"code": "auto a = std::make_shared<int>(1);\nauto b = a;\nstd::cout << a.use_count(); // 2",
+"pl": "zliczanie referencji; licznik właścicieli"
+},
+{
+"id": "129037b33f",
+"t": "smart-pointers",
+"term": "std::weak_ptr",
+"exp": "Non-owning reference to a shared_ptr-managed object that does not affect its lifetime. Call lock() to get a shared_ptr, which is empty if the object is already gone; expired() reports that.",
+"code": "auto s = std::make_shared<int>(3);\nstd::weak_ptr<int> w = s;\ns.reset();\nbool gone = w.expired(); // true",
+"pl": "słaby wskaźnik; referencja bez własności"
+},
+{
+"id": "5fa50bcc85",
+"t": "smart-pointers",
+"term": "Cyclic ownership",
+"exp": "Situation where shared_ptr objects reference each other in a loop, so their counts never reach zero and memory leaks. Break the cycle by making one link a weak_ptr.",
+"code": "struct Node { std::weak_ptr<Node> next; }; // breaks the cycle\n// with std::shared_ptr<Node> both nodes would leak",
+"pl": "cykliczna własność; wyciek pamięci"
+},
+{
+"id": "f2b62dbc6a",
+"t": "literals",
+"term": "Integer literals (0x, 0b, 0 prefix)",
+"exp": "Integer literals can be written in hexadecimal, binary (C++14), or octal (leading zero). The value is the same as the decimal number; only the notation differs.",
+"code": "auto a{0x1F}; // 31\nauto b{0b1010}; // 10\nauto c{017}; // 15, octal",
+"pl": "zapisy szesnastkowe, dwójkowe i ósemkowe"
+},
+{
+"id": "9c29073306",
+"t": "literals",
+"term": "Digit separator '",
+"exp": "A single quote can be placed between digits of a numeric literal as a visual separator, grouping thousands. The compiler ignores it, so the value is unchanged. Introduced in C++14.",
+"code": "auto population{8'000'000'000LL};\nauto mask{0b1111'0000'1010'0101};\nauto big{1'000'000}; // same as 1000000",
+"pl": "apostrof jako separator cyfr"
+},
+{
+"id": "794e15fa08",
+"t": "literals",
+"term": "Literal suffixes (u, l, f)",
+"exp": "Suffixes fix a literal's type: u for unsigned, L for long, LL for long long, f for float. Prefer uppercase L, since lowercase l looks like 1.",
+"code": "auto a{2'500'000'000U}; // unsigned int\nauto b{46'000'000'000LL}; // long long\nauto c{9.46073e+15f}; // float",
+"pl": "sufiksy określające typ literału"
+},
+{
+"id": "d1a24345f3",
+"t": "literals",
+"term": "Raw string literal R\"(...)\"",
+"exp": "A raw string keeps everything between its delimiters literally, so backslashes and quote marks need no escaping. It is handy for regular expressions, file paths or multi-line text.",
+"code": "auto path{R\"(C:\\Users\\docs)\"}; // backslashes stay as-is\nauto re{R\"(\\d+\\.\\d+)\"}; // regex pattern",
+"pl": "surowy literał łańcuchowy"
+},
+{
+"id": "591c0974a4",
+"t": "literals",
+"term": "String literal with s suffix (\"abc\"s)",
+"exp": "Adding the s suffix turns a string literal into a std::string rather than a C-style array. It needs the string_literals namespace, brought in with a using directive.",
+"code": "using namespace std::literals;\nauto umbrella{\"abc\"s}; // type std::string\nauto n{\"abc\"s.size()}; // 3",
+"pl": "sufiks s dla std::string"
+},
+{
+"id": "47a2853fce",
+"t": "raii",
+"term": "RAII",
+"exp": "Resource Acquisition Is Initialization: a resource is acquired in a constructor and released in the destructor, so the object's lifetime manages it.",
+"code": "void f() {\n  std::lock_guard<std::mutex> lk(m); // locks here\n  // ... unlocks automatically at scope exit\n}",
+"pl": "Zasób żyje tyle, co obiekt"
+},
+{
+"id": "6c0cdcb026",
+"t": "raii",
+"term": "Destructor",
+"exp": "A special member function that runs automatically when an object's lifetime ends. Its name is the class name with a tilde, and it releases what the object holds.",
+"code": "class File {\npublic:\n  ~File() { /* close the file */ }\n};",
+"pl": "Destruktor zwalnia zasoby przy niszczeniu"
+},
+{
+"id": "d804e0043a",
+"t": "raii",
+"term": "Rule of zero",
+"exp": "Classes that hold only well-behaved members, like std::string or std::unique_ptr, should declare no copy, move, or destructor. The compiler generates all of them correctly.",
+"code": "struct Person {\n  std::string name;\n  std::vector<int> scores;\n  // no destructor, copy or move declared\n};",
+"pl": "Zasada zera: brak własnych funkcji specjalnych"
+},
+{
+"id": "db9eac10db",
+"t": "raii",
+"term": "Rule of three / five",
+"exp": "If you write a destructor, copy constructor, or copy assignment, you usually need all three. Since C++11, the move operations join them, making five.",
+"code": "class Buf {\n  ~Buf(); Buf(const Buf&); Buf& operator=(const Buf&);\n  Buf(Buf&&) noexcept; Buf& operator=(Buf&&) noexcept;\n};",
+"pl": "Reguła trzech i pięciu"
+},
+{
+"id": "2482431449",
+"t": "raii",
+"term": "Copy constructor",
+"exp": "Builds a new object from an existing one of the same type. A proper copy duplicates owned resources, a deep copy, rather than sharing pointers.",
+"code": "class Str {\n  char* d;\npublic:\n  Str(const Str& o); // deep copy: allocate new buffer, copy contents\n};",
+"pl": "Konstruktor kopiujący tworzy nowy obiekt"
+},
+{
+"id": "6f553fc659",
+"t": "raii",
+"term": "Move constructor",
+"exp": "Builds a new object by taking over the internal resources of a temporary or expiring object, leaving the source in a valid but unspecified state. Nothing is duplicated.",
+"code": "struct Str {\n  char* d;\n  Str(Str&& o) noexcept : d(o.d) { o.d = nullptr; }\n};",
+"pl": "Konstruktor przenoszący przejmuje zasoby"
+},
+{
+"id": "f65ac82e47",
+"t": "raii",
+"term": "lvalue vs rvalue",
+"exp": "An lvalue is an expression with a persistent identity, such as a named variable you can take the address of. An rvalue is a temporary about to vanish, like a function's unnamed return value.",
+"code": "int x = 1;\nint& lr = x;        // OK: lvalue binds to lvalue ref\n// int& bad = x + 1; // error: x + 1 is an rvalue\nint&& rr = x + 1;  // OK: rvalue binds to T&&",
+"pl": "lwartość a rwartość (nazwana vs tymczasowa)"
+},
+{
+"id": "dc5b557ab6",
+"t": "raii",
+"term": "Rvalue reference (T&&)",
+"exp": "A reference declared with two ampersands that binds to rvalues, letting a function accept temporaries and take their resources. Named rvalue references are themselves lvalues.",
+"code": "void f(std::string&& s);  // binds only to rvalues\nf(std::string{});         // OK: temporary\nstd::string a;\n// f(a);                  // error: a is an lvalue",
+"pl": "Referencja do rwartości (T&&)"
+},
+{
+"id": "3ff4574755",
+"t": "raii",
+"term": "std::move",
+"exp": "Does not move anything itself; it is only a cast to an rvalue reference, granting permission to move. The actual move happens in the move constructor or move assignment.",
+"code": "std::string a(10, 'x');\nstd::string b = std::move(a); // b takes a's buffer\n// a: valid but unspecified state",
+"pl": "Rzutowanie na referencję rwartości"
+},
+{
+"id": "0af527f4ab",
+"t": "raii",
+"term": "= default / = delete",
+"exp": "= default asks the compiler to generate the standard version of a special member function. = delete forbids it, so the code fails to compile if someone tries to use it.",
+"code": "class File {\npublic:\n  File(const File&) = delete; // no copying\n  File(File&&) = default;     // standard move\n};",
+"pl": "Jawne domyślne lub usunięte funkcje"
+},
+{
+"id": "f537425830",
+"t": "raii",
+"term": "Copy elision / RVO",
+"exp": "The compiler skips temporary copies, building the returned object directly where it's needed. Since C++17 this is guaranteed when returning a prvalue, such as a fresh temporary; named local returns (NRVO) remain optional.",
+"code": "std::vector<int> make() {\n  return std::vector<int>(1000); // prvalue: no copy or move\n}\nauto v = make(); // built directly in v",
+"pl": "Elizja kopiowania; optymalizacja zwrotu (RVO)"
+},
+{
+"id": "5654f8b981",
+"t": "raii",
+"term": "Spaceship operator <=>",
+"exp": "Three-way comparison operator, introduced in C++20, that returns one result telling whether one value is less, equal, or greater than another. Defaulting it generates all comparisons.",
+"code": "struct P {\n  int x, y;\n  auto operator<=>(const P&) const = default; // yields all six comparisons\n};",
+"pl": "Operator trójstronnego porównania (C++20)"
+},
+{
+"id": "dbcdd7318d",
+"t": "szablony",
+"term": "Function template",
+"exp": "Writes one template for a single function with type parameters. The compiler generates a separate version for each argument type you actually use.",
+"code": "template <typename T>\nT max_of(T a, T b) { return a > b ? a : b; }\nauto m = max_of(3, 7); // int version",
+"pl": "szablon funkcji"
+},
+{
+"id": "ff24c3c25c",
+"t": "szablony",
+"term": "Class template",
+"exp": "A template for a whole class, parameterized by types or values, like std::vector. The compiler generates a separate class for each set of arguments used.",
+"code": "template <typename T>\nstruct Box { T value; };\nBox<int> b{42};",
+"pl": "szablon klasy"
+},
+{
+"id": "92ea8bd18f",
+"t": "szablony",
+"term": "CTAD",
+"exp": "Since C++17 the compiler deduces class template arguments from constructor arguments, so you can omit them. A pair built from 1 and 2.5 becomes a pair of int and double.",
+"code": "std::pair p{1, 2.5}; // pair<int, double>\nstd::vector v{1, 2, 3}; // vector<int>",
+"pl": "dedukcja argumentów szablonu klasy"
+},
+{
+"id": "dacce44791",
+"t": "szablony",
+"term": "Concepts (C++20)",
+"exp": "Named compile-time predicates on types that state what a template requires, such as supporting addition and comparison. Introduced in C++20; errors then name the unmet requirement.",
+"code": "template <typename T>\nconcept Number = requires(T a, T b) { a + b; a < b; };",
+"pl": "koncepty (C++20)"
+},
+{
+"id": "ca93b7ce66",
+"t": "szablony",
+"term": "requires clause",
+"exp": "Clause placed after a template header or at the end of a declaration, listing the constraints a template argument must satisfy. Violations are reported at the call site.",
+"code": "template <typename T> requires Number<T>\nT twice(T x) { return x + x; }\n// twice(std::string{}); // error at the call",
+"pl": "klauzula requires (ograniczenia szablonu)"
+},
+{
+"id": "7c55139397",
+"t": "szablony",
+"term": "Variadic templates",
+"exp": "A template declared with a parameter pack, written with an ellipsis, so it accepts any number of arguments of any types. The compiler fixes the count for each call.",
+"code": "template <typename... Ts>\nvoid show(Ts... xs) { ((std::cout << xs << ' '), ...); }\nshow(1, 2.5, 'c'); // mixed types",
+"pl": "szablony wariadyczne"
+},
+{
+"id": "0f8d42711a",
+"t": "szablony",
+"term": "Fold expressions",
+"exp": "Applies one binary operator across all elements of a parameter pack in a single expression, replacing recursion or an explicit loop. An initial value covers the empty pack.",
+"code": "template <typename... Ts>\nauto sum(Ts... xs) { return (xs + ... + 0); }\nsum(1, 2, 3); // 6",
+"pl": "wyrażenia fold (składanie)"
+},
+{
+"id": "89dd6d8125",
+"t": "szablony",
+"term": "Lambda expression",
+"exp": "An unnamed function object written inline where it is needed, with a capture list, parameters and a body. Often passed to algorithms such as std::sort.",
+"code": "auto twice = [](int x) { return 2 * x; };\ntwice(4); // 8",
+"pl": "wyrażenie lambda"
+},
+{
+"id": "51b677f6ce",
+"t": "szablony",
+"term": "Lambda capture [=] vs [&]",
+"exp": "[=] copies the outside variables it uses into the lambda; [&] refers to the originals. Copies are read-only unless the lambda is mutable. A [&] lambda must not outlive them.",
+"code": "int n = 1;\nauto byVal = [=] { return n; }; // copy\nauto byRef = [&] { return n; }; // reference\nn = 5; // byVal() gives 1, byRef() gives 5",
+"pl": "przechwytywanie w lambdzie: [=] i [&]"
+},
+{
+"id": "486c736cb5",
+"t": "szablony",
+"term": "Generic lambda (auto parameter)",
+"exp": "A lambda with an auto parameter behaves like a template: the compiler generates a call operator for each argument type used. Available since C++14.",
+"code": "auto twice = [](auto x) { return 2 * x; };\ntwice(4);   // int\ntwice(1.5); // double",
+"pl": "lambda generyczna (parametr auto)"
+},
+{
+"id": "33910f4866",
+"t": "szablony",
+"term": "constexpr",
+"exp": "A function or variable that may be evaluated at compile time when its arguments are constant; it can still run at runtime. Use it to move work into compilation.",
+"code": "constexpr int sq(int x) { return x * x; }\nconstexpr int n = sq(4); // computed at compile time\nint r = sq(3); // may also run at runtime",
+"pl": "obliczenia w czasie kompilacji (constexpr)"
+},
+{
+"id": "285bd4c767",
+"t": "szablony",
+"term": "consteval",
+"exp": "A function that must be evaluated at compile time; calling it with a value unknown until runtime is an error. Introduced in C++20 as an immediate function.",
+"code": "consteval int sq(int x) { return x * x; }\nconstexpr int n = sq(4); // ok\n// int r = sq(runtime_value); // error",
+"pl": "funkcja wymagająca obliczenia w kompilacji"
+},
+{
+"id": "c9e75e4ffb",
+"t": "biblioteka",
+"term": "std::string_view",
+"exp": "A non-owning, read-only view of a character sequence (C++17). It refers to existing text without copying it, so the original string must outlive the view.",
+"code": "std::string_view sv = \"hello world\";\nauto word = sv.substr(0, 5); // \"hello\", no copy",
+"pl": "widok na napis bez kopiowania"
+},
+{
+"id": "8e9335e90c",
+"t": "biblioteka",
+"term": "std::span",
+"exp": "A non-owning view of a contiguous sequence of elements, carrying its size (C++20). It can wrap a C array, std::vector or std::array without copying, and its extent can be fixed or dynamic.",
+"code": "void show(std::span<const int> xs);\nstd::vector<int> v{1, 2, 3};\nshow(v); // no copy; size travels with the span",
+"pl": "widok na ciągły zakres elementów"
+},
+{
+"id": "a85308c05d",
+"t": "biblioteka",
+"term": "std::map",
+"exp": "An ordered associative container storing unique keys with their values, kept sorted by key (by default using <). Lookup typically takes logarithmic time, as it is usually a balanced tree.",
+"code": "std::map<std::string, int> age;\nage[\"Ada\"] = 36;\nfor (const auto& [name, years] : age) { /* sorted by key */ }",
+"pl": "posortowany kontener asocjacyjny"
+},
+{
+"id": "4146adb204",
+"t": "biblioteka",
+"term": "std::unordered_map",
+"exp": "A hash table mapping unique keys to values, with no defined order. Average lookup and insert take constant time, though collisions can make the worst case linear.",
+"code": "std::unordered_map<std::string, int> users;\nusers[\"ada\"] = 1; // hashed, no ordering",
+"pl": "tablica mieszająca (hash)"
+},
+{
+"id": "1b3a2657a2",
+"t": "biblioteka",
+"term": "Iterators begin() / end()",
+"exp": "begin() returns an iterator to the first element, and end() returns one just past the last. Together they form the half-open range [begin, end), so never dereference end().",
+"code": "std::vector<int> v{10, 20, 30};\nfor (auto it = v.begin(); it != v.end(); ++it)\n    std::cout << *it << ' ';",
+"pl": "iteratory begin i end"
+},
+{
+"id": "6a1563bf67",
+"t": "biblioteka",
+"term": "std::sort",
+"exp": "Algorithm from <algorithm> that rearranges a range into ascending order by default, with average O(n log n) time. It needs random-access iterators and is not stable; use std::stable_sort to keep equal elements' order.",
+"code": "std::vector<int> v{3, 1, 2};\nstd::sort(v.begin(), v.end()); // v is now {1, 2, 3}\nstd::ranges::sort(v); // C++20, takes the container",
+"pl": "sortowanie zakresu algorytmem"
+},
+{
+"id": "c33e98acd6",
+"t": "biblioteka",
+"term": "std::transform",
+"exp": "Algorithm from <algorithm> that applies a function to each element of a range, writing results to an output iterator. Input and output may be the same, so it can work in place.",
+"code": "std::vector<int> v{1, 2, 3};\nstd::vector<int> sq(v.size());\nstd::transform(v.begin(), v.end(), sq.begin(), [](int x) { return x * x; });",
+"pl": "przekształcenie elementów funkcją"
+},
+{
+"id": "08b4ad3784",
+"t": "biblioteka",
+"term": "Ranges (C++20)",
+"exp": "Library in namespace std::ranges that lets algorithms take a whole container instead of an iterator pair, and allows composing steps. A range is anything with begin and end.",
+"code": "std::vector<int> v{3, 1, 2};\nstd::ranges::sort(v); // whole container, no iterator pair\nauto it = std::ranges::find(v, 2);",
+"pl": "zakresy C++20, std::ranges"
+},
+{
+"id": "74df8b6c17",
+"t": "biblioteka",
+"term": "Views and the pipe |",
+"exp": "Lightweight, non-owning range adaptors in std::views that compute elements only when iterated; the source must outlive them. The pipe | chains them left to right.",
+"code": "auto r = v | std::views::filter([](int x) { return x % 2 == 0; })\n           | std::views::take(3); // lazy, nothing computed yet",
+"pl": "leniwe widoki i operator potoku |"
+},
+{
+"id": "6c00114de3",
+"t": "biblioteka",
+"term": "std::format",
+"exp": "Function from <format> (C++20) that builds a std::string from a format string with {} placeholders, checked at compile time for literal strings. Use std::print (C++23) to write it directly.",
+"code": "std::string s = std::format(\"{} + {} = {}\", 1, 2, 3); // \"1 + 2 = 3\"\nstd::string p = std::format(\"{:.2f}\", 3.14159); // \"3.14\"",
+"pl": "formatowanie tekstu z {} (C++20)"
+},
+{
+"id": "9b9c735932",
+"t": "narzedzia",
+"term": "Exceptions: throw / try / catch",
+"exp": "throw raises an error that travels up the call stack until a matching catch handles it inside a try block. Use exceptions for truly unexpected problems, not everyday failures.",
+"code": "try { throw std::runtime_error{\"x\"}; }\ncatch (const std::exception& e) { std::cout << e.what(); }",
+"pl": "wyjątki: rzucanie i łapanie"
+},
+{
+"id": "b3c800f5e1",
+"t": "narzedzia",
+"term": "noexcept",
+"exp": "noexcept is a promise that a function will never throw. If it throws anyway, std::terminate is called and the program stops immediately. It suits simple functions such as getters.",
+"code": "int size() const noexcept { return n_; }",
+"pl": "gwarancja braku wyjątków"
+},
+{
+"id": "96dc9da40a",
+"t": "narzedzia",
+"term": "static_assert",
+"exp": "static_assert checks a condition at compile time, so a failed check stops the build before the program runs. The message string is optional since C++17.",
+"code": "static_assert(sizeof(int) >= 4, \"int too small\");",
+"pl": "asercja sprawdzana w czasie kompilacji"
+},
+{
+"id": "e54f0b0ac1",
+"t": "narzedzia",
+"term": "std::optional",
+"exp": "std::optional<T> holds either a value or nothing, which clearly signals that a result may be missing. Test it with a bool check or has_value() before dereferencing it.",
+"code": "std::optional<int> x = 42;\nif (x) std::cout << *x;\nstd::optional<int> none; // empty",
+"pl": "opcjonalna wartość: wartość lub brak"
+},
+{
+"id": "686cbd068f",
+"t": "narzedzia",
+"term": "std::expected (C++23)",
+"exp": "std::expected<T, E> holds either a successful value of type T or an error of type E. Unlike exceptions, the error is an ordinary return value that the caller must check.",
+"code": "std::expected<int, std::string> parse(std::string_view s);\nauto r = parse(\"42\");\nif (r) use(*r); else log(r.error());",
+"pl": "wartość albo błąd (C++23)"
+},
+{
+"id": "8b450f2abf",
+"t": "narzedzia",
+"term": "std::variant",
+"exp": "std::variant<A, B, ...> holds exactly one value from its listed types at any time. Use std::visit to handle each possible alternative type safely.",
+"code": "std::variant<int, std::string> v = 42;\nv = std::string{\"hi\"};\nstd::visit([](auto&& x) { std::cout << x; }, v);",
+"pl": "wariant: jedna wartość z listy typów"
+},
+{
+"id": "2bf2b1a962",
+"t": "narzedzia",
+"term": "Structured bindings",
+"exp": "Structured bindings unpack a pair, tuple, struct or array into separate named variables in one declaration. They are usually written with auto and are a C++17 feature.",
+"code": "std::map<std::string, int> m{{\"a\", 1}};\nfor (const auto& [key, value] : m) std::cout << key << value;",
+"pl": "wiązania strukturalne (rozpakowywanie)"
+},
+{
+"id": "43ac6dafc4",
+"t": "narzedzia",
+"term": "std::thread / std::jthread",
+"exp": "std::thread runs a function on its own execution path and must be joined or detached before destruction, else the program terminates. std::jthread (C++20) joins automatically when it goes out of scope.",
+"code": "std::jthread t{[] { work(); }};\n// joins automatically at end of scope",
+"pl": "wątek; jthread dołącza się sam"
+},
+{
+"id": "a5462cbe18",
+"t": "narzedzia",
+"term": "Data race",
+"exp": "A data race happens when two threads access the same memory, at least one of them writes, and there is no synchronization. It is undefined behavior, so the program may do anything.",
+"code": "int counter = 0;\n// two threads doing counter++ without sync = data race (UB)",
+"pl": "wyścig danych (niezdefiniowane zachowanie)"
+},
+{
+"id": "a89d1a7748",
+"t": "narzedzia",
+"term": "std::mutex and std::lock_guard",
+"exp": "std::mutex allows only one thread to hold it at a time. std::lock_guard locks it on construction and unlocks on destruction, so the unlock happens even on early return or exception.",
+"code": "std::mutex m;\nvoid add(int x) { std::lock_guard<std::mutex> lk{m}; items.push_back(x); }",
+"pl": "muteks i blokada RAII"
+},
+{
+"id": "ecc9873c60",
+"t": "narzedzia",
+"term": "std::atomic",
+"exp": "std::atomic<T> lets threads read and modify a single value without a mutex, with each operation indivisible. It suits simple counters and flags, but it is not a general lock.",
+"code": "std::atomic<int> visits{0};\nvisits++; // each increment is indivisible",
+"pl": "atomowa zmienna (niepodzielna operacja)"
+},
+{
+"id": "8f7cbd1a60",
+"t": "narzedzia",
+"term": "std::async and std::future",
+"exp": "std::async runs a function, possibly on another thread, and returns a std::future holding the result; get() waits for it. The default launch policy may defer the call until get() is called.",
+"code": "auto f = std::async(std::launch::async, [] { return 42; });\nint v = f.get(); // waits for the result",
+"pl": "asynchroniczne wywołanie i przyszły wynik"
+},
+{
+"id": "43d0167c69",
+"t": "narzedzia",
+"term": "Modules (import, C++20)",
+"exp": "A module exports only the names you mark, and import brings those exports in without textual pasting like #include. Modules are compiled once, which can speed up builds.",
+"code": "export module geometry;\nexport int area(int w, int h) { return w * h; }\n// elsewhere: import geometry;",
+"pl": "moduły: import zamiast #include"
+}
+]
+}
