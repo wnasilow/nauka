@@ -1,0 +1,24 @@
+basics	Podstawy	lasagna	E	Comments (// and /* */); Variable declaration; Brace initialization {}; Narrowing conversion; Function definition; return statement; Arithmetic operators (+ - * / %); main() function
+numbers	Liczby	freelancer-rates; difference-of-squares, luhn	E	int; double; float vs double; Integer division; Modulo %; Floating-point precision; static_cast; Implicit conversion; std::size_t / unsigned; Integer overflow
+includes	Dyrektywa #include	log-levels	E	#include <...>; #include "..."; Standard library headers (<string>, <vector>, <cmath>); Preprocessor
+strings	Napisy	log-levels; raindrops, atbash-cipher	E	std::string; String concatenation +; std::string::find; std::string::substr; std::string::npos; size() / length(); std::to_string; String comparison ==; char vs std::string; Escape sequences (\n, \t)
+namespaces	Przestrzenie nazw	last-will	E	namespace; Scope resolution operator ::; Nested namespaces (a::b); using declaration; using namespace std (why to avoid); Anonymous namespace
+booleans	Wartości logiczne	pacman-rules	E	bool; Logical AND &&; Logical OR ||; Logical NOT !; Short-circuit evaluation
+comparisons	Porównania	vehicle-purchase	E	Comparison operators (== != < > <= >=); Comparing strings; Comparing floating-point numbers
+if-statements	Instrukcje if	vehicle-purchase; leap, raindrops	E	if / else if / else; Ternary operator ?:; if with initializer (C++17)
+loops	Pętle	interest-is-interesting; reverse-string, bob	E	while loop; do-while loop; for loop; Range-based for; ++i vs i++; break; continue
+vector-arrays	Wektory i tablice	making-the-grade; sieve, high-scores	E	std::vector; std::array; C-style array; push_back; emplace_back; operator[] vs at(); size(); Capacity vs size / reserve()
+classes	Klasy	ellens-alien-game; allergies	E	class; struct vs class; Member variable; Member function; public / private; Constructor; Member initializer list; Default constructor; this pointer; Encapsulation; const member function
+references	Referencje	election-day	E	Reference (T&); Pass by value; Pass by reference; Pass by const reference; void return type; References cannot be reseated or null
+switch	Instrukcja switch	troll-the-trolls	E	switch statement; case label; default label; Fall-through; [[fallthrough]]
+enums	Typy wyliczeniowe	troll-the-trolls; kindergarten-garden	E	enum class (scoped enum); Unscoped enum; Underlying type of an enum; Converting an enum to int
+headers	Pliki nagłówkowe	doctor-data	E	Header file (.h); Source file (.cpp); Declaration vs definition; Include guard (#ifndef/#define/#endif); #pragma once; Forward declaration; One Definition Rule (ODR)
+functions	Funkcje	lasagna-master	E	Function overloading; Default arguments; const parameter; Function declaration (prototype)
+pointers	Wskaźniki	speedywagon; simple-linked-list	E	Pointer (T*); Address-of operator &; Dereference operator *; nullptr; Arrow operator ->; Pointer arithmetic; Pointers vs references; new and delete; Dangling pointer; Memory leak
+auto	auto	power-of-troy; alphametics	E	auto; Type deduction with auto; auto& and const auto&; auto in range-based for
+smart-pointers	Inteligentne wskaźniki	power-of-troy	E	Smart pointer; std::unique_ptr; std::make_unique; std::move with unique_ptr; std::shared_ptr; std::make_shared; Reference counting; std::weak_ptr; Cyclic ownership
+literals	Literały	alphametics	E	Integer literals (0x, 0b, 0 prefix); Digit separator '; Literal suffixes (u, l, f); Raw string literal R"(...)"; String literal with s suffix ("abc"s)
+raii	RAII i semantyka przenoszenia	C++ Talk odc. 4	M	RAII; Destructor; Rule of zero; Rule of three / five; Copy constructor; Move constructor; lvalue vs rvalue; Rvalue reference (T&&); std::move; = default / = delete; Copy elision / RVO; Spaceship operator <=>
+szablony	Szablony, koncepty, lambdy	C++ Talk odc. 6	M	Function template; Class template; CTAD; Concepts (C++20); requires clause; Variadic templates; Fold expressions; Lambda expression; Lambda capture [=] vs [&]; Generic lambda (auto parameter); constexpr; consteval
+biblioteka	Biblioteka standardowa i ranges	C++ Talk odc. 7	M	std::string_view; std::span; std::map; std::unordered_map; Iterators begin() / end(); std::sort; std::transform; Ranges (C++20); Views and the pipe |; std::format
+narzedzia	Typy pomocnicze, błędy, współbieżność	C++ Talk odc. 2 i 8	M	Exceptions: throw / try / catch; noexcept; static_assert; std::optional; std::expected (C++23); std::variant; Structured bindings; std::thread / std::jthread; Data race; std::mutex and std::lock_guard; std::atomic; std::async and std::future; Modules (import, C++20)
