@@ -1,0 +1,1392 @@
+{
+"tematy": [
+{
+"id": "piksele",
+"n": "Piksele i kolor"
+},
+{
+"id": "kompresja",
+"n": "Kompresja i jakość"
+},
+{
+"id": "ramki",
+"n": "Klatki, GOP i ruch"
+},
+{
+"id": "transformacja",
+"n": "Transformacja i kwantyzacja"
+},
+{
+"id": "entropia",
+"n": "Kodowanie entropijne"
+},
+{
+"id": "h264",
+"n": "Budowa H.264"
+},
+{
+"id": "rodzina",
+"n": "Rodzina kodeków"
+},
+{
+"id": "audio",
+"n": "Dźwięk"
+},
+{
+"id": "strumienie",
+"n": "Kontenery, streaming, sterowanie przepływnością"
+}
+],
+"karty": [
+{
+"id": "8653cf05b5",
+"t": "piksele",
+"e": 1,
+"term": "Pixel",
+"full": "picture element",
+"exp": "The smallest coloured dot in an image, holding one colour. A 1920x1080 picture contains about 2 million of them.",
+"pl": "piksel (element obrazu)"
+},
+{
+"id": "b16537c66d",
+"t": "piksele",
+"e": 1,
+"term": "Resolution",
+"full": "",
+"exp": "Width and height of a picture in pixels, e.g. 1920x1080 (1080p): 1920 across, 1080 down, about 2 million pixels.",
+"pl": "rozdzielczość obrazu w pikselach"
+},
+{
+"id": "8485582854",
+"t": "piksele",
+"e": 1,
+"term": "Aspect ratio",
+"full": "",
+"exp": "Proportion of picture width to height, usually 16:9 widescreen today; older TV used 4:3. It sets the shape, not the pixel count.",
+"pl": "proporcje obrazu (szerokość do wysokości)"
+},
+{
+"id": "f377b04c56",
+"t": "piksele",
+"e": 1,
+"term": "Frame rate (fps)",
+"full": "frames per second",
+"exp": "How many complete still pictures play each second. 24 fps is cinema, 25 fps is common in Europe, and 60 fps gives smooth sport and games.",
+"pl": "liczba klatek na sekundę"
+},
+{
+"id": "4bae632e9a",
+"t": "piksele",
+"e": 1,
+"term": "Progressive scan",
+"full": "",
+"exp": "Each frame is sent complete, one after another. Labelled with p, e.g. 720p or 1080p.",
+"pl": "skanowanie progresywne (klatki pełne)"
+},
+{
+"id": "90b0e0d84d",
+"t": "piksele",
+"e": 1,
+"term": "Interlaced scan",
+"full": "",
+"exp": "Half a picture per pass: odd lines first, then even lines (fields). Old 1080i TV sent 50 fields/s. Fast motion shows jagged combing.",
+"pl": "skanowanie przeplotowe (pola)"
+},
+{
+"id": "1ad46fac71",
+"t": "piksele",
+"e": 1,
+"term": "RGB",
+"full": "red, green, blue",
+"exp": "Colour stored as red, green and blue light levels per pixel; screens add them as light. Full red plus full green looks yellow; all three full looks white.",
+"pl": "model barw: czerwona, zielona, niebieska"
+},
+{
+"id": "076f9e688a",
+"t": "piksele",
+"e": 1,
+"term": "YUV / YCbCr",
+"full": "Y = luma; Cb, Cr = blue and red chroma differences",
+"exp": "Video format splitting a pixel into brightness (Y) and colour-difference parts (Cb, Cr). Eyes notice brightness detail more, so colour can be stored more cheaply. Green is derived from the others.",
+"pl": "model jasności i chrominancji"
+},
+{
+"id": "173485a707",
+"t": "piksele",
+"e": 1,
+"term": "Luma (Y)",
+"full": "",
+"exp": "The brightness component of a pixel, essentially the greyscale version of the picture. It carries most of the edges and detail the eye recognises.",
+"pl": "składowa jasności (luminancja)"
+},
+{
+"id": "3294054226",
+"t": "piksele",
+"e": 1,
+"term": "Chroma (Cb, Cr)",
+"full": "",
+"exp": "Colour-difference signals: Cb is blue relative to brightness, Cr is red relative to brightness. Often stored at lower resolution than luma.",
+"pl": "składowe chrominancji (kolor)"
+},
+{
+"id": "c9c2eb8588",
+"t": "piksele",
+"e": 1,
+"term": "Chroma subsampling",
+"full": "",
+"exp": "Storing colour at lower resolution than brightness to save data. Described by three numbers such as 4:2:0. Viewers rarely notice the loss.",
+"pl": "próbkowanie chrominancji"
+},
+{
+"id": "e31f3cf3e4",
+"t": "piksele",
+"e": 1,
+"term": "4:4:4",
+"full": "",
+"exp": "Full colour sample for every pixel, with no colour reduction. The most detailed option, used in high-end production and graphics.",
+"pl": "pełne próbkowanie chrominancji (bez redukcji)"
+},
+{
+"id": "e452f2f62c",
+"t": "piksele",
+"e": 1,
+"term": "4:2:2",
+"full": "",
+"exp": "Colour at half the horizontal resolution, full vertical resolution. Common in professional broadcast and editing formats.",
+"pl": "próbkowanie chrominancji 4:2:2"
+},
+{
+"id": "941daae900",
+"t": "piksele",
+"e": 1,
+"term": "4:2:0",
+"full": "",
+"exp": "Colour at half resolution both horizontally and vertically: each 2x2 block of pixels shares one colour pair. Used by DVDs, digital TV and video calls.",
+"pl": "próbkowanie chrominancji 4:2:0"
+},
+{
+"id": "22339f5233",
+"t": "piksele",
+"e": 1,
+"term": "Bit depth",
+"full": "",
+"exp": "Bits stored per colour channel. 8-bit gives 256 levels per channel; 10-bit gives 1024, producing smoother gradients with less banding.",
+"pl": "głębia bitowa (bitów na kanał)"
+},
+{
+"id": "80c7510706",
+"t": "piksele",
+"e": 1,
+"term": "Bitrate",
+"full": "",
+"exp": "Bits sent or stored per second, in kbit/s or Mbit/s. Streaming HD might use a few Mbit/s; raw 1080p30 video needs about 1.5 Gbit/s.",
+"pl": "przepływność (bitrate)"
+},
+{
+"id": "108791f486",
+"t": "piksele",
+"e": 1,
+"term": "Colour space",
+"full": "",
+"exp": "Defines what the RGB or YCbCr numbers mean: primaries and white point. BT.709 is used for HD, BT.2020 for wider-gamut 4K/HDR.",
+"pl": "przestrzeń barw (profil kolorów)"
+},
+{
+"id": "9467a53001",
+"t": "kompresja",
+"e": 2,
+"term": "Codec",
+"full": "",
+"exp": "A coder-decoder pair. The encoder compresses video before storing or sending it, and the decoder unpacks it so the screen can show it.",
+"pl": "kodek: koder i dekoder"
+},
+{
+"id": "21d62b204f",
+"t": "kompresja",
+"e": 2,
+"term": "Codec vs container",
+"full": "",
+"exp": "The codec is the video data itself, and the container is the file wrapper that holds video, audio, subtitles and labels. MP4 and MKV are containers, and H.264 is a codec that can sit inside either.",
+"pl": "kodek vs kontener (opakowanie pliku)"
+},
+{
+"id": "2c57523a9c",
+"t": "kompresja",
+"e": 2,
+"term": "Lossless compression",
+"full": "",
+"exp": "Every original bit can be recovered exactly, as with a zip file. For video it usually shrinks files only about two to three times.",
+"pl": "kompresja bezstratna"
+},
+{
+"id": "50355a6088",
+"t": "kompresja",
+"e": 2,
+"term": "Lossy compression",
+"full": "",
+"exp": "Some information is discarded permanently, and the decoder gives a close copy. Video files can become dozens of times smaller than the original.",
+"pl": "kompresja stratna"
+},
+{
+"id": "9f1f2680ab",
+"t": "kompresja",
+"e": 2,
+"term": "Redundancy",
+"full": "",
+"exp": "Repetition in the data that the file does not need to store again. Codecs remove spatial, temporal and perceptual redundancy.",
+"pl": "redundancja (nadmiarowość informacji)"
+},
+{
+"id": "0c87c8b5c1",
+"t": "kompresja",
+"e": 2,
+"term": "Spatial redundancy",
+"full": "",
+"exp": "Neighbouring pixels are similar, so a blue sky does not need every pixel described separately. The codec stores the pattern once.",
+"pl": "redundancja przestrzenna"
+},
+{
+"id": "22bbe5f97c",
+"t": "kompresja",
+"e": 2,
+"term": "Temporal redundancy",
+"full": "",
+"exp": "Consecutive frames look alike. When someone walks across the room, the unchanged background need not be stored again in every frame.",
+"pl": "redundancja czasowa"
+},
+{
+"id": "8c8b17a0a2",
+"t": "kompresja",
+"e": 2,
+"term": "Perceptual redundancy",
+"full": "",
+"exp": "Details the eyes barely notice can be dropped. For example, 4:2:0 stores colour at half resolution both across and down, since eyes are less sensitive to colour.",
+"pl": "redundancja percepcyjna (wzrokowa)"
+},
+{
+"id": "2933584372",
+"t": "kompresja",
+"e": 2,
+"term": "Compression ratio",
+"full": "",
+"exp": "Original file size divided by compressed size. A 100 MB file compressed to 1 MB has a ratio of 100:1.",
+"pl": "stopień kompresji (współczynnik kompresji)"
+},
+{
+"id": "947a3402b8",
+"t": "kompresja",
+"e": 2,
+"term": "MOS",
+"full": "mean opinion score",
+"exp": "A subjective quality score. Viewers rate original and compressed versions, and the average rating is the MOS. It is the gold standard but slow and expensive.",
+"pl": "średnia ocena opinii widzów"
+},
+{
+"id": "43f0175d47",
+"t": "kompresja",
+"e": 2,
+"term": "PSNR",
+"full": "peak signal-to-noise ratio",
+"exp": "An objective score that compares original and compressed pictures pixel by pixel, in decibels. Lossy video typically scores 30 to 40 dB, and higher is better.",
+"pl": "szczytowy stosunek sygnału do szumu"
+},
+{
+"id": "cbaee07a31",
+"t": "kompresja",
+"e": 2,
+"term": "SSIM",
+"full": "structural similarity index",
+"exp": "Compares structure, brightness and contrast in small patches. It gives 0 to 1, where 1 means identical, and agrees with human judgement better than PSNR.",
+"pl": "indeks podobieństwa strukturalnego"
+},
+{
+"id": "16c030e8f6",
+"t": "kompresja",
+"e": 2,
+"term": "VMAF",
+"full": "Video Multimethod Assessment Fusion",
+"exp": "A Netflix-developed score from 0 to 100 that blends several measures using machine learning trained on human ratings. Streaming services use it to pick quality levels.",
+"pl": "wieloskładnikowa ocena jakości wideo"
+},
+{
+"id": "013af43a75",
+"t": "kompresja",
+"e": 2,
+"term": "Rate-distortion trade-off",
+"full": "",
+"exp": "Rate is the bits spent and distortion is the error introduced. Spending more bits lowers distortion, while spending fewer gives blocky pictures.",
+"pl": "kompromis przepływność-zniekształcenie"
+},
+{
+"id": "e3cf76b5a2",
+"t": "kompresja",
+"e": 2,
+"term": "RDO (rate-distortion optimisation)",
+"full": "rate-distortion optimisation",
+"exp": "An encoder technique that picks each coding decision by minimising distortion plus lambda times rate. It balances bits against error for the best result.",
+"pl": "optymalizacja decyzji kodera względem bitów i błędu"
+},
+{
+"id": "68ed7658dc",
+"t": "kompresja",
+"e": 2,
+"term": "JPEG",
+"full": "Joint Photographic Experts Group",
+"exp": "A lossy image compression standard named after its committee. Most photos on the web and in cameras are stored as JPEG files.",
+"pl": "stratny format obrazu JPEG"
+},
+{
+"id": "248cf44e50",
+"t": "ramki",
+"e": 3,
+"term": "Intra prediction",
+"full": "",
+"exp": "Predicts a block from already-decoded neighbouring pixels in the same picture, using only the current frame. For example, it continues the bright sky above a block.",
+"pl": "predykcja wewnątrzobrazowa"
+},
+{
+"id": "20d94de68a",
+"t": "ramki",
+"e": 3,
+"term": "Inter prediction",
+"full": "",
+"exp": "Predicts a block from other pictures in the video. Motion vectors locate the matching area in a reference frame.",
+"pl": "predykcja międzyobrazowa"
+},
+{
+"id": "b1020714db",
+"t": "ramki",
+"e": 3,
+"term": "I-frame",
+"full": "Intra-coded frame",
+"exp": "A standalone picture compressed using only itself, like a still photo. It decodes without other frames, and the first frame of any video is always one.",
+"pl": "klatka wewnątrzkodowana"
+},
+{
+"id": "e2625f49f8",
+"t": "ramki",
+"e": 3,
+"term": "P-frame",
+"full": "Predicted frame",
+"exp": "Predicted from an earlier reference frame. It sends only motion information and residuals for what changed, not the whole picture.",
+"pl": "klatka predykcyjna"
+},
+{
+"id": "c19002f449",
+"t": "ramki",
+"e": 3,
+"term": "B-frame",
+"full": "Bi-directional (bi-predictive) frame",
+"exp": "Predicted from both past and future reference frames, and often the smallest frame type. It needs the decoder to wait for future frames, which adds delay and memory.",
+"pl": "klatka dwukierunkowa"
+},
+{
+"id": "be07803847",
+"t": "ramki",
+"e": 3,
+"term": "GOP",
+"full": "Group of Pictures",
+"exp": "A chunk of video that starts with an I-frame and runs up to the next one, for example I B B P B B P. It is coded and decoded as one unit.",
+"pl": "grupa klatek"
+},
+{
+"id": "161c1b9963",
+"t": "ramki",
+"e": 3,
+"term": "GOP length",
+"full": "",
+"exp": "Number of frames in one GOP. At 25 fps, a GOP length of 50 gives a standalone picture every two seconds. Longer GOPs save space; shorter ones seek faster.",
+"pl": "długość grupy klatek"
+},
+{
+"id": "ac6720504b",
+"t": "ramki",
+"e": 3,
+"term": "Keyframe",
+"full": "",
+"exp": "A point where decoding can start without earlier frames, so seeking works. It is usually an I-frame, and a player slider jumps to the nearest one.",
+"pl": "klatka kluczowa"
+},
+{
+"id": "9c4392fcf2",
+"t": "ramki",
+"e": 3,
+"term": "IDR frame",
+"full": "Instantaneous Decoder Refresh",
+"exp": "A strict keyframe that clears the decoder's memory of earlier frames, so nothing before it is needed. It is a safe place to jump into a stream.",
+"pl": "klatka IDR, natychmiastowe odświeżanie dekodera"
+},
+{
+"id": "fe677d48a0",
+"t": "ramki",
+"e": 3,
+"term": "Decode order",
+"full": "",
+"exp": "The order in which encoded frames arrive and get decoded. It can differ from display order: a B-frame may be decoded after the future frame it needs.",
+"pl": "kolejność dekodowania"
+},
+{
+"id": "4895e95988",
+"t": "ramki",
+"e": 3,
+"term": "Display order",
+"full": "",
+"exp": "The order in which frames appear on screen, such as frames 1, 2, 3, 4. The decoder may receive them in a different order and buffer them.",
+"pl": "kolejność wyświetlania"
+},
+{
+"id": "69ab680563",
+"t": "ramki",
+"e": 3,
+"term": "Reference frame",
+"full": "",
+"exp": "A frame that other frames may predict from. I- and P-frames are often references, while B-frames often are not and can be discarded after display.",
+"pl": "klatka referencyjna"
+},
+{
+"id": "04a77ae75f",
+"t": "ramki",
+"e": 3,
+"term": "Motion estimation",
+"full": "",
+"exp": "Encoder-side search for the block in a reference frame that best matches the current block, minimising the difference. It checks many candidate positions.",
+"pl": "estymacja ruchu"
+},
+{
+"id": "541f761781",
+"t": "ramki",
+"e": 3,
+"term": "Motion compensation",
+"full": "",
+"exp": "Decoder-side step that copies the matched block from the reference frame, shifted by the transmitted motion vector, to build the prediction.",
+"pl": "kompensacja ruchu"
+},
+{
+"id": "b4507078e6",
+"t": "ramki",
+"e": 3,
+"term": "Motion vector",
+"full": "",
+"exp": "A pair of numbers giving the offset from the current block to its match in the reference, for example 4 pixels right and 1 pixel up. It is sent in the bitstream.",
+"pl": "wektor ruchu"
+},
+{
+"id": "a01a55c5f9",
+"t": "ramki",
+"e": 3,
+"term": "Quarter-pixel precision",
+"full": "",
+"exp": "Motion vectors can point to positions in quarter-pixel steps, using interpolated values between whole pixels. This gives a closer match and a smaller residual in H.264.",
+"pl": "precyzja ćwiartkopikselowa"
+},
+{
+"id": "7bbabcc6ae",
+"t": "ramki",
+"e": 3,
+"term": "Residual",
+"full": "",
+"exp": "The difference left after subtracting the prediction from the real block. If the prediction is good, residual values are near zero and cheap to store.",
+"pl": "residuum (reszta predykcyjna)"
+},
+{
+"id": "a3afaee168",
+"t": "ramki",
+"e": 3,
+"term": "Intra prediction modes",
+"full": "",
+"exp": "Ways to predict a block from its neighbouring edge pixels. H.264 has nine modes for a 4x4 block, such as copying the row above straight down.",
+"pl": "tryby predykcji wewnątrzobrazowej"
+},
+{
+"id": "219adeb471",
+"t": "transformacja",
+"e": 4,
+"term": "Picture partitioning",
+"full": "",
+"exp": "Chopping a frame into smaller blocks before any coding, so each block can be processed separately. Like tiling a floor with square tiles.",
+"pl": "podział obrazu na bloki"
+},
+{
+"id": "3dce2b2a59",
+"t": "transformacja",
+"e": 4,
+"term": "Macroblock",
+"full": "",
+"exp": "The basic 16x16-pixel tile in H.264, covering 16x16 luma values plus smaller chroma patches. A 1080p frame has about 120 macroblocks across.",
+"pl": "makroblok"
+},
+{
+"id": "f2ff050389",
+"t": "transformacja",
+"e": 4,
+"term": "CTU (coding tree unit)",
+"full": "coding tree unit",
+"exp": "The basic block unit in HEVC, up to 64x64 pixels. It is recursively split into smaller blocks where the picture needs finer detail.",
+"pl": "jednostka drzewa kodowania"
+},
+{
+"id": "447ebfb535",
+"t": "transformacja",
+"e": 4,
+"term": "Quadtree splitting",
+"full": "",
+"exp": "Recursive splitting of a block into four equal quarters, repeated only where detail needs it. Smooth sky stays large while busy areas get split finely.",
+"pl": "podział czwórkowy (drzewo czwórkowe)"
+},
+{
+"id": "021eb9d3fe",
+"t": "transformacja",
+"e": 4,
+"term": "Transform",
+"full": "",
+"exp": "Rewrites a pixel block as frequency components, concentrating most of the energy into a few values. This makes the block cheaper to describe.",
+"pl": "transformacja bloku pikseli"
+},
+{
+"id": "c84709d04d",
+"t": "transformacja",
+"e": 4,
+"term": "DCT",
+"full": "discrete cosine transform",
+"exp": "Converts a pixel block into frequency coefficients: low frequencies capture smooth changes, high frequencies capture sharp detail. A flat grey block becomes one number.",
+"pl": "dyskretna transformata kosinusowa"
+},
+{
+"id": "7c438bdeca",
+"t": "transformacja",
+"e": 4,
+"term": "Integer transform",
+"full": "",
+"exp": "H.264's whole-number approximation of the DCT, built from integers and bit shifts. Every decoder computes exactly the same result, so errors do not drift.",
+"pl": "transformata całkowitoliczbowa"
+},
+{
+"id": "4b7568631f",
+"t": "transformacja",
+"e": 4,
+"term": "Coefficient",
+"full": "",
+"exp": "A number showing how strongly one frequency pattern appears in a transformed block. A block has one coefficient per pattern.",
+"pl": "współczynnik transformaty"
+},
+{
+"id": "17dba75a09",
+"t": "transformacja",
+"e": 4,
+"term": "DC coefficient",
+"full": "direct current",
+"exp": "The top-left coefficient of a transformed block, equal to the block's average brightness. It is the first value read in the zigzag scan.",
+"pl": "współczynnik składowej stałej (DC)"
+},
+{
+"id": "b4e3f58187",
+"t": "transformacja",
+"e": 4,
+"term": "AC coefficient",
+"full": "alternating current",
+"exp": "All remaining coefficients in a transformed block, describing edges, stripes and texture. They carry the detail of the block.",
+"pl": "współczynnik składowej zmiennej (AC)"
+},
+{
+"id": "f366faa0eb",
+"t": "transformacja",
+"e": 4,
+"term": "Quantization",
+"full": "",
+"exp": "Divides each coefficient by a step size and rounds the result; this is the only lossy step. Example: 25/12 is about 2, which restores to 24.",
+"pl": "kwantyzacja"
+},
+{
+"id": "17239020f7",
+"t": "transformacja",
+"e": 4,
+"term": "QP",
+"full": "quantization parameter",
+"exp": "The encoder setting from 0 to 51 in H.264 that controls the step size. Each increase of 6 roughly doubles the step, giving a smaller file and rougher picture.",
+"pl": "parametr kwantyzacji"
+},
+{
+"id": "23c4a804bb",
+"t": "transformacja",
+"e": 4,
+"term": "Zigzag scan",
+"full": "",
+"exp": "Reads coefficients diagonally from the top-left corner toward the bottom-right. Non-zero values cluster at the start, so zeros gather at the end where they are cheap to store.",
+"pl": "skanowanie zygzakowe"
+},
+{
+"id": "24894cb627",
+"t": "transformacja",
+"e": 4,
+"term": "Blocking artifacts",
+"full": "",
+"exp": "Visible square grid seams that appear because each block is quantized independently, so rounding errors do not match at block edges. Common in heavily compressed streams.",
+"pl": "artefakty blokowe"
+},
+{
+"id": "a818eeaa8b",
+"t": "transformacja",
+"e": 4,
+"term": "Deblocking filter",
+"full": "",
+"exp": "An in-loop filter that smooths seams between blocks while preserving real edges such as object outlines. The smoothed frame is also used as a reference for later frames.",
+"pl": "filtr deblokujący (w pętli kodowania)"
+},
+{
+"id": "12f462d2ee",
+"t": "entropia",
+"e": 5,
+"term": "Entropy",
+"full": "",
+"exp": "Average surprise per symbol, and the theoretical minimum average number of bits needed to code it. Predictable data carries little information.",
+"pl": "entropia (średnia informacja na symbol)"
+},
+{
+"id": "4094330e12",
+"t": "entropia",
+"e": 5,
+"term": "Variable length coding (VLC)",
+"full": "Variable length coding",
+"exp": "Frequent symbols get short codes and rare symbols get long ones, so the average code length drops. Morse code is the classic example: E is one dot.",
+"pl": "kodowanie o zmiennej długości symboli"
+},
+{
+"id": "5432b408e8",
+"t": "entropia",
+"e": 5,
+"term": "Huffman coding",
+"full": "",
+"exp": "Builds a tree by merging the least likely symbols; common symbols get shorter codes, always whole bits. Example: zero costs 1 bit, others 3 bits.",
+"pl": "kodowanie Huffmana (kod prefiksowy)"
+},
+{
+"id": "fbea0d9af1",
+"t": "entropia",
+"e": 5,
+"term": "Run-length encoding",
+"full": "",
+"exp": "Instead of writing each zero, write how many zeros precede each nonzero value, then the value. Example: 0,0,-3 becomes (2,-3).",
+"pl": "kodowanie długości serii zer"
+},
+{
+"id": "88c60761db",
+"t": "entropia",
+"e": 5,
+"term": "Exp-Golomb codes",
+"full": "Exponential Golomb codes",
+"exp": "Table-free code: some zeros, a one, then info bits. Zero is 1, one is 010, three is 00100. Used for H.264 headers and settings.",
+"pl": "wykładniczy kod Golomba (bez tabeli)"
+},
+{
+"id": "0246823e23",
+"t": "entropia",
+"e": 5,
+"term": "CAVLC",
+"full": "Context-adaptive variable length coding",
+"exp": "Picks the coding table from how busy the neighbouring blocks are, then codes the count of non-zero values and the trailing ±1s. Used in the Baseline profile.",
+"pl": "adaptacyjne kodowanie VLC zależne od kontekstu"
+},
+{
+"id": "cef0fa4721",
+"t": "entropia",
+"e": 5,
+"term": "CABAC",
+"full": "Context-adaptive binary arithmetic coding",
+"exp": "Turns values into yes/no decisions, codes each with learned probabilities via arithmetic coding. About 10% smaller than CAVLC, but slower.",
+"pl": "adaptacyjne kodowanie binarne arytmetyczne"
+},
+{
+"id": "3be2dfa7a1",
+"t": "entropia",
+"e": 5,
+"term": "Arithmetic coding",
+"full": "",
+"exp": "Squeezes a whole message into one number between 0 and 1, narrowing the range by each symbol's probability. Example: four values fit 0.3928-0.396; 0.394 needs about 9 bits.",
+"pl": "kodowanie arytmetyczne (cały komunikat jako ułamek)"
+},
+{
+"id": "b867cb457a",
+"t": "entropia",
+"e": 5,
+"term": "Binarization",
+"full": "",
+"exp": "Turns each value into a sequence of yes/no decisions (bins), such as unary: 3 becomes 1-1-1-0. Each bin then gets its own context and probability.",
+"pl": "binaryzacja (zamiana wartości na decyzje tak/nie)"
+},
+{
+"id": "6c17827b75",
+"t": "entropia",
+"e": 5,
+"term": "Context adaptivity",
+"full": "",
+"exp": "Probabilities are learned as you go: the coder starts with a guess and updates it after each symbol in a context. The same symbol can cost different amounts depending on neighbours.",
+"pl": "adaptacja kontekstowa (uczące się prawdopodobieństwa)"
+},
+{
+"id": "3347a22236",
+"t": "h264",
+"e": 6,
+"term": "H.264",
+"full": "",
+"exp": "Video compression standard from 2003, also called AVC or MPEG-4 Part 10. Gives roughly half MPEG-2's bitrate at equal quality, but needs more computing power.",
+"pl": "norma kompresji wideo ITU-T/ISO"
+},
+{
+"id": "4cc1e76a4c",
+"t": "h264",
+"e": 6,
+"term": "AVC",
+"full": "Advanced Video Coding",
+"exp": "The second name for H.264, the same standard. Used in Blu-ray discs, European HD TV, Apple products and video calls.",
+"pl": "zaawansowane kodowanie wideo; synonim H.264"
+},
+{
+"id": "efdbe8c503",
+"t": "h264",
+"e": 6,
+"term": "JVT (Joint Video Team)",
+"full": "Joint Video Team",
+"exp": "Joint team from ITU-T's VCEG and ISO/IEC's MPEG that wrote H.264. Its shared work let both bodies publish one identical standard.",
+"pl": "wspólny zespół ITU-T i MPEG"
+},
+{
+"id": "1e8d013b2d",
+"t": "h264",
+"e": 6,
+"term": "VCL",
+"full": "Video Coding Layer",
+"exp": "The part of H.264 doing picture work: prediction, transform, quantization, and coding slices. Its output is coded slice data carried inside NAL units.",
+"pl": "warstwa kodowania wideo"
+},
+{
+"id": "f8ef769f19",
+"t": "h264",
+"e": 6,
+"term": "NAL",
+"full": "Network Abstraction Layer",
+"exp": "The packaging layer of H.264 that wraps coded data into units for files, networks or broadcast. Same video works over any transport without changing the picture data.",
+"pl": "warstwa abstrakcji sieciowej"
+},
+{
+"id": "0895171d51",
+"t": "h264",
+"e": 6,
+"term": "NAL unit",
+"full": "",
+"exp": "One envelope of H.264 data, starting with a one-byte header that gives its content type and importance. Holds a parameter set, a slice, SEI, or similar.",
+"pl": "jednostka NAL: nagłówek 1 bajt i ładunek"
+},
+{
+"id": "3a2a751fc8",
+"t": "h264",
+"e": 6,
+"term": "Start code (0x000001)",
+"full": "",
+"exp": "Three-byte prefix 0x00 0x00 0x01 marking where each NAL unit begins in an Annex B byte stream. Emulation prevention stops the payload from imitating it.",
+"pl": "kod startowy; separator jednostek NAL"
+},
+{
+"id": "4100bc23d7",
+"t": "h264",
+"e": 6,
+"term": "Annex B byte stream",
+"full": "",
+"exp": "Annex B of the H.264 standard: a byte-stream format where each NAL unit is preceded by a start code. Used for raw .h264 files and live streams.",
+"pl": "format strumienia bajtów, załącznik B"
+},
+{
+"id": "7e27b74658",
+"t": "h264",
+"e": 6,
+"term": "AVCC",
+"full": "",
+"exp": "Length-prefixed NAL packaging stored in MP4 files: each NAL unit is preceded by its byte count, not a start code. The decoder reads the size, then jumps.",
+"pl": "format z długością przed jednostką NAL"
+},
+{
+"id": "6ead6f609a",
+"t": "h264",
+"e": 6,
+"term": "SPS",
+"full": "Sequence Parameter Set",
+"exp": "Parameter set holding settings for the whole video: profile, level, frame size, and maximum reference pictures. Sent once per sequence, not with every frame.",
+"pl": "zestaw parametrów sekwencji"
+},
+{
+"id": "7d2de1e414",
+"t": "h264",
+"e": 6,
+"term": "PPS",
+"full": "Picture Parameter Set",
+"exp": "Parameter set for settings that can change between pictures, such as the entropy coder CABAC or CAVLC. Points to an SPS and can be switched between pictures.",
+"pl": "zestaw parametrów obrazu"
+},
+{
+"id": "eecf7a7962",
+"t": "h264",
+"e": 6,
+"term": "Slice",
+"full": "",
+"exp": "A horizontal strip (or part) of a picture, made of macroblocks, with its own header. Decodable almost independently, so one lost packet damages only its strip.",
+"pl": "plasterek: ciąg makrobloków"
+},
+{
+"id": "a41e4da279",
+"t": "h264",
+"e": 6,
+"term": "Slice types I/P/B",
+"full": "",
+"exp": "I slices use only intra prediction from the same picture. P slices add one reference picture; B slices can use two references, past, future or both.",
+"pl": "typy plasterków: intra, jedna lub dwie referencje"
+},
+{
+"id": "b748fae5d3",
+"t": "h264",
+"e": 6,
+"term": "Access unit",
+"full": "",
+"exp": "All NAL units that together produce one decoded picture: parameter sets if sent, the slices, and any SEI. Like one frame's worth of packets.",
+"pl": "jednostka dostępu (jedna klatka)"
+},
+{
+"id": "c36b5a9e60",
+"t": "h264",
+"e": 6,
+"term": "Profile",
+"full": "",
+"exp": "A set of coding tools a decoder must fully support. Baseline suits video calls, Main suits TV and discs, High adds 8×8 transforms for HD.",
+"pl": "profil: zestaw dozwolonych narzędzi"
+},
+{
+"id": "7436f1a4e4",
+"t": "h264",
+"e": 6,
+"term": "Baseline profile",
+"full": "",
+"exp": "Profile for video calls and low-power devices: I and P slices, 4×4 transform, CAVLC, no B slices. Keeps decoders simple and cheap.",
+"pl": "profil Baseline: rozmowy wideo, słabe urządzenia"
+},
+{
+"id": "6d18852fa9",
+"t": "h264",
+"e": 6,
+"term": "Main profile",
+"full": "",
+"exp": "Profile built for TV and DVD: adds B slices, CABAC and interlaced coding. Gives better compression than Baseline at more decoder complexity.",
+"pl": "profil Main: telewizja, płyty DVD"
+},
+{
+"id": "0504a79a87",
+"t": "h264",
+"e": 6,
+"term": "High profile",
+"full": "",
+"exp": "Profile for HD video: adds 8×8 transforms and custom quantization matrices on top of Main. Used for Blu-ray and HD broadcasts.",
+"pl": "profil High: wideo HD, transformacja 8×8"
+},
+{
+"id": "5ec96750a4",
+"t": "h264",
+"e": 6,
+"term": "Level",
+"full": "",
+"exp": "Limits on picture size, macroblocks per second, buffer size and maximum bitrate. Level 4.1 suits 1080p video; it is signalled in the SPS with the profile.",
+"pl": "poziom: limity rozmiaru i szybkości"
+},
+{
+"id": "756592b584",
+"t": "h264",
+"e": 6,
+"term": "SEI",
+"full": "Supplemental Enhancement Information",
+"exp": "Optional extra messages, such as timing hints or captions, that help playback. A decoder can skip them and still show the picture.",
+"pl": "dodatkowe informacje uzupełniające"
+},
+{
+"id": "b72e2a8f00",
+"t": "h264",
+"e": 6,
+"term": "RTP",
+"full": "Real-time Transport Protocol",
+"exp": "Protocol carrying media over UDP in real time, usually one NAL unit per packet. Common in video calls; adds sequence numbers and timestamps.",
+"pl": "protokół transportu w czasie rzeczywistym"
+},
+{
+"id": "0a3385addd",
+"t": "h264",
+"e": 6,
+"term": "SVC (scalable video coding)",
+"full": "Scalable Video Coding",
+"exp": "H.264 Annex G extension: one stream decodes at several quality levels by dropping upper layers. The base layer plays on ordinary H.264 decoders.",
+"pl": "skalowalne kodowanie wideo (załącznik G)"
+},
+{
+"id": "39ad5d53e4",
+"t": "rodzina",
+"e": 7,
+"term": "ITU-T",
+"full": "International Telecommunication Union – Telecommunication Standardization Sector",
+"exp": "The telecommunications standards arm of the UN's International Telecommunication Union. It publishes H-series video recommendations such as H.261, H.264 and H.265.",
+"pl": "sektor standaryzacji telekomunikacji ITU"
+},
+{
+"id": "88928c8198",
+"t": "rodzina",
+"e": 7,
+"term": "VCEG",
+"full": "Video Coding Experts Group",
+"exp": "An ITU-T group of video-compression engineers, rooted in video calls. It designed H.261 and co-created H.264 with MPEG.",
+"pl": "grupa ekspertów kodowania wideo ITU-T"
+},
+{
+"id": "d93cf89eec",
+"t": "rodzina",
+"e": 7,
+"term": "MPEG",
+"full": "Moving Picture Experts Group",
+"exp": "An ISO/IEC working group focused on film and entertainment. It produced MPEG-1, MPEG-2 and MPEG-4 Part 2, and co-developed H.264 and HEVC.",
+"pl": "grupa ekspertów ds. obrazu ruchomego"
+},
+{
+"id": "5e8c4465ec",
+"t": "rodzina",
+"e": 7,
+"term": "H.261",
+"full": "",
+"exp": "The first practical video-call codec, from the late 1980s. Designed for ISDN lines at multiples of 64 kbit/s, so pictures were small and frame rates low.",
+"pl": "pierwszy praktyczny kodek wideokonferencji"
+},
+{
+"id": "dcd6878755",
+"t": "rodzina",
+"e": 7,
+"term": "MPEG-1",
+"full": "Moving Picture Experts Group, phase 1 (ISO/IEC 11172)",
+"exp": "Standardised in 1993, the codec behind Video CD. It put a film on a CD at roughly VHS-level quality, making video on computers and players practical.",
+"pl": "kodek Video CD, 1993"
+},
+{
+"id": "afc95ad426",
+"t": "rodzina",
+"e": 7,
+"term": "MPEG-2",
+"full": "Moving Picture Experts Group, phase 2 (ISO/IEC 13818)",
+"exp": "Standardised around 1995, the codec behind DVD and digital TV broadcasting. Sharp enough for living rooms, and one standard lets a disc from one maker play in another's player.",
+"pl": "kodek DVD i telewizji cyfrowej"
+},
+{
+"id": "5ab54363ed",
+"t": "rodzina",
+"e": 7,
+"term": "MPEG-4 Part 2",
+"full": "Moving Picture Experts Group, phase 4, part 2 (ISO/IEC 14496-2)",
+"exp": "Around 1999, the codec behind DivX and Xvid, enthusiast tools that squeezed films into single files. A real improvement on MPEG-2, but well behind H.264.",
+"pl": "kodek DivX i Xvid"
+},
+{
+"id": "00aca79a85",
+"t": "rodzina",
+"e": 7,
+"term": "HEVC / H.265",
+"full": "High Efficiency Video Coding",
+"exp": "Finished in 2013, about 50% smaller than H.264 at the same quality. It uses blocks up to 64×64, but encoding is heavy and licensing is tangled.",
+"pl": "wysokowydajne kodowanie wideo, H.265"
+},
+{
+"id": "455ee6d4d0",
+"t": "rodzina",
+"e": 7,
+"term": "Patent pool",
+"full": "",
+"exp": "A licensing body that collects royalties on many patents for one codec. Competing HEVC pools charged different rules and prices, making device makers and broadcasters nervous.",
+"pl": "wspólne licencjonowanie patentów"
+},
+{
+"id": "c94cc7eda7",
+"t": "rodzina",
+"e": 7,
+"term": "VP8",
+"full": "",
+"exp": "Google's royalty-free video codec, released in 2010 alongside the WebM container. Using it carries no per-device licence fees.",
+"pl": "bezpłatny kodek Google, 2010"
+},
+{
+"id": "970895fd14",
+"t": "rodzina",
+"e": 7,
+"term": "VP9",
+"full": "",
+"exp": "Google's successor to VP8, finalised in 2013 and also royalty-free. It became the everyday format for many YouTube videos, a strong rival to HEVC on the web.",
+"pl": "następca VP8, bezpłatny"
+},
+{
+"id": "84d2ab7121",
+"t": "rodzina",
+"e": 7,
+"term": "WebM",
+"full": "",
+"exp": "An open, royalty-free media container, a restricted profile of Matroska. It usually holds VP8, VP9 or AV1 video with Vorbis or Opus audio.",
+"pl": "otwarty kontener oparty na Matroska"
+},
+{
+"id": "e8d66374f3",
+"t": "rodzina",
+"e": 7,
+"term": "AV1",
+"full": "AOMedia Video 1",
+"exp": "Royalty-free codec from the Alliance for Open Media, released 2018 and backed by Google, Netflix, Amazon and Microsoft. Compression roughly matches or beats HEVC, but encoding is heavy.",
+"pl": "bezpłatny kodek Sojuszu Otwartych Mediów"
+},
+{
+"id": "10bf9a37fb",
+"t": "rodzina",
+"e": 7,
+"term": "VVC / H.266",
+"full": "Versatile Video Coding",
+"exp": "Finalised in 2020 by ITU-T and MPEG as H.266, the newest major step. Claims roughly 50% lower bitrate than HEVC, but encoding is very heavy and hardware is slow to arrive.",
+"pl": "najnowszy standard ITU-T i MPEG, 2020"
+},
+{
+"id": "f3d59d2d41",
+"t": "rodzina",
+"e": 7,
+"term": "Hardware decoder",
+"full": "",
+"exp": "A chip that decodes one codec in silicon, far faster and more power-efficient than software on the main processor. Without it, phones heat up and batteries drain fast.",
+"pl": "dekoder sprzętowy, układ krzemowy"
+},
+{
+"id": "a007dd7c0f",
+"t": "rodzina",
+"e": 7,
+"term": "Generation rule of thumb (half the bitrate)",
+"full": "",
+"exp": "Each codec generation roughly halves the bitrate needed for the same quality: about 8 Mbit/s with one codec, 4 with the next. Bitrate is bits sent per second.",
+"pl": "reguła kciuka: co generację połowa przepływności"
+},
+{
+"id": "25035cbbf6",
+"t": "rodzina",
+"e": 7,
+"term": "x264",
+"full": "",
+"exp": "A free, open-source software encoder for H.264/AVC, widely used through FFmpeg. Known for strong quality at a given bitrate and a range of presets.",
+"pl": "otwarty enkoder programowy H.264"
+},
+{
+"id": "270d053154",
+"t": "audio",
+"e": 8,
+"term": "Sampling",
+"full": "",
+"exp": "Taking regular snapshots of a sound wave's air pressure at fixed intervals, storing each measurement as a number.",
+"pl": "próbkowanie sygnału audio"
+},
+{
+"id": "aca6800f2c",
+"t": "audio",
+"e": 8,
+"term": "Sample rate",
+"full": "",
+"exp": "Number of snapshots per second. CDs use 44.1 kHz; video and studio work usually use 48 kHz.",
+"pl": "częstotliwość próbkowania"
+},
+{
+"id": "203eb48275",
+"t": "audio",
+"e": 8,
+"term": "Nyquist theorem",
+"full": "",
+"exp": "To keep frequencies up to F, sample at least 2F. Hearing reaches about 20 kHz, so 40 kHz is the minimum.",
+"pl": "twierdzenie Nyquista-Shannona o próbkowaniu"
+},
+{
+"id": "9726de974c",
+"t": "audio",
+"e": 8,
+"term": "Audio bit depth (16/24-bit)",
+"full": "",
+"exp": "Bits used to store each sample's level: 16 bits gives about 65,536 levels, 24 bits over 16 million.",
+"pl": "głębia bitowa próbki audio"
+},
+{
+"id": "033414418b",
+"t": "audio",
+"e": 8,
+"term": "Dither",
+"full": "",
+"exp": "Deliberate low-level random noise added before rounding to bit depth, so rounding error becomes soft hiss instead of crackle.",
+"pl": "dithering, celowy szum przy kwantyzacji"
+},
+{
+"id": "bd5a5453eb",
+"t": "audio",
+"e": 8,
+"term": "PCM",
+"full": "Pulse Code Modulation",
+"exp": "Uncompressed digital audio: a plain list of sample values. WAV is usually a header wrapped around PCM.",
+"pl": "modulacja impulsowo-kodowa"
+},
+{
+"id": "2c014691ef",
+"t": "audio",
+"e": 8,
+"term": "24/192",
+"full": "",
+"exp": "Studio-style download: 24-bit depth at 192 kHz, about 6.5 times CD data. Mostly stores ultrasound nobody can hear.",
+"pl": "format 24 bit / 192 kHz"
+},
+{
+"id": "67562089fb",
+"t": "audio",
+"e": 8,
+"term": "Psychoacoustics",
+"full": "",
+"exp": "Science of how humans perceive sound. Lossy codecs exploit its quirks to discard detail nobody would hear.",
+"pl": "psychoakustyka"
+},
+{
+"id": "217e33fdd4",
+"t": "audio",
+"e": 8,
+"term": "Masking",
+"full": "",
+"exp": "A loud sound hides quieter nearby sounds in pitch or time, so the encoder spends no bits on them.",
+"pl": "maskowanie dźwięku (częstotliwościowe i czasowe)"
+},
+{
+"id": "4538af336e",
+"t": "audio",
+"e": 8,
+"term": "MP3",
+"full": "MPEG-1 Audio Layer III",
+"exp": "The classic lossy music format, first to spread everywhere, built on masking. Still widely played.",
+"pl": "MPEG-1 Audio Layer III, klasyczny format stratny"
+},
+{
+"id": "2990c8199d",
+"t": "audio",
+"e": 8,
+"term": "AAC",
+"full": "Advanced Audio Coding",
+"exp": "Successor to MP3 with better quality at the same bitrate; most streaming services and video sites use it.",
+"pl": "zaawansowane kodowanie audio, następca MP3"
+},
+{
+"id": "92d7a452a5",
+"t": "audio",
+"e": 8,
+"term": "AAC-LC",
+"full": "Advanced Audio Coding, Low Complexity",
+"exp": "The everyday AAC flavour: low complexity, so nearly any device can decode it easily.",
+"pl": "profil niskiej złożoności AAC"
+},
+{
+"id": "ff7ecd6a47",
+"t": "audio",
+"e": 8,
+"term": "HE-AAC",
+"full": "High Efficiency Advanced Audio Coding",
+"exp": "AAC plus spectral band replication, decent at very low bitrates. At about 64 kb/s it usually beats MP3.",
+"pl": "AAC wysokiej wydajności, replikacja pasma (SBR)"
+},
+{
+"id": "be907a8d68",
+"t": "audio",
+"e": 8,
+"term": "Opus",
+"full": "",
+"exp": "Open, low-delay codec for speech and music, built for calls. Degrades gracefully on wobbly Wi-Fi instead of freezing.",
+"pl": "otwarty kodek o niskim opóźnieniu"
+},
+{
+"id": "367e0f361e",
+"t": "audio",
+"e": 8,
+"term": "WebRTC",
+"full": "Web Real-Time Communication",
+"exp": "Browser standard for real-time audio, video and data between peers; Opus is its main audio codec.",
+"pl": "komunikacja czasu rzeczywistego w przeglądarce"
+},
+{
+"id": "3349e2e85f",
+"t": "strumienie",
+"e": 8,
+"term": "Container",
+"full": "",
+"exp": "The box that holds video, audio, and subtitle streams together with their timing and labels. The codec is the compression recipe inside it, so an MP4 file is a container, not a codec.",
+"pl": "kontener multimediów"
+},
+{
+"id": "88d930275a",
+"t": "strumienie",
+"e": 8,
+"term": "MP4",
+"full": "MPEG-4 Part 14",
+"exp": "The everyday container for H.264 video and AAC audio, used by most phones and websites. Files usually end in .mp4.",
+"pl": "kontener MPEG-4 część 14"
+},
+{
+"id": "1f46108b9c",
+"t": "strumienie",
+"e": 8,
+"term": "MKV / Matroska",
+"full": "",
+"exp": "An open, flexible container that can hold many video, audio, and subtitle tracks. Common for rips with several subtitle languages.",
+"pl": "otwarty kontener Matroska"
+},
+{
+"id": "eae540b86d",
+"t": "strumienie",
+"e": 8,
+"term": "TS (transport stream)",
+"full": "Transport Stream",
+"exp": "A rugged container built from fixed 188-byte packets that tolerate lost data. Used in live television, broadcast, and satellite.",
+"pl": "strumień transportowy MPEG-2"
+},
+{
+"id": "8e694284e9",
+"t": "strumienie",
+"e": 8,
+"term": "Faststart / moov atom",
+"full": "",
+"exp": "Moves the MP4 index (the moov atom) to the start of the file, so players know the layout before the download finishes. In FFmpeg: -movflags +faststart.",
+"pl": "przeniesienie indeksu moov na początek"
+},
+{
+"id": "de5fd99c7a",
+"t": "strumienie",
+"e": 8,
+"term": "Muxing / demuxing",
+"full": "",
+"exp": "Muxing interleaves encoded video, audio, and subtitle streams into one container file. Demuxing separates them again so each can be decoded.",
+"pl": "multipleksowanie / demultipleksowanie strumieni"
+},
+{
+"id": "e86aee0c9d",
+"t": "strumienie",
+"e": 8,
+"term": "Progressive download",
+"full": "",
+"exp": "Downloads one media file from start to finish over HTTP and plays it as it arrives. If the connection drops, playback stalls until data resumes.",
+"pl": "pobieranie progresywne"
+},
+{
+"id": "e87e8934a7",
+"t": "strumienie",
+"e": 8,
+"term": "Adaptive bitrate (ABR)",
+"full": "Adaptive Bitrate",
+"exp": "Video is cut into short segments, each encoded at several qualities. The player measures its speed and picks the quality for each next segment.",
+"pl": "adaptacyjna przepływność bitowa"
+},
+{
+"id": "7130c68cd6",
+"t": "strumienie",
+"e": 8,
+"term": "HLS",
+"full": "HTTP Live Streaming",
+"exp": "Apple's adaptive streaming method. A master .m3u8 playlist points to variant playlists, and each one lists the media segments for one quality.",
+"pl": "strumieniowanie HTTP Live Streaming"
+},
+{
+"id": "d7f4cd3952",
+"t": "strumienie",
+"e": 8,
+"term": "DASH",
+"full": "Dynamic Adaptive Streaming over HTTP",
+"exp": "The open, standardised adaptive streaming method. An MPD manifest file lists the qualities and segments, and it works with many codecs.",
+"pl": "dynamiczne adaptacyjne strumieniowanie przez HTTP"
+},
+{
+"id": "96be4d7448",
+"t": "strumienie",
+"e": 8,
+"term": "Segment",
+"full": "",
+"exp": "A short chunk of encoded video, typically 2 to 10 seconds long. Each one starts at a GOP boundary so the player can switch quality cleanly.",
+"pl": "segment, fragment strumienia wideo"
+},
+{
+"id": "ccd073b2dc",
+"t": "strumienie",
+"e": 8,
+"term": "Bitrate ladder",
+"full": "",
+"exp": "The same video encoded at several bitrates and resolutions, for example 1080p, 720p, 480p, and a tiny rung for poor connections.",
+"pl": "drabinka przepływności bitowych"
+},
+{
+"id": "33039efbb2",
+"t": "strumienie",
+"e": 8,
+"term": "Rate control",
+"full": "",
+"exp": "The encoder's method for deciding how many bits each frame or second receives. It balances file size, bitrate, and visual quality.",
+"pl": "sterowanie przepływnością kodowania"
+},
+{
+"id": "2e932b9b29",
+"t": "strumienie",
+"e": 8,
+"term": "CBR",
+"full": "Constant Bitrate",
+"exp": "Aims for the same number of bits every second. This gives predictable size and suits fixed-capacity links such as live streams.",
+"pl": "stała przepływność bitowa"
+},
+{
+"id": "8d1dc06e0f",
+"t": "strumienie",
+"e": 8,
+"term": "VBR",
+"full": "Variable Bitrate",
+"exp": "Spends more bits on complex scenes and fewer on simple ones. Quality stays steadier than CBR for the same average bitrate.",
+"pl": "zmienna przepływność bitowa"
+},
+{
+"id": "1757820bef",
+"t": "strumienie",
+"e": 8,
+"term": "CRF",
+"full": "Constant Rate Factor",
+"exp": "A quality-first mode in x264 and x265 that targets steady visual quality. Lower numbers mean better quality and bigger files; x264's default is 23.",
+"pl": "stały współczynnik jakości"
+},
+{
+"id": "36fc2e0382",
+"t": "strumienie",
+"e": 8,
+"term": "Two-pass encoding",
+"full": "",
+"exp": "The encoder reads the whole video once to plan bit allocation, then encodes it for real. This hits a target file size or bitrate more accurately.",
+"pl": "kodowanie dwuprzebiegowe"
+},
+{
+"id": "1158bdde23",
+"t": "strumienie",
+"e": 8,
+"term": "Preset",
+"full": "",
+"exp": "An x264 setting that trades encoding time for compression. Slower presets take longer but give a smaller file at the same quality.",
+"pl": "ustawienie predefiniowane (preset)"
+},
+{
+"id": "2ccbd9cb45",
+"t": "strumienie",
+"e": 8,
+"term": "FFmpeg",
+"full": "Fast Forward MPEG",
+"exp": "Open-source command-line toolkit that decodes, encodes, muxes, demuxes, and filters almost any audio or video format.",
+"pl": "narzędzie wiersza poleceń do multimediów"
+},
+{
+"id": "752cfe0d29",
+"t": "strumienie",
+"e": 8,
+"term": "Buffer (VBV)",
+"full": "Video Buffering Verifier",
+"exp": "A decoder-side buffer model that limits bitrate spikes. For streaming, FFmpeg's maxrate and bufsize settings keep playback from running dry.",
+"pl": "bufor weryfikacji wideo"
+}
+]
+}
