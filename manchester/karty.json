@@ -538,5 +538,65 @@
 "t": "2026-48",
 "af": "a/pl_8a8b75ef8465.mp3",
 "ab": "a/en_b633e8ed4bf4.mp3"
+},
+{
+"id": "76727ed25be3",
+"f": "wplątać się w coś",
+"lf": "PL",
+"b": "become embroiled in",
+"bs": "to become involved in a conflict or argument",
+"lb": "EN",
+"d": "2026-12-09",
+"t": "2026-50",
+"af": "a/pl_927b8b670e6b.mp3",
+"ab": "a/en_fa63fd63f7c2.mp3"
+},
+{
+"id": "5a3bae3aa0f9",
+"f": "przemyśleć sytuację, zanim podejmie się decyzję",
+"lf": "PL",
+"b": "take stock of",
+"bs": "spend some time thinking about the situation you are in before you decide what to do next",
+"lb": "EN",
+"d": "2026-12-09",
+"t": "2026-50",
+"af": "a/pl_519674a13475.mp3",
+"ab": "a/en_8a32e78b9c0d.mp3"
+},
+{
+"id": "a0f614430f6e",
+"f": "posypać się",
+"lf": "PL",
+"b": "go awry \"Araj\"",
+"bs": "go off course",
+"lb": "EN",
+"d": "2026-12-09",
+"t": "2026-50",
+"af": "a/pl_5bed70693d83.mp3",
+"ab": "a/en_bc241b4167b1.mp3"
+},
+{
+"id": "fb34940fcaf7",
+"f": "uwydatnić coś, wyraźnie to pokazać",
+"lf": "PL",
+"b": "throw something into sharp relief",
+"bs": "make something very visible",
+"lb": "EN",
+"d": "2026-12-09",
+"t": "2026-50",
+"af": "a/pl_150a29a3abc4.mp3",
+"ab": "a/en_468e94632b7f.mp3"
+},
+{
+"id": "80d1cc9d59e3",
+"f": "powoli piąć się w górę",
+"lf": "PL",
+"b": "edge one's way up",
+"bs": "move up slowly - can also out, in, away etc",
+"lb": "EN",
+"d": "2026-12-09",
+"t": "2026-50",
+"af": "a/pl_b29f48b7539b.mp3",
+"ab": "a/en_26359e8c4d38.mp3"
 }
 ]
