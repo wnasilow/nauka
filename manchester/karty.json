@@ -598,5 +598,89 @@
 "t": "2026-50",
 "af": "a/pl_b29f48b7539b.mp3",
 "ab": "a/en_26359e8c4d38.mp3"
+},
+{
+"id": "6fd34a80f732",
+"f": "przesiewać, dokładnie przeglądać (dokumenty, informacje)",
+"lf": "PL",
+"b": "sift through",
+"bs": "to examine information, documents etc carefully in order to find sth out",
+"lb": "EN",
+"d": "2026-12-16",
+"t": "2026-51",
+"af": "a/pl_3b632a713e0f.mp3",
+"ab": "a/en_6742526c6296.mp3"
+},
+{
+"id": "157925a8c72d",
+"f": "źle skończysz, to się źle skończy",
+"lf": "PL",
+"b": "you will come to grief",
+"bs": "it will end badly",
+"lb": "EN",
+"d": "2026-12-16",
+"t": "2026-51",
+"af": "a/pl_86135a55d72a.mp3",
+"ab": "a/en_fca8d7ba6e48.mp3"
+},
+{
+"id": "58e9b05f504a",
+"f": "dawać komuś popalić, przysparzać komuś kłopotów",
+"lf": "PL",
+"b": "to give someone grief",
+"bs": "to cause trouble",
+"lb": "EN",
+"d": "2026-12-16",
+"t": "2026-51",
+"af": "a/pl_5ab5b2af25d4.mp3",
+"ab": "a/en_26ef48463156.mp3"
+},
+{
+"id": "8384df148651",
+"f": "nic mnie to nie kosztuje, nie robi mi to różnicy",
+"lf": "PL",
+"b": "no skin off my nose/back",
+"bs": "it's no inconvenience for me",
+"lb": "EN",
+"d": "2026-12-16",
+"t": "2026-51",
+"af": "a/pl_086378b42036.mp3",
+"ab": "a/en_cf31a003074f.mp3"
+},
+{
+"id": "6d7e9faf86fe",
+"f": "być na nieznanym (i niebezpiecznym) terenie",
+"lf": "PL",
+"b": "be in uncharted waters",
+"bs": "be in a situation that is unfamiliar and possibly dangerous",
+"lb": "EN",
+"d": "2026-12-16",
+"t": "2026-51",
+"af": "a/pl_ac6b0c1e34ad.mp3",
+"ab": "a/en_728c9d6a35dc.mp3"
+},
+{
+"id": "6d5537525064",
+"f": "dmuchać na zimne, zachować ostrożność",
+"lf": "PL",
+"b": "err on the side of caution",
+"bs": "better safe than sorry",
+"lb": "EN",
+"d": "2026-12-16",
+"t": "2026-51",
+"af": "a/pl_d063965f200c.mp3",
+"ab": "a/en_afac23a8bd07.mp3"
+},
+{
+"id": "ef0cfaa76968",
+"f": "całun",
+"lf": "PL",
+"b": "shroud",
+"bs": "a cloth or sheet in which a corpse is wrapped for burial",
+"lb": "EN",
+"d": "2026-12-16",
+"t": "2026-51",
+"af": "a/pl_f45933b70118.mp3",
+"ab": "a/en_2b2b1278c4c7.mp3"
 }
 ]
