@@ -29,6 +29,7 @@ li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-top:1px
 li input{width:22px;height:22px;flex:none;accent-color:var(--accent);cursor:pointer;margin-top:2px}
 li .t{flex:1;min-width:0} li button.p{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink);text-align:left;cursor:pointer} li button.p:hover{color:var(--accent)}
 li .r{display:block;color:var(--muted);font-size:.82rem;margin-top:2px} li .r a{color:var(--accent)}
+li .r details{margin-top:4px} li .r summary{cursor:pointer;color:var(--accent)} li .r ol{display:block;list-style:decimal;margin:4px 0 0;padding-left:20px;background:none;border:0;border-radius:0} li .r ol li{display:list-item;padding:1px 0;border:0;background:none}
 li .sz{color:var(--muted);font-size:.8rem;white-space:nowrap}
 li.w button.p{color:var(--muted)} li.nx{background:var(--accent-soft)} li.gra button.p{color:var(--accent)}
 body.hide li.w{display:none}
@@ -39,7 +40,7 @@ body.hide li.w{display:none}
 <body>
 <div class="wrap">
 <header><a href="../">← Nauka</a><h1>Artykuły do słuchania</h1></header>
-<p class="muted small">Dłuższe opracowania do przeczytania albo przesłuchania: e-book (EPUB, PDF) i nagranie po polsku, jeden lektor. Angielskie terminy zostają tam, gdzie tak mówią programiści.</p>
+<p class="muted small">Dłuższe opracowania i przeglądy wiadomości do przeczytania albo przesłuchania: nagranie po polsku, jeden lektor, a przy odcinkach e-book albo linki do źródeł. Angielskie terminy zostają tam, gdzie tak mówią programiści.</p>
 <div class="bar"><i id="pasek"></i></div><div class="small muted" id="stat"></div>
 <div class="player"><b id="teraz">Wybierz odcinek</b><audio id="au" controls preload="none"></audio>
 <div class="speed" id="speed"></div></div>
@@ -48,7 +49,7 @@ body.hide li.w{display:none}
 <div class="feed"><b>Podcast w aplikacji</b><br>Dodaj ten adres RSS w aplikacji do podcastów (np. Pocket Casts, AntennaPod, Apple Podcasts → „Obserwuj program za pomocą URL”):<br><code id="feedurl">https://wnasilow.github.io/nauka/artykuly/feed.xml</code><br><button id="kopiuj">Kopiuj adres</button></div>
 </div>
 <script>
-const ODC = [{"n": 1, "tytul": "Programista, który już nie pisze kodu? Przyszłość software engineeringu z AI", "rozdz": "E-book do czytania:", "plik": "odc/przyszlosc-software-engineeringu-ai.mp3", "epub": "ebook/Przyszlosc_software_engineeringu_AI.epub", "pdf": "ebook/Przyszlosc_software_engineeringu_AI.pdf", "sek": 3292, "bajty": 26338079}];
+let ODC = [];
 const API = "https://nieciecz.taile0bd49.ts.net:8443/sync/";
 const SERWIS = "podcast_artykuly", LS = "nauka_" + SERWIS + "_stan", LSK = "nauka_sync_klucz", LSH = "nauka_" + SERWIS + "_ukryj", LSP = "nauka_" + SERWIS + "_poz", LSS = "nauka_podcast_tempo";
 const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -66,7 +67,7 @@ function rysuj() {
   const ul = $("#lista"); ul.innerHTML = "";
   const nast = ODC.find(e => !ob(e.n));
   const razem = ODC.reduce((s, e) => s + e.sek, 0), zost = ODC.reduce((s, e) => s + (ob(e.n) ? 0 : e.sek), 0);
-  $("#pasek").style.width = (100 * (razem - zost) / razem) + "%";
+  $("#pasek").style.width = (razem ? 100 * (razem - zost) / razem : 0) + "%";
   $("#stat").textContent = `${ODC.filter(e => ob(e.n)).length}/${ODC.length} przesłuchanych · zostało ${Math.round(zost / 60)} min`;
   for (const e of ODC) {
     const li = document.createElement("li");
@@ -74,8 +75,10 @@ function rysuj() {
     li.innerHTML = `<input type="checkbox" aria-label="przesłuchane"><span class="t"><button class="p"></button><span class="r"></span></span><span class="sz"></span>`;
     const cb = li.querySelector("input"); cb.checked = ob(e.n); cb.onchange = () => ustaw(e.n, cb.checked);
     const b = li.querySelector("button.p"); b.textContent = (gra === e.n ? "▶ " : "") + e.n + ". " + e.tytul; b.onclick = () => graj(e);
-    const r = li.querySelector(".r"); r.textContent = e.rozdz + " ";
-    for (const [k, t] of [["epub", "EPUB"], ["pdf", "PDF"]]) { const a = document.createElement("a"); a.href = e[k]; a.textContent = t; r.appendChild(a); r.append(" "); }
+    const r = li.querySelector(".r"); r.textContent = new Date(e.data).toLocaleDateString("pl", {day: "numeric", month: "long", year: "numeric"}) + " · " + e.opis + " ";
+    if (e.epub) { r.append("E-book: "); for (const [k, t] of [["epub", "EPUB"], ["pdf", "PDF"]]) { const a = document.createElement("a"); a.href = e[k]; a.textContent = t; r.appendChild(a); r.append(" "); } }
+    if (e.linki && e.linki.length) { const d = document.createElement("details"), sm = document.createElement("summary"); sm.textContent = "Linki (" + e.linki.length + ")"; d.appendChild(sm);
+      const ol = document.createElement("ol"); for (const l of e.linki) { const x = document.createElement("li"), a = document.createElement("a"); a.href = l.u; a.target = "_blank"; a.rel = "noopener"; a.textContent = l.t; x.appendChild(a); ol.appendChild(x); } d.appendChild(ol); r.appendChild(d); }
     li.querySelector(".sz").textContent = mmss(e.sek);
     ul.appendChild(li);
   }
@@ -114,7 +117,8 @@ $("#kopiuj").onclick = () => navigator.clipboard.writeText($("#feedurl").textCon
 $("#hide").checked = ls.get(LSH) === "1"; document.body.classList.toggle("hide", $("#hide").checked);
 $("#hide").onchange = e => { document.body.classList.toggle("hide", e.target.checked); ls.set(LSH, e.target.checked ? "1" : "0"); };
 document.addEventListener("visibilitychange", () => { if (!document.hidden) synchronizuj(); });
-tempo(); rysuj(); synchronizuj();
+tempo(); rysuj();
+fetch("odcinki.json", {cache: "no-cache"}).then(r => r.json()).then(d => { ODC = d.sort((a, b) => a.n - b.n); rysuj(); synchronizuj(); }).catch(() => info("nie udało się wczytać listy odcinków"));
 </script>
 </body>
 </html>

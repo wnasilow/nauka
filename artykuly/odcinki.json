@@ -1,0 +1,127 @@
+[
+ {
+  "n": 1,
+  "guid": "artykul-przyszlosc-se-ai-2026-12",
+  "data": "2026-12-16T10:00:00Z",
+  "tytul": "Programista, który już nie pisze kodu? Przyszłość software engineeringu z AI",
+  "opis": "Przegląd tego, co najlepsi inżynierowie i architekci (Fowler, Beck, Karpathy, Willison, Osmani, Hashimoto, Booch, Orosz i inni) mówią o pracy z agentami AI: vibe coding i agentic engineering, context engineering, weryfikacja, bezpieczeństwo, architektura, kariera oraz C++, mobile i systemy wideo. Stan na grudzień 2026. Czyta lektor syntetyczny.",
+  "plik": "odc/przyszlosc-software-engineeringu-ai.mp3",
+  "sek": 3292,
+  "bajty": 26338079,
+  "epub": "ebook/Przyszlosc_software_engineeringu_AI.epub",
+  "pdf": "ebook/Przyszlosc_software_engineeringu_AI.pdf",
+  "linki": []
+ },
+ {
+  "n": 2,
+  "guid": "newsy-tech-2026-12-03-17",
+  "data": "2026-12-17T18:00:00Z",
+  "tytul": "Newsy z technologii: 3–17 XII 2026",
+  "opis": "Najważniejsze wiadomości z dwóch tygodni: AI i narzędzia (GPT-6.3 Astra, Skydive, Gemini Titanium, ewaluacje agentów i Harbor, vibe coding w Lovable), Android i Kotlin (Compose first, Android CLI ze skillami, ML Kit Decisions API, Kotlin LTS, Swift Export w becie), inżynieria i architektura (The Pragmatic Engineer, ByteByteGo), podcasty (InfoQ, SE Radio, Patoarchitekci, devstyle) oraz Polska i bezpieczeństwo (atak na Orlen, wycieki, DirtyWrap). Nowe pojęcia krótko objaśnione. Czyta lektor syntetyczny.",
+  "plik": "odc/newsy-tech-2026-12-03-17.mp3",
+  "sek": 839,
+  "bajty": 6715101,
+  "linki": [
+   {
+    "t": "GPT-6.3 Astra",
+    "u": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/"
+   },
+   {
+    "t": "Skydive",
+    "u": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/"
+   },
+   {
+    "t": "Gemini Titanium",
+    "u": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/"
+   },
+   {
+    "t": "Harbor i evals",
+    "u": "https://latent.space/p/harbor/"
+   },
+   {
+    "t": "Stan inżynierii agentów (LangChain)",
+    "u": "https://latent.space/p/langchain-agents/"
+   },
+   {
+    "t": "Lovable",
+    "u": "https://latent.space/p/lovable/"
+   },
+   {
+    "t": "5 trendów 2026",
+    "u": "https://latent.space/p/top-5-ai-dev-trends-2026/"
+   },
+   {
+    "t": "Lobbing przeciw otwartym modelom",
+    "u": "https://newsletter.pragmaticengineer.com/p/the-pulse-anthropic-and-microsoft"
+   },
+   {
+    "t": "OpenCode w Rust",
+    "u": "https://opencode.ai/changelog/v2.6.0"
+   },
+   {
+    "t": "Migracja Views do Compose",
+    "u": "https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose"
+   },
+   {
+    "t": "Android CLI i skille",
+    "u": "https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling"
+   },
+   {
+    "t": "ML Kit Decisions API",
+    "u": "https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api"
+   },
+   {
+    "t": "Kotlin LTS",
+    "u": "https://blog.jetbrains.com/kotlin/2026/12/introducing-kotlin-long-term-security-support/"
+   },
+   {
+    "t": "Swift Export beta",
+    "u": "https://blog.jetbrains.com/kotlin/2026/12/swift-export-goes-beta/"
+   },
+   {
+    "t": "Angie Jones o agentach",
+    "u": "https://newsletter.pragmaticengineer.com/p/building-ai-agents-with-angie-jones"
+   },
+   {
+    "t": "Exact",
+    "u": "https://newsletter.pragmaticengineer.com/p/exact-deepdive"
+   },
+   {
+    "t": "Software factory",
+    "u": "https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory"
+   },
+   {
+    "t": "DDD w pigułce",
+    "u": "https://blog.bytebytego.com/p/domain-driven-design-ddd-demystified-182"
+   },
+   {
+    "t": "InfoQ, Venkat Subramaniam",
+    "u": "https://www.infoq.com/podcasts/paradigms-matter-ai-writes-code/"
+   },
+   {
+    "t": "SE Radio 751",
+    "u": "https://se-radio.net/2026/12/se-radio-751-hari-krishnan-on-intent-driven-development/"
+   },
+   {
+    "t": "Patoarchitekci 213",
+    "u": "https://patoarchitekci.io/213/"
+   },
+   {
+    "t": "Porozmawiajmy o IT 331",
+    "u": "https://porozmawiajmyoit.pl/331"
+   },
+   {
+    "t": "devstyle, zespół agentów",
+    "u": "https://devstyle.pl/organizacja-zespolu-agentow-ai"
+   },
+   {
+    "t": "Sekurak, ARTEX",
+    "u": "https://sekurak.pl/artex-hakerzy-na-autopilocie-jak-agenty-ai-pisza-exploity-wynosza-sekrety-i-czy-jestesmy-w-stanie-je-zatrzymac-wywiad/"
+   },
+   {
+    "t": "DirtyWrap",
+    "u": "https://seclists.org/oss-sec/2026/q4/1214"
+   }
+  ]
+ }
+]
