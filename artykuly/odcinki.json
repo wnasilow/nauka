@@ -123,5 +123,21 @@
     "u": "https://seclists.org/oss-sec/2026/q4/1214"
    }
   ]
+ },
+ {
+  "n": 3,
+  "guid": "pragmatic-engineer-2026-podsumowanie",
+  "data": "2026-12-24T09:24:00Z",
+  "tytul": "The Pragmatic Engineer w 2026 roku: podsumowanie roku",
+  "opis": "Streszczenie grudniowego podsumowania Gergelego Orosza z newslettera The Pragmatic Engineer: najczęściej czytane artykuły i odcinki podcastu (Boris Cherny, Peter Steinberger, Satya Nadella, DHH, Grady Booch). Sześć trendów, które zmieniły branżę w 2026 roku: zdolniejsi agenci i fabryki oprogramowania, koszty tokenów, rynek pracy, polityka, awarie chmury i bezpieczeństwo, oraz plany na 2027. Czyta lektor syntetyczny.",
+  "plik": "odc/pragmatic-engineer-2026.mp3",
+  "sek": 754,
+  "bajty": 6029259,
+  "linki": [
+   {
+    "t": "Oryginał: The Pragmatic Engineer in 2026",
+    "u": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-in-2026"
+   }
+  ]
  }
 ]
