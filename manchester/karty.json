@@ -682,5 +682,53 @@
 "t": "2026-51",
 "af": "a/pl_f45933b70118.mp3",
 "ab": "a/en_2b2b1278c4c7.mp3"
+},
+{
+"id": "6777684de138",
+"f": "delektować się, rozkoszować się (czymś)",
+"lf": "PL",
+"b": "savour",
+"bs": "to enjoy an experience, activity, or feeling as much as you can and for as long as you can",
+"lb": "EN",
+"d": "2026-12-24",
+"t": "2026-52",
+"af": "a/pl_de5fe6e62e3f.mp3",
+"ab": "a/en_6d4622dc6bca.mp3"
+},
+{
+"id": "a15f69189fdd",
+"f": "ukłucie (bólu, żalu), nagły ostry ból",
+"lf": "PL",
+"b": "pang",
+"bs": "a sudden sharp pain or painful emotion",
+"lb": "EN",
+"d": "2026-12-24",
+"t": "2026-52",
+"af": "a/pl_39bdbb1eab70.mp3",
+"ab": "a/en_17b7a9a8443f.mp3"
+},
+{
+"id": "5357b5a49b6f",
+"f": "tęskny, zadumany, nostalgiczny",
+"lf": "PL",
+"b": "wistful",
+"bs": "vaguely longing, sadly thoughtful",
+"lb": "EN",
+"d": "2026-12-24",
+"t": "2026-52",
+"af": "a/pl_5c67d9a32100.mp3",
+"ab": "a/en_f967205ba161.mp3"
+},
+{
+"id": "85661b212d6a",
+"f": "zadziorny, waleczny, z charakterem",
+"lf": "PL",
+"b": "feisty",
+"bs": "irritable; quarrelsome; full of spirit",
+"lb": "EN",
+"d": "2026-12-24",
+"t": "2026-52",
+"af": "a/pl_2eaca8a6db81.mp3",
+"ab": "a/en_321441ce3add.mp3"
 }
 ]
